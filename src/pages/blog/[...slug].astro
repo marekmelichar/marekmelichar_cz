@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import { blogSlug, findAlternates, getPosts, meta, ui } from '@/i18n/site'
+import Base from '@/layouts/Base.astro'
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts()
+  return posts.map((post) => ({ params: { slug: blogSlug(post) }, props: { post } }))
+}) satisfies GetStaticPaths
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const alternates = await findAlternates(post.data.translationKey)
+const fmt = new Intl.DateTimeFormat(meta.lang, { dateStyle: 'long' })
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  alternates={alternates}
+  ogType="article"
+>
+  <article class="section">
+    <div class="container prose">
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        {ui.blog.published}
+        <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
+        {
+          post.data.updatedDate && (
+            <>
+              {' · '}
+              {ui.blog.updated}{' '}
+              <time datetime={post.data.updatedDate.toISOString()}>{fmt.format(post.data.updatedDate)}</time>
+            </>
+          )
+        }
+      </p>
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .meta {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+</style>

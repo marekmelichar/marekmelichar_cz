@@ -1,0 +1,28 @@
+---
+import { CONTACT } from '@/i18n/ui'
+
+interface Props {
+  title: string
+}
+const { title } = Astro.props
+---
+
+<section class="cta">
+  <div class="container">
+    <h2>{title}</h2>
+    <a class="btn" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--space-section);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+</style>

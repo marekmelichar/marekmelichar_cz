@@ -1,0 +1,49 @@
+---
+title: Tvorba webových stránek Brno
+metaTitle: Marek Melichar · tvorba webových stránek Brno
+description: Tvořím webové stránky na míru. Specializuji se na weby menšího a středního rozsahu, jejich logickou strukturu, originální grafiku a kvalitní kód.
+path: /
+translationKey: home
+---
+import Hero from '@/components/content/Hero.astro'
+import Features from '@/components/content/Features.astro'
+import Feature from '@/components/content/Feature.astro'
+import PortfolioGrid from '@/components/content/PortfolioGrid.astro'
+import CallToAction from '@/components/content/CallToAction.astro'
+
+<Hero
+  eyebrow="Marek Melichar · Brno"
+  title="Webové stránky a aplikace na míru"
+  cta={{ label: 'Kontaktujte mě', href: '/kontakt' }}
+>
+  Specializuji se na weby menšího a středního rozsahu, jejich logickou strukturu, přehled v informacích webu, originální grafiku a kvalitní, validní kód. Potřebujete nový web?
+</Hero>
+
+<Features>
+  <Feature title="Tvorba webových stránek">
+    - Vytvořím vám web nebo vylepším ten stávající
+    - Web bude plně editovatelný v CMS
+    - Nabízím kódování HTML, CSS a JS šablon na míru pro následné použití v CMS
+    - Web bude responzivní, pro snadné používání na mobilním telefonu i tabletu
+    - Web bude v základu SEO optimalizovaný
+    - Web bude optimalizovaný pro všechny hlavní prohlížeče
+  </Feature>
+
+  <Feature title="Vývoj webových aplikací">
+    Vyvíjím webové JavaScript aplikace na míru. Technologie, které používám:
+
+    - React, Redux
+    - Node.js
+    - Moderní JavaScript (ES6+)
+    - Webpack
+    - Meteor JS (real-time aplikace) + MongoDB
+  </Feature>
+</Features>
+
+<PortfolioGrid
+  title="Ukázky z portfolia"
+  limit={3}
+  more={{ label: 'Celé portfolio', href: '/portfolio' }}
+/>
+
+<CallToAction title="Můžu vám pomoci i s vaším projektem?" />

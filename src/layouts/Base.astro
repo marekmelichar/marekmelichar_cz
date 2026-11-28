@@ -1,0 +1,90 @@
+---
+import '@/styles/global.css'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+import { type Alternate, absoluteUrl, cleanPath, locale, meta, ui } from '@/i18n/site'
+import { LOCALE_META } from '@/i18n/locales'
+
+interface Props {
+  title: string
+  description: string
+  /** Full <title>; defaults to "title · site name" */
+  metaTitle?: string | undefined
+  alternates?: Alternate[]
+  noindex?: boolean
+  ogType?: 'website' | 'article'
+}
+
+const {
+  title,
+  description,
+  metaTitle,
+  alternates = [],
+  noindex = false,
+  ogType = 'website',
+} = Astro.props
+
+const pageTitle = metaTitle ?? `${title} · ${ui.siteName}`
+const canonical = absoluteUrl(locale, cleanPath(Astro.url.pathname))
+// hreflang must include the page itself; x-default points to the English version when there is one.
+const hreflangs =
+  alternates.length > 0 ? [{ locale, href: canonical }, ...alternates] : []
+const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
+---
+
+<!doctype html>
+<html lang={meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    {hreflangs.map((a) => <link rel="alternate" hreflang={LOCALE_META[a.locale].lang} href={a.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
+    <Header alternates={alternates} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-radius: var(--radius);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+</style>

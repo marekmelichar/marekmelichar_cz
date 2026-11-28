@@ -1,0 +1,40 @@
+# Reverse proxy / static file server for all sites on the VPS.
+# Lives on the server at /srv/infra (copy this file + Caddyfile + .env there).
+#
+#   docker compose up -d                         # start
+#   docker compose exec caddy caddy reload -c /etc/caddy/Caddyfile   # after editing Caddyfile
+#
+# Only 80/443 are published. Anything else (Umami, Uptime Kuma, …) must bind to
+# 127.0.0.1 and be reached through Caddy, because Docker bypasses UFW for published ports.
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/sites:/srv/sites:ro
+      - caddy_data:/data # certificates: keep this volume
+      - caddy_config:/config
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  caddy_data:
+  caddy_config:

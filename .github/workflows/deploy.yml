@@ -1,0 +1,128 @@
+name: Deploy
+
+# Push to master → verify (CI) → upload to the VPS → atomic switch → health check
+# → automatic rollback if the health check fails.
+#
+# Manual run: "Run workflow" redeploys master, or rolls back when `rollback` is set.
+#
+# Required secrets (Settings → Environments → production):
+#   DEPLOY_SSH_KEY      private key of the `deploy` user (ed25519, no passphrase)
+#   DEPLOY_HOST         VPS hostname or IP
+#   DEPLOY_KNOWN_HOSTS  output of `ssh-keyscan -t ed25519 <host>` (pins the server key)
+# Optional variable:
+#   HEALTHCHECK_URLS    space-separated URLs to check after the switch, e.g.
+#                       "https://marekmelichar.cz/ https://marekmelichar.com/"
+#                       Leave empty until DNS points at the VPS.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: 'Roll back instead of deploying. "previous" or a release id (see release.sh list).'
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SITE_DIR: /srv/sites/marekmelichar
+
+jobs:
+  verify:
+    if: ${{ !inputs.rollback }}
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: verify
+    if: ${{ !inputs.rollback }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://marekmelichar.cz
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: infra/deploy
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host vps
+            HostName ${{ secrets.DEPLOY_HOST }}
+            User deploy
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Upload release
+        id: upload
+        run: |
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          ssh vps "mkdir -p $SITE_DIR/releases/$RELEASE"
+          # --link-dest hard-links files unchanged since the current release: fast, little disk.
+          rsync -az --delete --link-dest="$SITE_DIR/current/" dist/ "vps:$SITE_DIR/releases/$RELEASE/"
+
+      - name: Activate
+        run: ssh vps "SITE_DIR=$SITE_DIR bash -s -- activate ${{ steps.upload.outputs.release }}" < infra/deploy/release.sh
+
+      - name: Health check
+        id: health
+        if: vars.HEALTHCHECK_URLS != ''
+        run: |
+          for url in ${{ vars.HEALTHCHECK_URLS }}; do
+            curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null -w "%{http_code} $url\n" "$url"
+          done
+
+      - name: Roll back on failed health check
+        if: failure() && steps.health.conclusion == 'failure'
+        run: ssh vps "SITE_DIR=$SITE_DIR bash -s -- rollback" < infra/deploy/release.sh
+
+  rollback:
+    if: ${{ inputs.rollback }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: infra/deploy
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' \
+            "${{ secrets.DEPLOY_HOST }}" > ~/.ssh/config
+
+      - name: Roll back
+        env:
+          TARGET: ${{ inputs.rollback }}
+        run: |
+          [ "$TARGET" = previous ] && TARGET=""
+          ssh vps "SITE_DIR=$SITE_DIR bash -s -- rollback $TARGET" < infra/deploy/release.sh
+          ssh vps "SITE_DIR=$SITE_DIR bash -s -- list" < infra/deploy/release.sh

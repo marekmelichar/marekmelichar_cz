@@ -1,34 +1,38 @@
 {
-  "name": "marek-melichar-personal-website",
-  "description": "Marek Melichar Personal Website",
-  "version": "1.0.0",
-  "author": "Marek Melichar <marek.melichar@icloud.com>",
-  "dependencies": {
-    "gatsby": "^1.9.73",
-    "gatsby-link": "^1.6.22",
-    "gatsby-plugin-favicon": "^1.0.0",
-    "gatsby-plugin-google-analytics": "^1.0.12",
-    "gatsby-plugin-react-helmet": "^1.0.8",
-    "react-slick": "^0.15.4",
-    "typeface-open-sans": "0.0.45"
-  },
-  "keywords": [
-    "Marek",
-    "Melichar",
-    "Personal",
-    "Website",
-    "Webdesigner",
-    "Brno"
-  ],
+  "name": "marekmelichar-web",
+  "description": "Personal website of Marek Melichar: marekmelichar.cz (Czech) and marekmelichar.com (English)",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "license": "MIT",
-  "main": "n/a",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --trailing-comma es5 --no-semi --single-quote --write 'src/**/*.js'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "dev:en": "SITE_LOCALE=en astro dev --port 4322",
+    "build": "npm run build:cs && npm run build:en",
+    "build:cs": "SITE_LOCALE=cs astro build",
+    "build:en": "SITE_LOCALE=en astro build",
+    "preview:cs": "SITE_LOCALE=cs astro preview --port 4321 --ignore-lock",
+    "preview:en": "SITE_LOCALE=en astro preview --port 4322 --ignore-lock",
+    "check": "astro check",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run check && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/inter": "^5.3.0",
+    "astro": "^7.4.13"
   },
   "devDependencies": {
-    "prettier": "^1.7.4"
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
   }
 }

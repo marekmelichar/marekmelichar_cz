@@ -63,3 +63,11 @@ yarn-error.log
 
 # Rendered DNS zones
 infra/dns/out/
+
+# Astro
+dist/
+.astro/
+
+# Playwright
+test-results/
+playwright-report/

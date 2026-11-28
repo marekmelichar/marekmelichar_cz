@@ -37,7 +37,7 @@ Follow the header of `remote/marekmelichar-deploy-setup.sh`:
 2. Create the preview login. `htpasswd` prompts for the password, so it never appears on a command line. The file is mode 644 because the container's nginx user (UID 101) reads it through a bind mount:
 
    ```bash
-   ssh -t deploy@62.84.190.4 'mkdir -p ~/marekmelichar && docker run --rm -it httpd:2.4-alpine htpasswd -nB marek > ~/marekmelichar/preview.htpasswd && chmod 644 ~/marekmelichar/preview.htpasswd'
+   ssh -t deploy@62.84.190.4 'mkdir -p ~/marekmelichar && docker run --rm -it --user "$(id -u):$(id -g)" -v ~/marekmelichar:/out httpd:2.4-alpine htpasswd -cB /out/preview.htpasswd marek && chmod 644 ~/marekmelichar/preview.htpasswd'
    ```
 3. Copy the hook to `~/deploy-hooks/` and run the setup script. The exact commands are in its header.
 

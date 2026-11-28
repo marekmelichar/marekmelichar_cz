@@ -13,9 +13,6 @@ $TTL 300
 @                       IN  A       __VPS_IPV4__
 @                       IN  AAAA    __VPS_IPV6__
 www                     IN  CNAME   marekmelichar.cz.
-; Password-protected preview/staging of the same release (see infra/README.md)
-preview                 IN  A       __VPS_IPV4__
-preview                 IN  AAAA    __VPS_IPV6__
 
 ; --- Certificate authority restriction --------------------------------------
 @                       IN  CAA     0 issue "letsencrypt.org"

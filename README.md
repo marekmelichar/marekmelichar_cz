@@ -80,6 +80,6 @@ Same model as the notes and brno-cycle-explorer projects on the shared VPS:
 
 - **Deploy:** pushing to `master` runs CI, builds `ghcr.io/marekmelichar/marekmelichar_cz/web:<sha>`, and triggers the restricted deploy hook on the VPS (`docker compose pull && up -d`).
 - **Roll back:** `git revert` the bad commit and push.
-- **Preview before go-live:** password-protected `preview.marekmelichar.cz` / `preview.marekmelichar.com`.
+- **Preview before go-live:** password-protected `marek-cz.nettio.eu` / `marek-en.nettio.eu` (no DNS change needed).
 
 One-time setup (VPS-manager hook, nettio-platform edge config, secrets): [`infra/README.md`](infra/README.md).

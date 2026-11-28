@@ -17,6 +17,9 @@ services:
       - "443:443/udp" # HTTP/3
     environment:
       ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      # Preview hosts (basic auth). Hash from `caddy hash-password`; see infra/README.md.
+      PREVIEW_USER: ${PREVIEW_USER:?set PREVIEW_USER in .env}
+      PREVIEW_PASSWORD_HASH: ${PREVIEW_PASSWORD_HASH:?set PREVIEW_PASSWORD_HASH in .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /srv/sites:/srv/sites:ro

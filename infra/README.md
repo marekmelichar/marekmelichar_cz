@@ -7,6 +7,7 @@ Internet ──▶ Caddy (Docker, :80/:443, auto-TLS, HTTP/3)
               ├─ marekmelichar.cz   → current/cs
               ├─ marekmelichar.com  → current/en
               ├─ www.*              → 301 to apex
+              ├─ preview.*          → same release, password-protected, noindex
               └─ mta-sts.*          → /srv/sites/mta-sts
 DNS: Cloudflare (infra/dns)        Mail: Migadu (no mail runs on the VPS)
 ```
@@ -92,7 +93,25 @@ scp infra/dns/mta-sts.txt marek@<vps>:/srv/sites/mta-sts/.well-known/mta-sts.txt
 On the VPS:
 
 ```bash
-cd /srv/infra && echo "ACME_EMAIL=marek@marekmelichar.cz" > .env && docker compose up -d && docker compose logs -f
+cd /srv/infra && docker run --rm -it caddy:2.10-alpine caddy hash-password
+```
+Type the preview password at the prompt (it stays out of shell history) and copy the `$2a$…` hash. Then create `/srv/infra/.env`. Use **single quotes** around the hash, because it contains `$`:
+
+```bash
+cat > /srv/infra/.env <<'ENV'
+ACME_EMAIL=marek@marekmelichar.cz
+PREVIEW_USER=marek
+PREVIEW_PASSWORD_HASH='$2a$14$...paste-hash-here...'
+ENV
+chmod 600 /srv/infra/.env
+```
+Validate the config, then start:
+
+```bash
+docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile
+```
+```bash
+docker compose up -d && docker compose logs -f
 ```
 Caddy requests certificates as soon as DNS points at the VPS. Until then it logs ACME errors, which is expected.
 
@@ -127,12 +146,42 @@ Optional: under the environment, add _Required reviewers_ for a manual approval 
 | Roll back     | Actions → Deploy → Run workflow → `rollback: previous` (or a release id)  |
 | On the server | `SITE_DIR=/srv/sites/marekmelichar bash release.sh list \| rollback [id]` |
 
-## 5. Before the DNS cutover: test the VPS directly
+## 5. Preview before go-live
+
+`preview.marekmelichar.cz` and `preview.marekmelichar.com` serve **the same release as production**, behind a password and with `noindex`. Use them to approve the site, then keep them as permanent staging or remove them.
+
+1. **DNS**: add records at the current DNS provider (Websupport now, Cloudflare later). This doesn't affect the live site:
+
+   | Name                        | Type                         | Value  | TTL |
+   | --------------------------- | ---------------------------- | ------ | --- |
+   | `preview.marekmelichar.cz`  | A (+ AAAA if IPv6 is set up) | VPS IP | 300 |
+   | `preview.marekmelichar.com` | A (+ AAAA if IPv6 is set up) | VPS IP | 300 |
+
+   The Cloudflare zone files in `infra/dns/` already contain them.
+2. **Deploy** at least once (merge to `master` or _Actions → Deploy → Run workflow_).
+3. **Wait** until `dig +short preview.marekmelichar.cz` returns the VPS IP. Caddy then gets the certificates by itself: check with `docker compose logs caddy | grep -i certificate`.
+4. **Open** <https://preview.marekmelichar.cz> and <https://preview.marekmelichar.com>, and log in with `PREVIEW_USER` and the password.
+
+Known differences from production:
+
+- The **CZ/EN switch** and `canonical`/`hreflang` URLs point to the production domains. That's intentional, so the HTML is exactly what goes live. Navigate the other language through its own preview host.
+- Responses carry `Cache-Control: private, no-store` and `X-Robots-Tag: noindex`.
+
+Go-live checklist on preview:
+
+- [ ] All pages in both languages, on desktop and phone, in light and dark mode
+- [ ] Contact details, email and phone links
+- [ ] Old URLs redirect: `/kontakt/` → `/kontakt`
+- [ ] Unknown URL shows the styled 404 page
+- [ ] Security headers present: `curl -sI -u marek https://preview.marekmelichar.cz/` (full scan with securityheaders.com after go-live)
+
+**Retire later** (optional): delete the preview section from the Caddyfile and the two `PREVIEW_*` lines from `compose.yml` and `.env`, run `docker compose up -d`, then remove the DNS records.
+
+Without a preview record, you can still test the production hostnames directly against the VPS (`-k` until Caddy has a real certificate):
 
 ```bash
 curl -sk --resolve marekmelichar.cz:443:<vps-ip> https://marekmelichar.cz/ | head
 ```
-(`-k` is needed until Caddy has a real certificate.)
 
 ## 6. Backups and monitoring
 

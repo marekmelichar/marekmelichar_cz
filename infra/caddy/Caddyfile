@@ -77,6 +77,34 @@ www.marekmelichar.com {
 	redir https://marekmelichar.com{uri} permanent
 }
 
+# --- Password-protected preview / staging ------------------------------------------
+# Serves the SAME release as production, so what you approve here is exactly what
+# goes live. Needs DNS A records for preview.* → VPS and PREVIEW_* in .env
+# (see infra/README.md, "Preview before go-live"). To retire: delete this section
+# and the two PREVIEW_* lines in compose.yml, then reload.
+
+(preview) {
+	basic_auth {
+		{$PREVIEW_USER} {$PREVIEW_PASSWORD_HASH}
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		# Don't let browsers or proxies cache content from behind the password.
+		# ">" defers the set, so it overrides the Cache-Control from astro_site.
+		>Cache-Control "private, no-store"
+	}
+}
+
+preview.marekmelichar.cz {
+	import preview
+	import astro_site cs
+}
+
+preview.marekmelichar.com {
+	import preview
+	import astro_site en
+}
+
 # --- MTA-STS policy for both mail domains (see infra/dns) ------------------------
 
 mta-sts.marekmelichar.cz, mta-sts.marekmelichar.com {

@@ -49,7 +49,7 @@ test.describe('pages', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
       await expect(page.locator('h1')).toHaveCount(1)
 
-      // Clean URL: no .html, no trailing slash (matches Caddy and the sitemap)
+      // Clean URL: no .html, no trailing slash (matches infra/web/nginx.conf and the sitemap)
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
         'href',
         path === '/' ? `${site.origin}/` : `${site.origin}${path}`,

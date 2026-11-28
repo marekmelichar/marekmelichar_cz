@@ -1,7 +1,7 @@
 ; =============================================================================
 ; marekmelichar.com — target zone for Cloudflare DNS (BIND import format)
 ;
-; Web:   Contabo VPS (Caddy) — English version of the site
+; Web:   Contabo VPS (edge-nginx → marekmelichar-web) — English version of the site
 ; Mail:  Migadu (alias domain → same mailbox as marekmelichar.cz)
 ; Do NOT import this file directly — run ./render.sh first (fills placeholders).
 ; On import in Cloudflare: leave "Proxy imported DNS records" UNCHECKED.
@@ -42,7 +42,7 @@ _submissions._tcp       IN  SRV     0 1 465 smtp.migadu.com.
 _imaps._tcp             IN  SRV     0 1 993 imap.migadu.com.
 _pop3s._tcp             IN  SRV     0 1 995 pop.migadu.com.
 
-; --- Transport security for inbound mail (policy served by Caddy on the VPS) -
+; --- Transport security for inbound mail (policy served by the web container) -
 mta-sts                 IN  A       __VPS_IPV4__
 mta-sts                 IN  AAAA    __VPS_IPV6__
 _mta-sts                IN  TXT     "v=STSv1; id=__MTASTS_ID__"

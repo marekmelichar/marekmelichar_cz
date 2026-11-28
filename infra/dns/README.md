@@ -11,11 +11,11 @@ Target DNS for the move from Websupport to **Cloudflare DNS + Contabo VPS + Miga
 
 ## Placeholders
 
-| Placeholder                                      | Where to get it                                                        |
-| ------------------------------------------------ | ---------------------------------------------------------------------- |
-| `__VPS_IPV4__` / `__VPS_IPV6__`                  | Contabo panel (IPv6: make sure it is enabled on the VPS: `ip -6 addr`) |
-| `__MIGADU_VERIFY_CZ__` / `__MIGADU_VERIFY_COM__` | Migadu → Domains → _domain_ → DNS Configuration                        |
-| `__MTASTS_ID__`                                  | Auto (timestamp). Bump whenever `mta-sts.txt` changes                  |
+| Placeholder                                      | Where to get it                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `__VPS_IPV4__` / `__VPS_IPV6__`                  | Default to the shared VPS (`62.84.190.4`, `2a02:c207:2291:4825::1`); override if it changes |
+| `__MIGADU_VERIFY_CZ__` / `__MIGADU_VERIFY_COM__` | Migadu → Domains → _domain_ → DNS Configuration                                             |
+| `__MTASTS_ID__`                                  | Auto (timestamp). Bump whenever `mta-sts.txt` changes                                       |
 
 ## Steps
 
@@ -28,7 +28,7 @@ Target DNS for the move from Websupport to **Cloudflare DNS + Contabo VPS + Miga
 3. **Cloudflare**: _Add a domain_ → _Import DNS records_ → upload `out/<domain>.zone`.
    - **Uncheck** "Proxy imported DNS records". Everything stays DNS-only (grey cloud).
    - Check the imported list against the zone file.
-4. **Caddy**: the MTA-STS policy is already served by `infra/caddy/Caddyfile`. Copy `mta-sts.txt` to `/srv/sites/mta-sts/.well-known/mta-sts.txt` on the VPS (see `infra/README.md`).
+4. **VPS**: the MTA-STS policy is baked into the web image (`infra/web/nginx.conf`). Edge-nginx only needs the `mta-sts.*` server names and certificates (see `infra/README.md`, step 2).
 5. **Websupport**: change the nameservers to the two that Cloudflare assigns. For .cz, the change goes through CZ.NIC and usually takes effect within an hour.
 6. **Cloudflare → DNS → Settings → Enable DNSSEC**, then add the DS record at the registrar.
 7. **Verify** (wait for the NS change to propagate first):
@@ -57,7 +57,7 @@ Dropped on purpose. Both domains currently have these:
 | `mailin1`, `mailin2`, `mail`, `imap`, `smtp`, `webmail` | Websupport mail hosts. Clients now use `imap.migadu.com` / `smtp.migadu.com` |
 | `mail._domainkey`                                       | Websupport DKIM key                                                          |
 | `autodiscover` CNAME → `web.prod.bts.websupport.sk`     | Replaced by `autoconfig` + SRV records                                       |
-| `ftp`                                                   | Not needed. Deploys go over SSH/rsync                                        |
+| `ftp`                                                   | Not needed. Deploys are container images                                     |
 
 > imapsync still needs the old IMAP server **after** the cutover. Use the
 > Websupport hostname directly (`m1-u5-ing.websupport.sk`, currently 45.13.137.116)

@@ -1,197 +1,123 @@
-# Infrastructure: Contabo VPS
+# Infrastructure: Contabo VPS (shared with notes, cyklo)
+
+This site deploys **the same way as `notes` and `brno-cycle-explorer`** on the existing VPS (`62.84.190.4`):
 
 ```
-GitHub (master) ──CI──▶ build cs + en ──rsync/SSH──▶ VPS /srv/sites/marekmelichar/releases/<id>
-                                                      └─ current ─▶ releases/<id>   (atomic symlink)
-Internet ──▶ Caddy (Docker, :80/:443, auto-TLS, HTTP/3)
-              ├─ marekmelichar.cz   → current/cs
-              ├─ marekmelichar.com  → current/en
-              ├─ www.*              → 301 to apex
-              ├─ preview.*          → same release, password-protected, noindex
-              └─ mta-sts.*          → /srv/sites/mta-sts
+GitHub (master) ─CI─▶ build image ─push─▶ ghcr.io/marekmelichar/marekmelichar_cz/web:<sha>
+        └─ssh "deploy <sha>" (forced-command key)─▶ VPS hook (VPS-manager repo)
+                                                    └─ docker compose pull && up -d  (/home/deploy/marekmelichar)
+
+Internet ─▶ edge-nginx + certbot (nettio-platform repo, :80/:443, TLS + HSTS)
+              └─ edge network ─▶ marekmelichar-web:8080  (this repo's image, infra/web/nginx.conf)
+                                   ├─ marekmelichar.cz          → cs build
+                                   ├─ marekmelichar.com         → en build
+                                   ├─ www.*                     → 301 to apex
+                                   ├─ preview.*                 → same build, basic auth, noindex
+                                   └─ mta-sts.*                 → mail policy (infra/dns/mta-sts.txt)
 DNS: Cloudflare (infra/dns)        Mail: Migadu (no mail runs on the VPS)
 ```
 
-| Path                | What                                                   |
-| ------------------- | ------------------------------------------------------ |
-| `caddy/Caddyfile`   | All sites, security headers, caching, 404 handling     |
-| `caddy/compose.yml` | Hardened Caddy container                               |
-| `deploy/release.sh` | Activate / roll back / list releases (runs on the VPS) |
-| `dns/`              | Cloudflare zone files + MTA-STS policy                 |
+| Where                             | What                                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `Dockerfile`                      | Multi-stage: Astro build → `nginx-unprivileged`                                                       |
+| `infra/web/nginx.conf`            | Host routing, clean URLs, caching, 404, preview auth, MTA-STS. Tested locally against the real build. |
+| `infra/web/security-headers.conf` | CSP and other headers (HSTS comes from edge-nginx)                                                    |
+| `docker-compose.prod.yml`         | Compose project `marekmelichar`, joins the external `edge` network                                    |
+| `.github/workflows/deploy.yml`    | verify → image → hook → optional live check                                                           |
+| **nettio-platform** repo          | `nginx/sites/marekmelichar.conf` + certificates (step 2)                                              |
+| **VPS-manager** repo              | `remote/marekmelichar-deploy-hook.sh` + key setup (step 1)                                            |
 
-## 1. One-time VPS setup (Ubuntu 24.04 LTS / Debian 12)
+## 1. VPS-manager: deploy hook and key
 
-Run as root on a fresh VPS. **Take a Contabo snapshot first.**
+Copy the cyklo setup, because it has the same shape (one compose file, `IMAGE_TAG` in `.env`):
 
-```bash
-apt update && apt full-upgrade -y
-apt install -y ca-certificates curl rsync ufw unattended-upgrades
-dpkg-reconfigure -plow unattended-upgrades
-```
+1. `remote/cyklo-deploy-hook.sh` → `remote/marekmelichar-deploy-hook.sh`, then change:
 
-Docker (official repository):
+   | Setting                           | cyklo                               | marekmelichar                       |
+   | --------------------------------- | ----------------------------------- | ----------------------------------- |
+   | GitHub repo                       | `marekmelichar/brno-cycle-explorer` | `marekmelichar/marekmelichar_cz`    |
+   | Branch whose head may be deployed | `main`                              | **`master`**                        |
+   | Compose dir / project             | `~/cyklo` / `cyklo`                 | `~/marekmelichar` / `marekmelichar` |
+   | Files fetched from the commit     | `docker-compose.prod.yml`           | `docker-compose.prod.yml` (same)    |
 
-```bash
-curl -fsSL https://get.docker.com | sh
-```
+2. New deploy key:
 
-Users: `marek` for administration (sudo + docker), `deploy` for CI only (no sudo, no docker):
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C "marekmelichar-deploy" -f marekmelichar_deploy
+   ```
 
-```bash
-adduser --disabled-password --gecos "" marek && usermod -aG sudo,docker marek
-adduser --disabled-password --gecos "" deploy
-install -d -m 700 -o marek -g marek /home/marek/.ssh
-install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
-```
-Put your personal public key into `/home/marek/.ssh/authorized_keys` and the CI public key (step 3) into `/home/deploy/.ssh/authorized_keys`; `chmod 600` both. Set a sudo password with `passwd marek`.
+   Add the public key to `/home/deploy/.ssh/authorized_keys` with the same forced-command options as the cyklo key, pointing at `~/deploy-hooks/marekmelichar-deploy-hook.sh`.
+3. GitHub → this repo → Settings → Secrets → **`MAREKMELICHAR_DEPLOY_KEY`** = the private key. Then delete the local copy.
 
-SSH hardening: **test login as `marek` in a second terminal before closing the root session.**
+## 2. nettio-platform: edge-nginx site and certificates
 
-```bash
-cat > /etc/ssh/sshd_config.d/10-hardening.conf <<'EOF'
-PermitRootLogin no
-PasswordAuthentication no
-KbdInteractiveAuthentication no
-PubkeyAuthentication yes
-AllowUsers marek deploy
-MaxAuthTries 3
-X11Forwarding no
-EOF
-sshd -t && systemctl reload ssh
-```
+Copy `nginx/sites/cyklo.conf` → `nginx/sites/marekmelichar.conf` and adapt:
 
-Firewall: allow only SSH, HTTP and HTTPS (TCP + UDP for HTTP/3):
+- **`server_name`s** (each needs a certificate):
+  - `marekmelichar.cz`, `www.marekmelichar.cz`, `preview.marekmelichar.cz`, `mta-sts.marekmelichar.cz`
+  - the same four for `.com`
+- **Upstream** `http://marekmelichar-web:8080` with Docker DNS re-resolution, as cyklo does (`resolver 127.0.0.11` + variable `proxy_pass`).
+- **Pass the original host** with `proxy_set_header Host $host;`. The container routes by hostname, and unknown hosts get a 404.
+- **Keep the HTTP→HTTPS redirect, ACME passthrough, TLS settings and HSTS** exactly as in the other sites. The container sets every other header.
+- **Bodies are tiny**, so no `client_max_body_size` is needed.
 
-```bash
-ufw default deny incoming && ufw default allow outgoing
-ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp
-ufw enable
-```
+**Certificates need DNS first**, so issue them in two batches:
 
-Brute-force protection (CrowdSec with nftables bouncer):
+| When          | Hostnames                                               | DNS at that moment                          |
+| ------------- | ------------------------------------------------------- | ------------------------------------------- |
+| Now (preview) | `preview.marekmelichar.cz`, `preview.marekmelichar.com` | Add A records at Websupport → `62.84.190.4` |
+| Cutover       | apex, `www`, `mta-sts` for both domains                 | Cloudflare zones from `infra/dns/`          |
+
+Add each `server` block only once its certificate exists, so `nginx -t` doesn't fail on a missing certificate file.
+
+## 3. On the VPS (one time)
 
 ```bash
-curl -s https://install.crowdsec.net | sh
-apt install -y crowdsec crowdsec-firewall-bouncer-nftables
+mkdir -p /home/deploy/marekmelichar && cd /home/deploy/marekmelichar
 ```
-
-Directories:
+Preview password file. `htpasswd` prompts for the password, so it stays out of shell history. The nginx user in the image is UID 101:
 
 ```bash
-install -d -m 755 -o deploy -g deploy /srv/sites/marekmelichar/releases
-install -d -m 755 -o marek -g marek /srv/infra /srv/sites/mta-sts/.well-known
+htpasswd -cB preview.htpasswd marek && sudo chown 101:101 preview.htpasswd && sudo chmod 400 preview.htpasswd
 ```
+(No `htpasswd` on the host? Use `docker run --rm -it httpd:2.4-alpine htpasswd -nB marek > preview.htpasswd`.)
 
-## 2. Caddy
+The `edge` network already exists (nettio-platform owns it). The hook writes `.env` with `IMAGE_TAG` on every deploy.
 
-From your machine:
+## 4. GitHub (one time)
 
-```bash
-scp infra/caddy/Caddyfile infra/caddy/compose.yml marek@<vps>:/srv/infra/
-scp infra/dns/mta-sts.txt marek@<vps>:/srv/sites/mta-sts/.well-known/mta-sts.txt
-```
-On the VPS:
+- **After the first image push**, make the package public: GitHub → Packages → `marekmelichar_cz/web` → Package settings → Change visibility → Public. The other projects do the same, so the VPS needs no registry login.
+- **Optional:** variable `HEALTHCHECK_URLS` = `https://marekmelichar.cz/ https://marekmelichar.com/`, **after** the DNS cutover.
 
-```bash
-cd /srv/infra && docker run --rm -it caddy:2.10-alpine caddy hash-password
-```
-Type the preview password at the prompt (it stays out of shell history) and copy the `$2a$…` hash. Then create `/srv/infra/.env`. Use **single quotes** around the hash, because it contains `$`:
+## 5. Deploy, roll back
 
-```bash
-cat > /srv/infra/.env <<'ENV'
-ACME_EMAIL=marek@marekmelichar.cz
-PREVIEW_USER=marek
-PREVIEW_PASSWORD_HASH='$2a$14$...paste-hash-here...'
-ENV
-chmod 600 /srv/infra/.env
-```
-Validate the config, then start:
+| Action                | How                                                                                                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Deploy                | Merge to `master` (or _Actions → Build and Deploy → Run workflow_)                                                                                                                         |
+| Roll back (normal)    | `git revert` the bad commit and push. The hook only deploys the head of `master`.                                                                                                          |
+| Roll back (emergency) | On the VPS: set `IMAGE_TAG=<older sha>` in `~/marekmelichar/.env`, then `docker compose -f docker-compose.prod.yml up -d`                                                                  |
+| Logs                  | `docker logs marekmelichar-web`                                                                                                                                                            |
+| Local image test      | `docker build -t mm-web . && docker run --rm -p 8080:8080 -v $PWD/preview.htpasswd:/etc/nginx/secrets/preview.htpasswd:ro mm-web`, then `curl -H 'Host: marekmelichar.cz' localhost:8080/` |
 
-```bash
-docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile
-```
-```bash
-docker compose up -d && docker compose logs -f
-```
-Caddy requests certificates as soon as DNS points at the VPS. Until then it logs ACME errors, which is expected.
+## 6. Preview before go-live
 
-After editing the Caddyfile: `docker compose exec caddy caddy reload -c /etc/caddy/Caddyfile`.
+<https://preview.marekmelichar.cz> and <https://preview.marekmelichar.com> serve **the same image as production**, behind basic auth, with `noindex` and `Cache-Control: private, no-store`.
 
-## 3. CI deploy key and GitHub settings
+- The CZ/EN switch and `canonical`/`hreflang` point at the production domains on purpose, because the HTML is exactly what goes live. Open the other preview host directly.
 
-```bash
-ssh-keygen -t ed25519 -N "" -C "github-actions-deploy" -f deploy_key
-ssh-keyscan -t ed25519 <vps-host>          # → DEPLOY_KNOWN_HOSTS
-```
-
-GitHub → Settings → Environments → **production**:
-
-| Kind     | Name                 | Value                                                                              |
-| -------- | -------------------- | ---------------------------------------------------------------------------------- |
-| Secret   | `DEPLOY_SSH_KEY`     | contents of `deploy_key` (private)                                                 |
-| Secret   | `DEPLOY_HOST`        | VPS IP or hostname                                                                 |
-| Secret   | `DEPLOY_KNOWN_HOSTS` | `ssh-keyscan` output                                                               |
-| Variable | `HEALTHCHECK_URLS`   | `https://marekmelichar.cz/ https://marekmelichar.com/` (set after the DNS cutover) |
-
-`deploy_key.pub` → `/home/deploy/.ssh/authorized_keys`. Then delete the local private key.
-
-Optional: under the environment, add _Required reviewers_ for a manual approval step before production.
-
-## 4. Deploy, roll back, inspect
-
-| Action        | How                                                                       |
-| ------------- | ------------------------------------------------------------------------- |
-| Deploy        | Push / merge to `master`                                                  |
-| Redeploy      | Actions → Deploy → Run workflow                                           |
-| Roll back     | Actions → Deploy → Run workflow → `rollback: previous` (or a release id)  |
-| On the server | `SITE_DIR=/srv/sites/marekmelichar bash release.sh list \| rollback [id]` |
-
-## 5. Preview before go-live
-
-`preview.marekmelichar.cz` and `preview.marekmelichar.com` serve **the same release as production**, behind a password and with `noindex`. Use them to approve the site, then keep them as permanent staging or remove them.
-
-1. **DNS**: add records at the current DNS provider (Websupport now, Cloudflare later). This doesn't affect the live site:
-
-   | Name                        | Type                         | Value  | TTL |
-   | --------------------------- | ---------------------------- | ------ | --- |
-   | `preview.marekmelichar.cz`  | A (+ AAAA if IPv6 is set up) | VPS IP | 300 |
-   | `preview.marekmelichar.com` | A (+ AAAA if IPv6 is set up) | VPS IP | 300 |
-
-   The Cloudflare zone files in `infra/dns/` already contain them.
-2. **Deploy** at least once (merge to `master` or _Actions → Deploy → Run workflow_).
-3. **Wait** until `dig +short preview.marekmelichar.cz` returns the VPS IP. Caddy then gets the certificates by itself: check with `docker compose logs caddy | grep -i certificate`.
-4. **Open** <https://preview.marekmelichar.cz> and <https://preview.marekmelichar.com>, and log in with `PREVIEW_USER` and the password.
-
-Known differences from production:
-
-- The **CZ/EN switch** and `canonical`/`hreflang` URLs point to the production domains. That's intentional, so the HTML is exactly what goes live. Navigate the other language through its own preview host.
-- Responses carry `Cache-Control: private, no-store` and `X-Robots-Tag: noindex`.
-
-Go-live checklist on preview:
+Go-live checklist:
 
 - [ ] All pages in both languages, on desktop and phone, in light and dark mode
 - [ ] Contact details, email and phone links
-- [ ] Old URLs redirect: `/kontakt/` → `/kontakt`
+- [ ] Old URL redirects: `/kontakt/` → `/kontakt`
 - [ ] Unknown URL shows the styled 404 page
-- [ ] Security headers present: `curl -sI -u marek https://preview.marekmelichar.cz/` (full scan with securityheaders.com after go-live)
+- [ ] Headers: `curl -sI -u marek https://preview.marekmelichar.cz/`
 
-**Retire later** (optional): delete the preview section from the Caddyfile and the two `PREVIEW_*` lines from `compose.yml` and `.env`, run `docker compose up -d`, then remove the DNS records.
+**After launch:** keep the preview hosts as staging, or remove their `server_name`s from the edge config and their DNS records.
 
-Without a preview record, you can still test the production hostnames directly against the VPS (`-k` until Caddy has a real certificate):
-
-```bash
-curl -sk --resolve marekmelichar.cz:443:<vps-ip> https://marekmelichar.cz/ | head
-```
-
-## 6. Backups and monitoring
-
-- **Site content** is reproducible from Git, so it needs no backup.
-- **Back up**: `/srv/infra` (config + `.env`) and the `caddy_data` volume (certificates, which can be re-issued but are rate-limited). Use `restic` to Hetzner Storage Box or Backblaze B2 on a daily timer.
-- **Monitoring**: external uptime and certificate-expiry checks (Better Stack / UptimeRobot), or Uptime Kuma bound to `127.0.0.1` behind Caddy.
-
-## 7. Verify security
+## 7. Verify after the DNS cutover
 
 - <https://www.ssllabs.com/ssltest/> → A+
 - <https://securityheaders.com> → A+
 - <https://internet.nl> → web + mail 100 %
-- `nmap -Pn <vps-ip>` from outside → only 22, 80, 443 open
+- `curl -s https://mta-sts.marekmelichar.cz/.well-known/mta-sts.txt`

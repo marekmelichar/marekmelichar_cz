@@ -16,7 +16,7 @@ export default defineConfig({
   site: LOCALE_META[locale].origin,
   outDir: `dist/${locale}`,
   // Clean URLs without a trailing slash (/kontakt). Files are emitted as kontakt.html;
-  // Caddy maps /kontakt → kontakt.html and 308-redirects /kontakt/ → /kontakt.
+  // nginx (infra/web/nginx.conf) maps /kontakt → kontakt.html and redirects /kontakt/ → /kontakt.
   trailingSlash: 'never',
   build: {
     format: 'file',

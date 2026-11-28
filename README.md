@@ -1,19 +1,19 @@
 # marekmelichar.cz / marekmelichar.com
 
 Personal website of Marek Melichar: Czech on **marekmelichar.cz**, English on **marekmelichar.com**.
-Built with [Astro](https://astro.build) as fully static HTML (no client JavaScript), served by Caddy on a VPS.
+Built with [Astro](https://astro.build) as fully static HTML (no client JavaScript), served from a small nginx container on the shared VPS.
 
 ## Stack
 
-| Layer     | Choice                                                                             |
-| --------- | ---------------------------------------------------------------------------------- |
-| Framework | Astro 7, static output, TypeScript strict                                          |
-| Content   | MDX + typed content collections (Zod)                                              |
-| Styling   | Plain CSS with design tokens, automatic light/dark                                 |
-| Images    | `astro:assets` → AVIF/WebP                                                         |
-| Quality   | Biome (lint + format), `astro check`, Playwright smoke tests                       |
-| Delivery  | GitHub Actions → rsync → atomic release switch on the VPS                          |
-| Hosting   | Caddy (auto-TLS, HTTP/3, strict CSP) on Contabo, DNS on Cloudflare, mail on Migadu |
+| Layer     | Choice                                                                                               |
+| --------- | ---------------------------------------------------------------------------------------------------- |
+| Framework | Astro 7, static output, TypeScript strict                                                            |
+| Content   | MDX + typed content collections (Zod)                                                                |
+| Styling   | Plain CSS with design tokens, automatic light/dark                                                   |
+| Images    | `astro:assets` → AVIF/WebP                                                                           |
+| Quality   | Biome (lint + format), `astro check`, Playwright smoke tests                                         |
+| Delivery  | GitHub Actions → image on GHCR → restricted deploy hook on the VPS                                   |
+| Hosting   | nginx-unprivileged behind edge-nginx (nettio-platform) on Contabo, DNS on Cloudflare, mail on Migadu |
 
 ## How the two languages work
 
@@ -42,7 +42,7 @@ src/
   layouts/Base.astro      <head>, SEO, hreflang, header, footer
   pages/                  routes ([...slug] renders the `pages` collection)
   styles/global.css       design tokens + base styles
-infra/                    VPS, Caddy, deploy and DNS (see infra/README.md)
+infra/                    container nginx config, DNS (see infra/README.md)
 tests/                    Playwright smoke tests
 ```
 
@@ -76,5 +76,10 @@ Commit, push and merge to `master`. The post is live about a minute later.
 
 ## Deployment
 
-Pushing to `master` runs CI, deploys a new release, health-checks it, and rolls back automatically if the check fails.
-Manual rollback: _Actions → Deploy → Run workflow → rollback: previous_. Server setup and secrets: [`infra/README.md`](infra/README.md).
+Same model as the notes and brno-cycle-explorer projects on the shared VPS:
+
+- **Deploy:** pushing to `master` runs CI, builds `ghcr.io/marekmelichar/marekmelichar_cz/web:<sha>`, and triggers the restricted deploy hook on the VPS (`docker compose pull && up -d`).
+- **Roll back:** `git revert` the bad commit and push.
+- **Preview before go-live:** password-protected `preview.marekmelichar.cz` / `preview.marekmelichar.com`.
+
+One-time setup (VPS-manager hook, nettio-platform edge config, secrets): [`infra/README.md`](infra/README.md).

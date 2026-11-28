@@ -3,7 +3,7 @@
  * so it must stay free of `astro:*` imports.
  *
  * Each locale is built as a separate static site (see package.json `build:*`)
- * and served on its own domain by Caddy.
+ * and served on its own domain by the web container (infra/web/nginx.conf).
  */
 export const LOCALES = ['cs', 'en'] as const
 export type Locale = (typeof LOCALES)[number]

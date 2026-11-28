@@ -21,7 +21,7 @@ export const absoluteUrl = (l: Locale, path: string) => new URL(path, LOCALE_MET
 
 /**
  * Public URL path of the page being rendered: "/kontakt.html" → "/kontakt", "/index.html" → "/".
- * Matches what Caddy serves (clean URLs, no trailing slash).
+ * Matches what the web container serves (clean URLs, no trailing slash).
  */
 export const cleanPath = (pathname: string) =>
   pathname

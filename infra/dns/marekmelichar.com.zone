@@ -1,0 +1,46 @@
+; =============================================================================
+; marekmelichar.com — target zone for Cloudflare DNS (BIND import format)
+;
+; Web:   Contabo VPS (Caddy) — English version of the site
+; Mail:  Migadu (alias domain → same mailbox as marekmelichar.cz)
+; Do NOT import this file directly — run ./render.sh first (fills placeholders).
+; On import in Cloudflare: leave "Proxy imported DNS records" UNCHECKED.
+; SOA and NS are managed by Cloudflare and intentionally omitted.
+; =============================================================================
+$ORIGIN marekmelichar.com.
+$TTL 300
+
+; --- Web (VPS) ---------------------------------------------------------------
+@                       IN  A       __VPS_IPV4__
+@                       IN  AAAA    __VPS_IPV6__
+www                     IN  CNAME   marekmelichar.com.
+
+; --- Certificate authority restriction --------------------------------------
+@                       IN  CAA     0 issue "letsencrypt.org"
+@                       IN  CAA     0 issuewild ";"
+@                       IN  CAA     0 iodef "mailto:postmaster@marekmelichar.cz"
+
+; --- Mail: Migadu ------------------------------------------------------------
+@                       IN  TXT     "hosted-email-verify=__MIGADU_VERIFY_COM__"
+@                       IN  MX      10 aspmx1.migadu.com.
+@                       IN  MX      20 aspmx2.migadu.com.
+@                       IN  TXT     "v=spf1 include:spf.migadu.com -all"
+key1._domainkey         IN  CNAME   key1.marekmelichar.com._domainkey.migadu.com.
+key2._domainkey         IN  CNAME   key2.marekmelichar.com._domainkey.migadu.com.
+key3._domainkey         IN  CNAME   key3.marekmelichar.com._domainkey.migadu.com.
+
+; DMARC reports go to the .cz mailbox (authorised in the .cz zone)
+_dmarc                  IN  TXT     "v=DMARC1; p=quarantine; adkim=s; aspf=s; rua=mailto:dmarc@marekmelichar.cz"
+
+; --- Mail client auto-configuration -----------------------------------------
+autoconfig              IN  CNAME   autoconfig.migadu.com.
+_autodiscover._tcp      IN  SRV     0 1 443 autodiscover.migadu.com.
+_submissions._tcp       IN  SRV     0 1 465 smtp.migadu.com.
+_imaps._tcp             IN  SRV     0 1 993 imap.migadu.com.
+_pop3s._tcp             IN  SRV     0 1 995 pop.migadu.com.
+
+; --- Transport security for inbound mail (policy served by Caddy on the VPS) -
+mta-sts                 IN  A       __VPS_IPV4__
+mta-sts                 IN  AAAA    __VPS_IPV6__
+_mta-sts                IN  TXT     "v=STSv1; id=__MTASTS_ID__"
+_smtp._tls              IN  TXT     "v=TLSRPTv1; rua=mailto:tlsrpt@marekmelichar.cz"

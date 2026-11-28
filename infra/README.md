@@ -24,65 +24,43 @@ DNS: Cloudflare (infra/dns)        Mail: Migadu (no mail runs on the VPS)
 | `infra/web/security-headers.conf` | CSP and other headers (HSTS comes from edge-nginx)                                                    |
 | `docker-compose.prod.yml`         | Compose project `marekmelichar`, joins the external `edge` network                                    |
 | `.github/workflows/deploy.yml`    | verify → image → hook → optional live check                                                           |
-| **nettio-platform** repo          | `nginx/sites/marekmelichar.conf` + certificates (step 2)                                              |
-| **VPS-manager** repo              | `remote/marekmelichar-deploy-hook.sh` + key setup (step 1)                                            |
+| **VPS-manager** repo              | `remote/marekmelichar-deploy-{hook,setup}.sh`, branch `site/marekmelichar` (step 1)                   |
+| **nettio-platform** repo          | `nginx/sites/marekmelichar-preview.conf` (now) + `marekmelichar.conf` (at cutover) (step 2)           |
 
-## 1. VPS-manager: deploy hook and key
+## 1. VPS-manager: deploy hook and key (branch `site/marekmelichar`)
 
-Copy the cyklo setup, because it has the same shape (one compose file, `IMAGE_TAG` in `.env`):
+Copied from the cyklo hook. It deploys only the head of **`master`** (this repo's default branch), allows only `ghcr.io/marekmelichar/marekmelichar_cz/web:${IMAGE_TAG}`, and refuses to run without `~/marekmelichar/preview.htpasswd`. It was rehearsed with stubs against this repo's real `docker-compose.prod.yml`.
 
-1. `remote/cyklo-deploy-hook.sh` → `remote/marekmelichar-deploy-hook.sh`, then change:
+Follow the header of `remote/marekmelichar-deploy-setup.sh`:
 
-   | Setting                           | cyklo                               | marekmelichar                       |
-   | --------------------------------- | ----------------------------------- | ----------------------------------- |
-   | GitHub repo                       | `marekmelichar/brno-cycle-explorer` | `marekmelichar/marekmelichar_cz`    |
-   | Branch whose head may be deployed | `main`                              | **`master`**                        |
-   | Compose dir / project             | `~/cyklo` / `cyklo`                 | `~/marekmelichar` / `marekmelichar` |
-   | Files fetched from the commit     | `docker-compose.prod.yml`           | `docker-compose.prod.yml` (same)    |
-
-2. New deploy key:
+1. Generate the key `marekmelichar-github-deploy` on your machine. Put the private key in this repo's secret **`MAREKMELICHAR_DEPLOY_KEY`** and paste the public key into the setup script.
+2. Create the preview login. `htpasswd` prompts for the password, so it never appears on a command line. The file is mode 644 because the container's nginx user (UID 101) reads it through a bind mount:
 
    ```bash
-   ssh-keygen -t ed25519 -N "" -C "marekmelichar-deploy" -f marekmelichar_deploy
+   ssh -t deploy@62.84.190.4 'mkdir -p ~/marekmelichar && docker run --rm -it httpd:2.4-alpine htpasswd -nB marek > ~/marekmelichar/preview.htpasswd && chmod 644 ~/marekmelichar/preview.htpasswd'
    ```
+3. Copy the hook to `~/deploy-hooks/` and run the setup script. The exact commands are in its header.
 
-   Add the public key to `/home/deploy/.ssh/authorized_keys` with the same forced-command options as the cyklo key, pointing at `~/deploy-hooks/marekmelichar-deploy-hook.sh`.
-3. GitHub → this repo → Settings → Secrets → **`MAREKMELICHAR_DEPLOY_KEY`** = the private key. Then delete the local copy.
+## 2. nettio-platform: edge sites and certificates
 
-## 2. nettio-platform: edge-nginx site and certificates
+These are own domains, not `*.nettio.eu`, so **DNS must point at the VPS before each certificate**. nginx also refuses a site file whose certificate doesn't exist yet. Hence two branches:
 
-Copy `nginx/sites/cyklo.conf` → `nginx/sites/marekmelichar.conf` and adapt:
+| Branch                       | Site file                    | Names                                   | Certificate (`certbot/new-cert.sh <email> …`)                                     | Merge + `./deploy.sh`                                |
+| ---------------------------- | ---------------------------- | --------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `site/marekmelichar-preview` | `marekmelichar-preview.conf` | `preview.marekmelichar.{cz,com}`        | `preview.marekmelichar.cz preview.marekmelichar.com`                              | After the preview A/AAAA records exist at Websupport |
+| `site/marekmelichar`         | `marekmelichar.conf`         | apex, `www`, `mta-sts` for both domains | `marekmelichar.cz www.marekmelichar.cz mta-sts.marekmelichar.cz`, same for `.com` | At the DNS cutover                                   |
 
-- **`server_name`s** (each needs a certificate):
-  - `marekmelichar.cz`, `www.marekmelichar.cz`, `preview.marekmelichar.cz`, `mta-sts.marekmelichar.cz`
-  - the same four for `.com`
-- **Upstream** `http://marekmelichar-web:8080` with Docker DNS re-resolution, as cyklo does (`resolver 127.0.0.11` + variable `proxy_pass`).
-- **Pass the original host** with `proxy_set_header Host $host;`. The container routes by hostname, and unknown hosts get a 404.
-- **Keep the HTTP→HTTPS redirect, ACME passthrough, TLS settings and HSTS** exactly as in the other sites. The container sets every other header.
-- **Bodies are tiny**, so no `client_max_body_size` is needed.
+Both proxy to `marekmelichar-web:8080` with the platform's `proxy.conf` (original `Host` header), `tls.conf` (HSTS) and `X-Frame-Options`, the same as `cyklo.conf`. The edge + container chain was rehearsed locally with the platform's real `nginx.conf`, snippets and dummy certificates.
 
-**Certificates need DNS first**, so issue them in two batches:
+## 3. Rollout order
 
-| When          | Hostnames                                               | DNS at that moment                          |
-| ------------- | ------------------------------------------------------- | ------------------------------------------- |
-| Now (preview) | `preview.marekmelichar.cz`, `preview.marekmelichar.com` | Add A records at Websupport → `62.84.190.4` |
-| Cutover       | apex, `www`, `mta-sts` for both domains                 | Cloudflare zones from `infra/dns/`          |
+The full order with rollback is in VPS-manager `docs/ARCHITECTURE.md` ("marekmelichar.cz / marekmelichar.com"):
 
-Add each `server` block only once its certificate exists, so `nginx -t` doesn't fail on a missing certificate file.
-
-## 3. On the VPS (one time)
-
-```bash
-mkdir -p /home/deploy/marekmelichar && cd /home/deploy/marekmelichar
-```
-Preview password file. `htpasswd` prompts for the password, so it stays out of shell history. The nginx user in the image is UID 101:
-
-```bash
-htpasswd -cB preview.htpasswd marek && sudo chown 101:101 preview.htpasswd && sudo chmod 400 preview.htpasswd
-```
-(No `htpasswd` on the host? Use `docker run --rm -it httpd:2.4-alpine htpasswd -nB marek > preview.htpasswd`.)
-
-The `edge` network already exists (nettio-platform owns it). The hook writes `.env` with `IMAGE_TAG` on every deploy.
+1. Key, secret, password file, hook (step 1).
+2. Websupport DNS: `preview.marekmelichar.cz` and `preview.marekmelichar.com` → A `62.84.190.4`, AAAA `2a02:c207:2291:4825::1`. The live site isn't affected.
+3. Preview certificate, then merge and deploy `site/marekmelichar-preview`.
+4. Merge this repo's PR to `master`. That's the first automatic deploy. Then make the GHCR package public (step 4).
+5. Review on the preview hosts (step 6). Then do the DNS and mail cutover (`infra/dns/README.md`), issue the production certificates, and merge and deploy `site/marekmelichar`.
 
 ## 4. GitHub (one time)
 

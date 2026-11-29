@@ -14,6 +14,16 @@ experience:
   - period: 04/2026 — dnes
     role: Senior frontend developer
     company: Bagira
+    description: Webové rozhraní pro taktické výcvikové simulace v reálném čase.
+    highlights:
+      - >-
+        UI v Reactu a TypeScriptu: dočasný stav simulace v Zustandu, data ze serveru v TanStack Query
+        a čisté oddělení obojího.
+      - >-
+        Proudy událostí v reálném čase přes SignalR s dávkováním přes requestAnimationFrame a viewport
+        cullingem, aby rozhraní zvládalo vysokou zátěž.
+      - Kreslení, anotace a úpravy taktických vrstev na mapě v Terra Draw nad MapLibre GL.
+    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw, MUI]
 
   - period: 05/2021 — 04/2026
     role: Senior frontend developer a tech lead (na volné noze)
@@ -37,10 +47,9 @@ experience:
         Zavedl jsem v týmu UI end-to-end testy a sepsal interní postupy, podle kterých se každá komponenta
         a aplikace staví a testuje.
       - >-
-        Od roku 2026 webové rozhraní pro taktické výcvikové simulace v reálném čase: proudy událostí přes
-        SignalR s dávkováním přes requestAnimationFrame a viewport cullingem, kreslení a anotace na mapě
-        v Terra Draw, stav simulace v Zustandu.
-    stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, Zustand, TanStack Query, Orval, SignalR]
+        Sdílené interní npm knihovny (přihlašování, komponenty, datová tabulka, vektorová mapa) používané
+        napříč aplikacemi.
+    stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 09/2016 — 04/2021
     role: Frontend developer

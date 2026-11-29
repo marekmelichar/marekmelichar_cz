@@ -14,6 +14,16 @@ experience:
   - period: Apr 2026 — present
     role: Senior frontend developer
     company: Bagira
+    description: A web UI for real-time tactical training simulations.
+    highlights:
+      - >-
+        Built the UI on React and TypeScript with Zustand for ephemeral simulation state and TanStack Query
+        for server state, with a clean separation between the two.
+      - >-
+        Real-time event streams over SignalR with requestAnimationFrame batching and viewport culling for
+        performance under load.
+      - Map drawing, annotation and tactical overlay editing with Terra Draw on MapLibre GL.
+    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw, MUI]
 
   - period: May 2021 — Apr 2026
     role: Senior frontend developer & tech lead (contract)
@@ -37,10 +47,9 @@ experience:
         Introduced UI end-to-end testing across the team and wrote the internal playbooks each component
         and application is built and tested against.
       - >-
-        Since 2026, a web UI for real-time tactical training simulations: event streams over SignalR with
-        requestAnimationFrame batching and viewport culling, map drawing and annotation with Terra Draw,
-        simulation state in Zustand.
-    stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, Zustand, TanStack Query, Orval, SignalR]
+        Shared internal npm libraries (authentication, components, data table, vector map) used across
+        the applications.
+    stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: Sep 2016 — Apr 2021
     role: Frontend developer

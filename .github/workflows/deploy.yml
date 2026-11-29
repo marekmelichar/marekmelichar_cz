@@ -1,0 +1,96 @@
+name: Build and Deploy
+
+# Push to master → verify (CI) → build + push image to GHCR → restricted VPS hook deploys it.
+# Same model as the notes and brno-cycle-explorer projects:
+#   the deploy key can only run ~/deploy-hooks/marekmelichar-deploy-hook.sh on the VPS
+#   (forced command, no shell). The hook accepts nothing but "deploy <sha>", checks that the
+#   sha is the current head of master, fetches that commit's docker-compose.prod.yml from
+#   GitHub itself, writes IMAGE_TAG=<sha>, validates and runs `docker compose pull && up -d`.
+#   Source: VPS-manager repo, remote/marekmelichar-deploy-hook.sh.
+#
+# Rollback = `git revert` + push (the hook only deploys the head of master), or on the VPS:
+#   set IMAGE_TAG in ~/marekmelichar/.env to an earlier sha and `docker compose up -d`.
+#
+# Secret:   MAREKMELICHAR_DEPLOY_KEY   private key allowed to run only the deploy hook
+# Variable: HEALTHCHECK_URLS           optional, space-separated URLs checked after deploy,
+#           e.g. "https://marekmelichar.cz/ https://marekmelichar.com/" once DNS points here.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}/web
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://marekmelichar.cz
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to VPS
+        env:
+          DEPLOY_KEY: ${{ secrets.MAREKMELICHAR_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo '62.84.190.4 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAqY4PyGvspZYfzpUqDSZEifChq/FBI5J4EtOUU4AyNT' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            deploy@62.84.190.4 "deploy ${GITHUB_SHA}"
+          rm -f ~/.ssh/deploy_key
+
+      - name: Check the live site
+        if: vars.HEALTHCHECK_URLS != ''
+        env:
+          URLS: ${{ vars.HEALTHCHECK_URLS }}
+        run: |
+          for url in $URLS; do
+            for i in 1 2 3 4 5 6; do
+              curl -fsS -o /dev/null "$url" && break
+              [ "$i" = 6 ] && { echo "::error::$url is not healthy"; exit 1; }
+              sleep 10
+            done
+            echo "ok $url"
+          done

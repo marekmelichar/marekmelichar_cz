@@ -1,0 +1,49 @@
+---
+title: Websites and web applications
+metaTitle: Marek Melichar · web developer, Brno
+description: I build custom websites and web applications, focusing on clear structure, original design and high-quality code.
+path: /
+translationKey: home
+---
+import Hero from '@/components/content/Hero.astro'
+import Features from '@/components/content/Features.astro'
+import Feature from '@/components/content/Feature.astro'
+import PortfolioGrid from '@/components/content/PortfolioGrid.astro'
+import CallToAction from '@/components/content/CallToAction.astro'
+
+<Hero
+  eyebrow="Marek Melichar · Brno, Czech Republic"
+  title="Custom websites and web applications"
+  cta={{ label: 'Get in touch', href: '/contact' }}
+>
+  I specialise in small and mid-sized websites: clear information structure, original design and clean, standards-compliant code. Need a new website?
+</Hero>
+
+<Features>
+  <Feature title="Websites">
+    - New websites built from scratch, or improvements to your existing one
+    - Fully editable through a CMS
+    - Custom HTML, CSS and JavaScript templates ready for your CMS
+    - Responsive design for phones and tablets
+    - SEO-ready foundations
+    - Tested across all major browsers
+  </Feature>
+
+  <Feature title="Web applications">
+    I build custom JavaScript web applications. Technologies I use:
+
+    - React, Redux
+    - Node.js
+    - Modern JavaScript (ES6+)
+    - Webpack
+    - Meteor JS (real-time apps) + MongoDB
+  </Feature>
+</Features>
+
+<PortfolioGrid
+  title="Selected work"
+  limit={3}
+  more={{ label: 'Full portfolio', href: '/portfolio' }}
+/>
+
+<CallToAction title="Can I help with your project?" />

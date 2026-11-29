@@ -1,0 +1,41 @@
+# Production stack on the Contabo VPS: compose project "marekmelichar" in /home/deploy/marekmelichar,
+# served by edge-nginx (nettio-platform repo, nginx/sites/marekmelichar.conf) for:
+#   marekmelichar.cz, marekmelichar.com, www.*, mta-sts.*, and the previews marek-{cz,en}.nettio.eu
+# Deployed by GitHub Actions through a restricted key; the server-side hook writes IMAGE_TAG
+# (the commit sha) into ~/marekmelichar/.env. Image is public on ghcr.io (no registry login).
+name: marekmelichar
+
+services:
+  web:
+    image: ghcr.io/marekmelichar/marekmelichar_cz/web:${IMAGE_TAG:?set IMAGE_TAG}
+    container_name: marekmelichar-web
+    restart: always
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      # Basic-auth users for the previews (marek-cz/marek-en.nettio.eu), created once by hand (VPS-manager
+      # remote/marekmelichar-deploy-setup.sh), mode 644: the image's nginx user (uid 101) reads it.
+      # Long syntax: fail instead of silently creating an empty directory when it is missing.
+      - type: bind
+        source: ./preview.htpasswd
+        target: /etc/nginx/secrets/preview.htpasswd
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      default: {}
+      edge:
+        aliases: [marekmelichar-web]
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  # Created once on the VPS (docker network create edge); owned by nettio-platform.
+  edge:
+    external: true

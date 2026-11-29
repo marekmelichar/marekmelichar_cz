@@ -1,0 +1,17 @@
+---
+/** Two-column grid of feature cards. Each child should be a <Feature>. */
+---
+
+<div class="container">
+  <div class="features"><slot /></div>
+</div>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+    /* Hero above and the next section already provide vertical rhythm */
+    padding-block: 0;
+  }
+</style>

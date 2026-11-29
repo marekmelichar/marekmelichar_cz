@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import { findAlternates, getPages } from '@/i18n/site'
+import Base from '@/layouts/Base.astro'
+
+/** Every page of the current locale's `pages` collection, routed by its frontmatter `path`. */
+export const getStaticPaths = (async () => {
+  const pages = await getPages()
+  const seen = new Map<string, string>()
+  return pages.map((page) => {
+    const { path } = page.data
+    const clash = seen.get(path)
+    if (clash) throw new Error(`Duplicate path "${path}" in ${clash} and ${page.id}`)
+    seen.set(path, page.id)
+    return {
+      params: { slug: path === '/' ? undefined : path.slice(1) },
+      props: { page },
+    }
+  })
+}) satisfies GetStaticPaths
+
+const { page } = Astro.props
+const { Content } = await render(page)
+const alternates = await findAlternates(page.data.translationKey)
+---
+
+<Base
+  title={page.data.title}
+  metaTitle={page.data.metaTitle}
+  description={page.data.description}
+  alternates={alternates}
+  noindex={page.data.noindex}
+>
+  <Content />
+</Base>

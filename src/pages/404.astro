@@ -1,0 +1,15 @@
+---
+import { ui } from '@/i18n/site'
+import Base from '@/layouts/Base.astro'
+---
+
+<Base title={ui.notFound.title} description={ui.notFound.text} noindex>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>{ui.notFound.title}</h1>
+      <p>{ui.notFound.text}</p>
+      <a class="btn" href="/">{ui.notFound.back}</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string
+}
+const { title } = Astro.props
+---
+
+<article class="feature">
+  <h2>{title}</h2>
+  <slot />
+</article>
+
+<style>
+  .feature {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  .feature :global(ul) {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .feature :global(li + li) {
+    margin-top: 0.45em;
+  }
+
+  .feature :global(li::marker) {
+    color: var(--accent);
+  }
+</style>

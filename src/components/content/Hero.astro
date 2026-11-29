@@ -1,10 +1,17 @@
 ---
+interface Link {
+  label: string
+  href: string
+}
 interface Props {
   eyebrow?: string
   title: string
-  cta?: { label: string; href: string }
+  cta?: Link
+  /** Quiet text links next to the main button (e.g. LinkedIn, GitHub) */
+  links?: Link[]
 }
-const { eyebrow, title, cta } = Astro.props
+const { eyebrow, title, cta, links = [] } = Astro.props
+const isExternal = (href: string) => href.startsWith('http')
 ---
 
 <section class="hero">
@@ -12,7 +19,26 @@ const { eyebrow, title, cta } = Astro.props
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     <div class="lead"><slot /></div>
-    {cta && <a class="btn" href={cta.href}>{cta.label} <span aria-hidden="true">→</span></a>}
+    {
+      (cta || links.length > 0) && (
+        <div class="actions">
+          {cta && (
+            <a class="btn" href={cta.href}>
+              {cta.label} <span aria-hidden="true">→</span>
+            </a>
+          )}
+          {links.map((link) => (
+            <a
+              class="link"
+              href={link.href}
+              {...(isExternal(link.href) ? { rel: 'me noopener', target: '_blank' } : {})}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -33,5 +59,20 @@ const { eyebrow, title, cta } = Astro.props
     color: var(--muted);
     font-size: clamp(1.1rem, 2vw, 1.3rem);
     margin-bottom: 2rem;
+  }
+
+  .lead :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .link {
+    font-weight: 600;
   }
 </style>

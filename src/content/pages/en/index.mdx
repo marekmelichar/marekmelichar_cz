@@ -1,45 +1,85 @@
 ---
-title: Senior frontend developer and architect
-metaTitle: Marek Melichar · senior frontend developer, React, Brno
-description: Senior frontend developer, tech lead and architect. I design and build large React and TypeScript applications with a focus on maintainability and readable code.
+title: Senior frontend developer
+metaTitle: Marek Melichar · senior frontend developer, Brno
+description: Senior frontend developer and tech lead based in Brno. Architecture, code quality and the long-term development of large React and TypeScript applications.
 path: /
 translationKey: home
 ---
 import Hero from '@/components/content/Hero.astro'
-import Features from '@/components/content/Features.astro'
-import Feature from '@/components/content/Feature.astro'
+import Section from '@/components/content/Section.astro'
+import Projects from '@/components/content/Projects.astro'
 import CallToAction from '@/components/content/CallToAction.astro'
 
 <Hero
-  eyebrow="Marek Melichar · Senior frontend developer · Brno, Czech Republic"
-  title="Frontend architecture for applications built to last"
-  cta={{ label: 'Get in touch', href: '/contact' }}
+  eyebrow="Senior frontend developer · tech lead · Brno, Czech Republic"
+  title="Marek Melichar"
+  cta={{ label: 'Email me', href: 'mailto:marek@marekmelichar.cz' }}
+  links={[
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/melicharmarek/' },
+    { label: 'GitHub', href: 'https://github.com/marekmelichar' },
+  ]}
 >
-  I'm a senior frontend developer, tech lead and architect. I design and build large enterprise applications in React and TypeScript, with a focus on long-term maintainability, readable code and reusable components.
+  I design and build the frontend of large web applications in React and TypeScript. What I care about most is architecture and readable code: an application should stay safe to change years later, and a new person on the team should find their way around it quickly.
 </Hero>
 
-<Features>
-  <Feature title="Architecture and leadership">
-    - React application architecture: feature-based structure, clear module boundaries
-    - Code quality and readability standards, code reviews
-    - Refactoring and modernising existing frontends
-    - Technical team leadership and decisions made for the long run
-  </Feature>
+<Section title="What I work on">
+  ### Frontend architecture
 
-  <Feature title="Application development">
-    - Reusable components and patterns (compound components, custom hooks)
-    - State and data: Redux Toolkit, TanStack Query
-    - Authentication: Microsoft Entra ID (MSAL), Keycloak and SSO
-    - Map applications with Leaflet and React-Leaflet
-    - Multilingual apps, light and dark themes, offline mode
-  </Feature>
+  I split applications by feature, not by file type. I extract shared components and hooks only once a pattern genuinely repeats, and design them so they can be used without reading their implementation.
 
-  <Feature title="Tech stack">
-    - React 19, TypeScript, Vite
-    - MUI, React Router, i18next
-    - Redux Toolkit, TanStack Query, axios
-    - Docker, NGINX, CI/CD (GitHub Actions, GitLab CI)
-  </Feature>
-</Features>
+  ### Code quality and team leadership
 
-<CallToAction title="Need to strengthen your frontend team or architecture?" />
+  I agree on and maintain conventions, do code reviews, and refactor in small steps while the application keeps running. I write down important technical decisions so that a year later it's still clear why they were made.
+
+  ### Data, authentication, maps
+
+  Application state in Redux Toolkit, server data in TanStack Query. Authentication with Microsoft Entra ID (MSAL) as well as Keycloak and SSO. Map applications with Leaflet and MapLibre.
+</Section>
+
+<Section title="How I work" alt>
+  - A simple solution beats a clever one. I add a dependency when it saves more work than its maintenance will cost.
+  - I record decisions as ADRs, so they can be revisited and, if needed, changed deliberately.
+  - Types, tests and CI checks catch what is easy to miss in a code review.
+  - Deployment and operations are part of the job. I run my own projects on my own server, with automated deploys and monitoring.
+</Section>
+
+<Projects
+  title="Side projects"
+  intro="Where I explore things in depth. The code is public on GitHub."
+  projects={[
+    {
+      name: 'Brno Cycle Explorer',
+      description:
+        "A map application for cyclists built on the City of Brno's official data and OpenStreetMap: cycling infrastructure layers, GPX route analysis and a route planner with two routing engines. Czech and English.",
+      stack: 'React, TypeScript, MapLibre GL, Fastify API',
+      links: [
+        { label: 'App', href: 'https://cyklo.nettio.eu' },
+        { label: 'Code', href: 'https://github.com/marekmelichar/brno-cycle-explorer' },
+      ],
+    },
+    {
+      name: 'Notes',
+      description:
+        'A notes application with a folder tree, a rich-text editor and file uploads, installable as a PWA. Architecture decisions are recorded as ADRs in the repository.',
+      stack: 'React 19, Redux Toolkit, MUI, TipTap · .NET 10, PostgreSQL, Keycloak',
+      links: [{ label: 'Code', href: 'https://github.com/marekmelichar/notes' }],
+    },
+    {
+      name: 'This website',
+      description:
+        'A static bilingual site with no client-side JavaScript. It runs in Docker on my own server and deploys automatically from GitHub once the tests pass.',
+      stack: 'Astro, TypeScript, Playwright, Docker, NGINX, GitHub Actions',
+      links: [{ label: 'Code', href: 'https://github.com/marekmelichar/marekmelichar_cz' }],
+    },
+  ]}
+/>
+
+<Section title="Technologies">
+  - **Every day:** React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, TanStack Query, i18next
+  - **Maps:** Leaflet, React-Leaflet, MapLibre GL
+  - **Authentication:** Microsoft Entra ID (MSAL), Keycloak, OpenID Connect
+  - **Testing and quality:** Playwright, Vitest, Biome, ESLint
+  - **Operations:** Docker Compose, NGINX, GitHub Actions, GitLab CI, Linux
+</Section>
+
+<CallToAction title="Want to talk about working together? Email me." />

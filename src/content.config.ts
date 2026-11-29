@@ -61,7 +61,7 @@ const cv = defineCollection({
             role: z.string(),
             company: z.string(),
             url: z.url().optional(),
-            description: z.string(),
+            description: z.string().optional(),
             /** Optional bullet points under the description (selected work) */
             highlights: z.array(z.string()).default([]),
             stack: z.array(tag).default([]),

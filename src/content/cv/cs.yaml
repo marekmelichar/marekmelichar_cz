@@ -2,6 +2,7 @@
 # Sections with no entries are left out of the page automatically.
 # Source: "Marek_Melichar_LinkedIn_Rewrite" (Google Drive, May 2026), the public-safe version:
 # no current-client names in the headline, the NDA engagement described generically, no private data.
+# Roles and dates match the live LinkedIn profile (29 Nov 2026).
 
 role: Senior frontend developer a tech lead
 tagline: Více než 10 let na velkých aplikacích v Reactu a TypeScriptu.
@@ -10,8 +11,12 @@ tagline: Více než 10 let na velkých aplikacích v Reactu a TypeScriptu.
 # photo: ./photo.jpg
 
 experience:
-  - period: 05/2021 — dnes
-    role: Senior frontend developer a tech lead
+  - period: 04/2026 — dnes
+    role: Senior frontend developer
+    company: Bagira
+
+  - period: 05/2021 — 04/2026
+    role: Senior frontend developer a tech lead (na volné noze)
     company: Betrian Group
     description: >-
       Technicky vedu frontend v dlouhodobých zakázkách: code review, technické směřování, zaškolování
@@ -37,7 +42,7 @@ experience:
         v Terra Draw, stav simulace v Zustandu.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, Zustand, TanStack Query, Orval, SignalR]
 
-  - period: 09/2016 — 09/2024
+  - period: 09/2016 — 04/2021
     role: Frontend developer
     company: IXPERTA
     description: >-
@@ -60,8 +65,8 @@ experience:
         včetně nového UX. DPD: onboarding zákazníků a administrace (GraphQL, Apollo, Cypress).
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, GraphQL, WebRTC, Docker]
 
-  - period: 02/2018 — dnes
-    role: Frontend developer (částečný úvazek)
+  - period: 02/2018 — 04/2021
+    role: Frontend developer (na volné noze, na dálku)
     company: MARCO BBN Czech Republic
     description: >-
       Externí práce pro B2B marketingovou agenturu: prodejní kalkulačka zdravotnického vybavení pro Hartmann

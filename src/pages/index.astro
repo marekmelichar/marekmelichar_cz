@@ -127,7 +127,7 @@ const year = new Date().getFullYear()
                         </>
                       )}
                     </h3>
-                    <p class="desc">{job.description}</p>
+                    {job.description && <p class="desc">{job.description}</p>}
                     {job.highlights.length > 0 && (
                       <ul class="highlights">
                         {job.highlights.map((h) => (

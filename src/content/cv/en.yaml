@@ -2,6 +2,7 @@
 # Sections with no entries are left out of the page automatically.
 # Source: "Marek_Melichar_LinkedIn_Rewrite" (Google Drive, May 2026), the public-safe version:
 # no current-client names in the headline, the NDA engagement described generically, no private data.
+# Roles and dates match the live LinkedIn profile (29 Nov 2026).
 
 role: Senior frontend developer & tech lead
 tagline: 10+ years building enterprise React and TypeScript applications.
@@ -10,8 +11,12 @@ tagline: 10+ years building enterprise React and TypeScript applications.
 # photo: ./photo.jpg
 
 experience:
-  - period: May 2021 — present
-    role: Senior frontend developer & tech lead
+  - period: Apr 2026 — present
+    role: Senior frontend developer
+    company: Bagira
+
+  - period: May 2021 — Apr 2026
+    role: Senior frontend developer & tech lead (contract)
     company: Betrian Group
     description: >-
       Frontend tech lead across long-running client engagements: code reviews, technical direction,
@@ -37,7 +42,7 @@ experience:
         simulation state in Zustand.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, Zustand, TanStack Query, Orval, SignalR]
 
-  - period: Sep 2016 — Sep 2024
+  - period: Sep 2016 — Apr 2021
     role: Frontend developer
     company: IXPERTA
     description: >-
@@ -60,8 +65,8 @@ experience:
         including a UX redesign. DPD: customer onboarding app and admin CMS (GraphQL, Apollo, Cypress).
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, GraphQL, WebRTC, Docker]
 
-  - period: Feb 2018 — present
-    role: Frontend developer (part-time)
+  - period: Feb 2018 — Apr 2021
+    role: Frontend developer (freelance, remote)
     company: MARCO BBN Czech Republic
     description: >-
       Side work for a B2B marketing agency: a sales calculator for medical equipment pricing for Hartmann

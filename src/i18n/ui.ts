@@ -26,7 +26,7 @@ export interface UiStrings {
 export const UI: Record<Locale, UiStrings> = {
   cs: {
     siteName: 'Marek Melichar',
-    tagline: 'Webdesigner',
+    tagline: 'Senior frontend developer',
     nav: [
       { label: 'Domů', path: '/' },
       { label: 'Portfolio', path: '/portfolio' },
@@ -51,7 +51,7 @@ export const UI: Record<Locale, UiStrings> = {
   },
   en: {
     siteName: 'Marek Melichar',
-    tagline: 'Web developer',
+    tagline: 'Senior frontend developer',
     nav: [
       { label: 'Home', path: '/' },
       { label: 'Portfolio', path: '/portfolio' },

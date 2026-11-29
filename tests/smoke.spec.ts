@@ -13,7 +13,7 @@ const SITES: Record<string, Expectations> = {
     origin: 'https://marekmelichar.cz',
     otherOrigin: 'https://marekmelichar.com',
     pages: [
-      { path: '/', heading: /Webové stránky a aplikace na míru/ },
+      { path: '/', heading: /Frontend architektura pro aplikace, které mají vydržet/ },
       { path: '/portfolio', heading: /Portfolio/ },
       { path: '/kontakt', heading: /Kontakt/ },
     ],
@@ -23,7 +23,7 @@ const SITES: Record<string, Expectations> = {
     origin: 'https://marekmelichar.com',
     otherOrigin: 'https://marekmelichar.cz',
     pages: [
-      { path: '/', heading: /Custom websites and web applications/ },
+      { path: '/', heading: /Frontend architecture for applications built to last/ },
       { path: '/portfolio', heading: /Portfolio/ },
       { path: '/contact', heading: /Contact/ },
     ],

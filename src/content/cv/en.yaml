@@ -1,0 +1,56 @@
+# CV data for marekmelichar.com (the homepage). Plain text, no Markdown.
+# Sections with no entries are left out of the page automatically.
+
+role: Senior frontend developer
+tagline: Architecture and development of large React and TypeScript applications.
+
+# Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
+# photo: ./photo.jpg
+
+# Newest first. Fill in from your real history (nothing here is made up).
+experience: []
+#  - period: 2021 — present
+#    role: Senior frontend developer, tech lead
+#    company: Company name
+#    url: https://example.com
+#    description: One or two sentences on what I did there and why it mattered.
+#    stack: [React, TypeScript, Redux Toolkit]
+
+projects:
+  - name: Brno Cycle Explorer
+    url: https://cyklo.nettio.eu
+    repo: https://github.com/marekmelichar/brno-cycle-explorer
+    description: >-
+      A map application for cyclists built on the City of Brno's official data and OpenStreetMap:
+      cycling infrastructure layers, GPX route analysis and a route planner with two routing engines.
+    stack: [React, TypeScript, MapLibre GL, Fastify]
+  - name: Notes
+    repo: https://github.com/marekmelichar/notes
+    description: >-
+      A notes application with a folder tree, a rich-text editor and file uploads, installable as a
+      PWA. Architecture decisions are recorded as ADRs in the repository.
+    stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
+  - name: This website
+    repo: https://github.com/marekmelichar/marekmelichar_cz
+    description: >-
+      A static bilingual site with no client-side JavaScript. It runs in Docker on my own server and
+      deploys automatically from GitHub once the tests pass.
+    stack: [Astro, TypeScript, Playwright, Docker, NGINX]
+
+principles:
+  - A simple solution beats a clever one. I add a dependency when it saves more work than its maintenance will cost.
+  - I record decisions as ADRs, so they can be revisited and, if needed, changed deliberately.
+  - Types, tests and CI checks catch what is easy to miss in a code review.
+  - Deployment and operations are part of the job, not someone else's problem.
+
+stack:
+  - group: Every day
+    items: React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, TanStack Query, i18next
+  - group: Maps
+    items: Leaflet, React-Leaflet, MapLibre GL
+  - group: Authentication
+    items: Microsoft Entra ID (MSAL), Keycloak, OpenID Connect
+  - group: Testing and quality
+    items: Playwright, Vitest, Biome, ESLint
+  - group: Operations
+    items: Docker Compose, NGINX, GitHub Actions, GitLab CI, Linux

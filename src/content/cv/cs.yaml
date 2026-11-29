@@ -1,0 +1,56 @@
+# CV data for marekmelichar.cz (the homepage). Plain text, no Markdown.
+# Sections with no entries are left out of the page automatically.
+
+role: Senior frontend developer
+tagline: Architektura a vývoj velkých aplikací v Reactu a TypeScriptu.
+
+# Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
+# photo: ./photo.jpg
+
+# Newest first. Fill in from your real history (nothing here is made up).
+experience: []
+#  - period: 2021 — dnes
+#    role: Senior frontend developer, tech lead
+#    company: Název firmy
+#    url: https://example.com
+#    description: Jednou až dvěma větami, co jsem tam dělal a čím to bylo podstatné.
+#    stack: [React, TypeScript, Redux Toolkit]
+
+projects:
+  - name: Brno Cycle Explorer
+    url: https://cyklo.nettio.eu
+    repo: https://github.com/marekmelichar/brno-cycle-explorer
+    description: >-
+      Mapová aplikace pro cyklisty nad oficiálními daty města Brna a OpenStreetMap: vrstvy cyklistické
+      infrastruktury, analýza GPX tras a plánovač tras se dvěma routovacími enginy.
+    stack: [React, TypeScript, MapLibre GL, Fastify]
+  - name: Notes
+    repo: https://github.com/marekmelichar/notes
+    description: >-
+      Aplikace na poznámky se stromovou strukturou, editorem a nahráváním souborů, instalovatelná jako
+      PWA. Architektonická rozhodnutí jsou zapsaná v ADR přímo v repozitáři.
+    stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
+  - name: Tento web
+    repo: https://github.com/marekmelichar/marekmelichar_cz
+    description: >-
+      Statický dvojjazyčný web bez klientského JavaScriptu. Běží v Dockeru na mém serveru a nasazuje se
+      automaticky z GitHubu po průchodu testy.
+    stack: [Astro, TypeScript, Playwright, Docker, NGINX]
+
+principles:
+  - Jednoduché řešení má přednost před chytrým. Novou závislost přidám, když ušetří víc práce, než bude stát její údržba.
+  - Rozhodnutí zapisuji jako ADR, aby se k nim dalo vrátit a případně je vědomě změnit.
+  - Typy, testy a kontroly v CI hlídají to, co by při code review snadno uniklo.
+  - Nasazení a provoz beru jako součást práce, ne jako cizí starost.
+
+stack:
+  - group: Každý den
+    items: React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, TanStack Query, i18next
+  - group: Mapy
+    items: Leaflet, React-Leaflet, MapLibre GL
+  - group: Přihlašování
+    items: Microsoft Entra ID (MSAL), Keycloak, OpenID Connect
+  - group: Testy a kvalita
+    items: Playwright, Vitest, Biome, ESLint
+  - group: Provoz
+    items: Docker Compose, NGINX, GitHub Actions, GitLab CI, Linux

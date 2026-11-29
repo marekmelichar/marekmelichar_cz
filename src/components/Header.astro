@@ -1,6 +1,5 @@
 ---
-import { type Alternate, cleanPath, getPosts, otherLocales, ui } from '@/i18n/site'
-import { LOCALE_META } from '@/i18n/locales'
+import { type Alternate, cleanPath, getPosts, languageSwitch, ui } from '@/i18n/site'
 import Logo from './Logo.astro'
 
 interface Props {
@@ -15,13 +14,7 @@ const current = cleanPath(Astro.url.pathname)
 const isActive = (path: string) =>
   path === '/' ? current === '/' : current === path || current.startsWith(`${path}/`)
 
-// Language switch: go to the translated page if there is one, otherwise to the other site's home.
-const switchTarget = otherLocales.map((l) => ({
-  locale: l,
-  label: LOCALE_META[l].label,
-  lang: LOCALE_META[l].lang,
-  href: alternates.find((a) => a.locale === l)?.href ?? `${LOCALE_META[l].origin}/`,
-}))[0]
+const switchTarget = languageSwitch(alternates)
 ---
 
 <header class="site-header">

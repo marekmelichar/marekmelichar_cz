@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content'
-import { file, glob } from 'astro/loaders'
+import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
 /**
@@ -41,15 +41,43 @@ const blog = defineCollection({
   }),
 })
 
-const projects = defineCollection({
-  loader: file('src/content/projects.yaml'),
+/**
+ * Structured CV data, one YAML file per locale: src/content/cv/{cs,en}.yaml (entry id = locale).
+ * The homepage renders it; sections with no entries (e.g. an empty `experience`) are omitted.
+ */
+const tag = z.string().min(1)
+const cv = defineCollection({
+  loader: glob({ base: './src/content/cv', pattern: '{cs,en}.yaml' }),
   schema: ({ image }) =>
     z.object({
-      name: z.string(),
-      image: image(),
-      url: z.url().optional(),
-      order: z.number().int(),
+      role: z.string(),
+      tagline: z.string(),
+      /** Optional portrait, path relative to the YAML file */
+      photo: image().optional(),
+      experience: z
+        .array(
+          z.object({
+            period: z.string(),
+            role: z.string(),
+            company: z.string(),
+            url: z.url().optional(),
+            description: z.string(),
+            stack: z.array(tag).default([]),
+          }),
+        )
+        .default([]),
+      projects: z.array(
+        z.object({
+          name: z.string(),
+          url: z.url().optional(),
+          repo: z.url().optional(),
+          description: z.string(),
+          stack: z.array(tag).default([]),
+        }),
+      ),
+      principles: z.array(z.string()).default([]),
+      stack: z.array(z.object({ group: z.string(), items: z.string() })).default([]),
     }),
 })
 
-export const collections = { pages, blog, projects }
+export const collections = { pages, blog, cv }

@@ -14,7 +14,6 @@ const SITES: Record<string, Expectations> = {
     otherOrigin: 'https://marekmelichar.com',
     pages: [
       { path: '/', heading: /Marek Melichar/ },
-      { path: '/portfolio', heading: /Portfolio/ },
       { path: '/kontakt', heading: /Kontakt/ },
     ],
   },
@@ -24,7 +23,6 @@ const SITES: Record<string, Expectations> = {
     otherOrigin: 'https://marekmelichar.cz',
     pages: [
       { path: '/', heading: /Marek Melichar/ },
-      { path: '/portfolio', heading: /Portfolio/ },
       { path: '/contact', heading: /Contact/ },
     ],
   },
@@ -62,35 +60,51 @@ test.describe('pages', () => {
     }
   })
 
-  test('navigation links resolve and mark the current page', async ({ page }, info) => {
-    const site = siteFor(info.project.name)
+  test('CV homepage: section links resolve, projects link to live code', async ({ page }) => {
     await page.goto('/')
-    const nav = page.getByRole('navigation')
-    for (const { path } of site.pages.slice(1)) {
-      await nav.locator(`a[href="${path}"]`).click()
-      await expect(page).toHaveURL(new RegExp(`${path}/?$`))
-      await expect(nav.locator(`a[href="${path}"]`)).toHaveAttribute('aria-current', 'page')
+    const toc = page.locator('nav.toc a')
+    const count = await toc.count()
+    // Visible on desktop only; on mobile the sections simply follow each other.
+    for (let i = 0; i < count; i++) {
+      const id = (await toc.nth(i).getAttribute('href'))?.slice(1)
+      expect(id, 'toc href').toBeTruthy()
+      await expect(page.locator(`section#${id}`)).toHaveCount(1)
     }
+    await expect(page.locator('section#about p').first()).not.toBeEmpty()
+    // Sections without data are left out entirely (experience until it is filled in).
+    if ((await page.locator('section#experience').count()) === 0) {
+      await expect(page.locator('a[href="#experience"]')).toHaveCount(0)
+    }
+    const projectLinks = page.locator('section#projects h3 a')
+    expect(await projectLinks.count()).toBeGreaterThanOrEqual(3)
+    for (const a of await projectLinks.all()) {
+      await expect(a).toHaveAttribute('href', /^https:\/\//)
+    }
+    await expect(page.locator(`a[href^="mailto:"]`).first()).toBeVisible()
+  })
+
+  test('header links home from the contact page', async ({ page }, info) => {
+    const site = siteFor(info.project.name)
+    const contact = site.pages[1]
+    if (!contact) throw new Error('missing contact page')
+    await page.goto(contact.path)
+    const nav = page.getByRole('navigation')
+    await expect(nav.locator(`a[href="${contact.path}"]`)).toHaveAttribute('aria-current', 'page')
+    await nav.locator('a[href="/"]').click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Marek Melichar/)
   })
 
   test('language switch points to the translated page', async ({ page }, info) => {
     const site = siteFor(info.project.name)
-    const contact = site.pages[2]
+    const contact = site.pages[1]
     if (!contact) throw new Error('missing contact page')
     await page.goto(contact.path)
-    const href = await page.locator('nav a[hreflang]').getAttribute('href')
-    expect(href).toMatch(new RegExp(`^${site.otherOrigin}/(kontakt|contact)$`))
-  })
-
-  test('portfolio images load', async ({ page }) => {
-    await page.goto('/portfolio')
-    const images = page.locator('figure img')
-    await expect(images).toHaveCount(6)
-    for (const img of await images.all()) {
-      await img.scrollIntoViewIfNeeded()
-      await expect(img).toHaveJSProperty('complete', true)
-      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
-    }
+    expect(await page.locator('nav a[hreflang]').getAttribute('href')).toMatch(
+      new RegExp(`^${site.otherOrigin}/(kontakt|contact)$`),
+    )
+    await page.goto('/')
+    expect(await page.locator('a[hreflang]').first().getAttribute('href')).toBe(`${site.otherOrigin}/`)
   })
 
   test('no horizontal overflow', async ({ page }, info) => {

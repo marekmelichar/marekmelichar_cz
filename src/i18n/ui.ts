@@ -21,6 +21,19 @@ export interface UiStrings {
   footerNote: string
   notFound: { title: string; text: string; back: string }
   blog: { title: string; description: string; published: string; updated: string }
+  /** Homepage (online CV) section labels and link texts */
+  cv: {
+    nav: string
+    about: string
+    experience: string
+    projects: string
+    principles: string
+    stack: string
+    live: string
+    code: string
+    email: string
+    colophon: string
+  }
 }
 
 export const UI: Record<Locale, UiStrings> = {
@@ -29,7 +42,6 @@ export const UI: Record<Locale, UiStrings> = {
     tagline: 'Senior frontend developer',
     nav: [
       { label: 'Domů', path: '/' },
-      { label: 'Portfolio', path: '/portfolio' },
       { label: 'Kontakt', path: '/kontakt' },
     ],
     blogLabel: 'Blog',
@@ -44,9 +56,21 @@ export const UI: Record<Locale, UiStrings> = {
     },
     blog: {
       title: 'Blog',
-      description: 'Články o vývoji webů a webových aplikací.',
+      description: 'Články o frontendové architektuře a vývoji webových aplikací.',
       published: 'Publikováno',
       updated: 'Aktualizováno',
+    },
+    cv: {
+      nav: 'Obsah stránky',
+      about: 'O mně',
+      experience: 'Zkušenosti',
+      projects: 'Projekty',
+      principles: 'Jak pracuji',
+      stack: 'Technologie',
+      live: 'Aplikace',
+      code: 'Kód',
+      email: 'E-mail',
+      colophon: 'Postaveno v Astru, běží v Dockeru na mém serveru. Kód je veřejný na GitHubu.',
     },
   },
   en: {
@@ -54,7 +78,6 @@ export const UI: Record<Locale, UiStrings> = {
     tagline: 'Senior frontend developer',
     nav: [
       { label: 'Home', path: '/' },
-      { label: 'Portfolio', path: '/portfolio' },
       { label: 'Contact', path: '/contact' },
     ],
     blogLabel: 'Blog',
@@ -69,9 +92,21 @@ export const UI: Record<Locale, UiStrings> = {
     },
     blog: {
       title: 'Blog',
-      description: 'Articles about building websites and web applications.',
+      description: 'Articles on frontend architecture and building web applications.',
       published: 'Published',
       updated: 'Updated',
+    },
+    cv: {
+      nav: 'On this page',
+      about: 'About',
+      experience: 'Experience',
+      projects: 'Projects',
+      principles: 'How I work',
+      stack: 'Stack',
+      live: 'App',
+      code: 'Code',
+      email: 'Email',
+      colophon: 'Built with Astro, running in Docker on my own server. The code is public on GitHub.',
     },
   },
 }

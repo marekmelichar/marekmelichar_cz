@@ -69,3 +69,21 @@ export async function findAlternates(translationKey: string | undefined): Promis
   }
   return alternates
 }
+
+export interface LanguageSwitch {
+  locale: Locale
+  label: string
+  lang: string
+  href: string
+}
+
+/** Link to the other language: the translated page if there is one, otherwise that site's home. */
+export const languageSwitch = (alternates: Alternate[]): LanguageSwitch | undefined =>
+  otherLocales
+    .map((l) => ({
+      locale: l,
+      label: LOCALE_META[l].label,
+      lang: LOCALE_META[l].lang,
+      href: alternates.find((a) => a.locale === l)?.href ?? `${LOCALE_META[l].origin}/`,
+    }))
+    .at(0)

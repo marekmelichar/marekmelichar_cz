@@ -5,81 +5,9 @@ description: Senior frontend developer a tech lead z Brna. Architektura, kvalita
 path: /
 translationKey: home
 ---
-import Hero from '@/components/content/Hero.astro'
-import Section from '@/components/content/Section.astro'
-import Projects from '@/components/content/Projects.astro'
-import CallToAction from '@/components/content/CallToAction.astro'
 
-<Hero
-  eyebrow="Senior frontend developer · tech lead · Brno"
-  title="Marek Melichar"
-  cta={{ label: 'Napište mi', href: 'mailto:marek@marekmelichar.cz' }}
-  links={[
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/melicharmarek/' },
-    { label: 'GitHub', href: 'https://github.com/marekmelichar' },
-  ]}
->
-  Navrhuji a vyvíjím frontend velkých webových aplikací v Reactu a TypeScriptu. Nejvíc mě zajímá architektura a čitelnost kódu: aby se aplikace dala bezpečně rozvíjet i po letech a aby se v ní nový člověk v týmu rychle zorientoval.
-</Hero>
+Jsem senior frontend developer a tech lead. Navrhuji a vyvíjím frontend velkých webových aplikací v Reactu a TypeScriptu a starám se o to, aby se v nich dalo bezpečně pracovat i po letech a aby se v nich nový člověk v týmu rychle zorientoval.
 
-<Section title="Čemu se věnuji">
-  ### Architektura frontendu
+Aplikace člením podle funkčních celků, ne podle typů souborů. Sdílené komponenty a hooky vytahuji až tehdy, když se vzor opravdu opakuje, a navrhuji je tak, aby se daly použít bez čtení jejich implementace. V týmu domlouvám a udržuji konvence, dělám code review a refaktoruji po malých krocích za běžného provozu.
 
-  Aplikace člením podle funkčních celků, ne podle typů souborů. Sdílené komponenty a hooky vytahuji až tehdy, když se vzor opravdu opakuje, a navrhuji je tak, aby se daly použít bez čtení jejich implementace.
-
-  ### Kvalita kódu a vedení týmu
-
-  Domlouvám a udržuji konvence, dělám code review a refaktoruji po malých krocích za běžného provozu. Důležitá technická rozhodnutí zapisuji, aby bylo i za rok jasné, proč padla.
-
-  ### Data, přihlašování, mapy
-
-  Stav aplikace řeším v Redux Toolkitu, data ze serveru v TanStack Query. Přihlašování přes Microsoft Entra ID (MSAL) i Keycloak a SSO. Mapové aplikace v Leafletu a MapLibre.
-</Section>
-
-<Section title="Jak pracuji" alt>
-  - Jednoduché řešení má přednost před chytrým. Novou závislost přidám, když ušetří víc práce, než bude stát její údržba.
-  - Rozhodnutí zapisuji jako ADR, aby se k nim dalo vrátit a případně je vědomě změnit.
-  - Typy, testy a kontroly v CI hlídají to, co by při code review snadno uniklo.
-  - Nasazení a provoz beru jako součást práce. Vlastní projekty provozuji na vlastním serveru, s automatickým nasazením a monitoringem.
-</Section>
-
-<Projects
-  title="Vlastní projekty"
-  intro="Na čem si zkouším věci do hloubky. Kód je veřejný na GitHubu."
-  projects={[
-    {
-      name: 'Brno Cycle Explorer',
-      description:
-        'Mapová aplikace pro cyklisty nad oficiálními daty města Brna a OpenStreetMap: vrstvy cyklistické infrastruktury, analýza GPX tras a plánovač tras se dvěma routovacími enginy. Česky a anglicky.',
-      stack: 'React, TypeScript, MapLibre GL, Fastify API',
-      links: [
-        { label: 'Aplikace', href: 'https://cyklo.nettio.eu' },
-        { label: 'Kód', href: 'https://github.com/marekmelichar/brno-cycle-explorer' },
-      ],
-    },
-    {
-      name: 'Notes',
-      description:
-        'Aplikace na poznámky se stromovou strukturou, editorem a nahráváním souborů, instalovatelná jako PWA. Architektonická rozhodnutí jsou zapsaná v ADR přímo v repozitáři.',
-      stack: 'React 19, Redux Toolkit, MUI, TipTap · .NET 10, PostgreSQL, Keycloak',
-      links: [{ label: 'Kód', href: 'https://github.com/marekmelichar/notes' }],
-    },
-    {
-      name: 'Tento web',
-      description:
-        'Statický dvojjazyčný web bez klientského JavaScriptu. Běží na mém serveru v Dockeru, nasazuje se automaticky z GitHubu po průchodu testy.',
-      stack: 'Astro, TypeScript, Playwright, Docker, NGINX, GitHub Actions',
-      links: [{ label: 'Kód', href: 'https://github.com/marekmelichar/marekmelichar_cz' }],
-    },
-  ]}
-/>
-
-<Section title="Technologie">
-  - **Každý den:** React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, TanStack Query, i18next
-  - **Mapy:** Leaflet, React-Leaflet, MapLibre GL
-  - **Přihlašování:** Microsoft Entra ID (MSAL), Keycloak, OpenID Connect
-  - **Testy a kvalita:** Playwright, Vitest, Biome, ESLint
-  - **Provoz:** Docker Compose, NGINX, GitHub Actions, GitLab CI, Linux
-</Section>
-
-<CallToAction title="Chcete se domluvit na spolupráci? Napište mi." />
+Na vlastních projektech si zkouším věci do hloubky, od mapové aplikace pro cyklisty po provoz vlastního serveru, na kterém běží i tento web. Žiju a pracuji v Brně.

@@ -13,6 +13,8 @@ interface Props {
   alternates?: Alternate[]
   noindex?: boolean
   ogType?: 'website' | 'article'
+  /** Site header and footer; the homepage (online CV) brings its own */
+  chrome?: boolean
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   alternates = [],
   noindex = false,
   ogType = 'website',
+  chrome = true,
 } = Astro.props
 
 const pageTitle = metaTitle ?? `${title} · ${ui.siteName}`
@@ -64,11 +67,11 @@ const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
   </head>
   <body>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
-    <Header alternates={alternates} />
+    {chrome && <Header alternates={alternates} />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {chrome && <Footer />}
   </body>
 </html>
 

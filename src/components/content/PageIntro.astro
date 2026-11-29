@@ -1,27 +1,23 @@
 ---
-/** Page title block for sub-pages (portfolio, contact, …). Body is optional Markdown lead text. */
+/** Title block for sub-pages (contact, …). Body is optional Markdown lead text. */
 interface Props {
   title: string
 }
 const { title } = Astro.props
 ---
 
-<section class="intro">
-  <div class="container">
-    <h1>{title}</h1>
-    <div class="lead"><slot /></div>
-  </div>
+<section class="page intro">
+  <h1>{title}</h1>
+  <div class="lead"><slot /></div>
 </section>
 
 <style>
   .intro {
-    padding-block: clamp(3rem, 8vw, 5rem) 2.5rem;
+    padding-block: clamp(3rem, 9vw, 5rem) 2rem;
   }
 
   .lead {
-    max-width: 44rem;
     color: var(--muted);
-    font-size: 1.15rem;
   }
 
   .lead :global(p:last-child) {

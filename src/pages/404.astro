@@ -4,12 +4,21 @@ import Base from '@/layouts/Base.astro'
 ---
 
 <Base title={ui.notFound.title} description={ui.notFound.text} noindex>
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">404</p>
-      <h1>{ui.notFound.title}</h1>
-      <p>{ui.notFound.text}</p>
-      <a class="btn" href="/">{ui.notFound.back}</a>
-    </div>
+  <section class="page notfound">
+    <p class="mono code">404</p>
+    <h1>{ui.notFound.title}</h1>
+    <p>{ui.notFound.text}</p>
+    <p><a href="/">{ui.notFound.back}</a></p>
   </section>
 </Base>
+
+<style>
+  .notfound {
+    padding-block: clamp(3rem, 9vw, 5rem);
+  }
+
+  .code {
+    color: var(--faint);
+    margin-bottom: 0.5rem;
+  }
+</style>

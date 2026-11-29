@@ -60,27 +60,23 @@ test.describe('pages', () => {
     }
   })
 
-  test('CV homepage: section links resolve, projects link to live code', async ({ page }) => {
+  test('CV homepage: sections, projects with live links, print helper', async ({ page }) => {
     await page.goto('/')
-    const toc = page.locator('nav.toc a')
-    const count = await toc.count()
-    // Visible on desktop only; on mobile the sections simply follow each other.
-    for (let i = 0; i < count; i++) {
-      const id = (await toc.nth(i).getAttribute('href'))?.slice(1)
-      expect(id, 'toc href').toBeTruthy()
-      await expect(page.locator(`section#${id}`)).toHaveCount(1)
-    }
     await expect(page.locator('section#about p').first()).not.toBeEmpty()
-    // Sections without data are left out entirely (experience until it is filled in).
-    if ((await page.locator('section#experience').count()) === 0) {
-      await expect(page.locator('a[href="#experience"]')).toHaveCount(0)
-    }
+    await expect(page.locator('section#experience .entry').first()).toBeVisible()
     const projectLinks = page.locator('section#projects h3 a')
     expect(await projectLinks.count()).toBeGreaterThanOrEqual(3)
     for (const a of await projectLinks.all()) {
       await expect(a).toHaveAttribute('href', /^https:\/\//)
     }
-    await expect(page.locator(`a[href^="mailto:"]`).first()).toBeVisible()
+    // Screenshots load
+    for (const img of await page.locator('figure.shot img').all()) {
+      await img.scrollIntoViewIfNeeded()
+      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+    }
+    await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible()
+    // print.js reveals the print button
+    await expect(page.locator('[data-print]')).toBeVisible()
   })
 
   test('header links home from the contact page', async ({ page }, info) => {
@@ -115,9 +111,14 @@ test.describe('pages', () => {
     }
   })
 
-  test('ships no JavaScript', async ({ page }) => {
+  test('no inline scripts; only the external print helper', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('script')).toHaveCount(0)
+    const scripts = page.locator('script')
+    for (const script of await scripts.all()) {
+      await expect(script).toHaveAttribute('src', '/print.js')
+      expect(await script.evaluate((el) => el.textContent?.trim())).toBe('')
+    }
+    expect(await scripts.count()).toBeLessThanOrEqual(1)
   })
 })
 

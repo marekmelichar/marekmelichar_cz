@@ -1,6 +1,5 @@
 ---
 import { type Alternate, cleanPath, getPosts, languageSwitch, ui } from '@/i18n/site'
-import Logo from './Logo.astro'
 
 interface Props {
   alternates: Alternate[]
@@ -8,7 +7,8 @@ interface Props {
 const { alternates } = Astro.props
 
 const posts = await getPosts()
-const nav = posts.length > 0 ? [...ui.nav.slice(0, -1), { label: ui.blogLabel, path: '/blog' }, ...ui.nav.slice(-1)] : ui.nav
+const nav =
+  posts.length > 0 ? [...ui.nav.slice(0, -1), { label: ui.blogLabel, path: '/blog' }, ...ui.nav.slice(-1)] : ui.nav
 
 const current = cleanPath(Astro.url.pathname)
 const isActive = (path: string) =>
@@ -17,18 +17,11 @@ const isActive = (path: string) =>
 const switchTarget = languageSwitch(alternates)
 ---
 
-<header class="site-header">
-  <div class="container bar">
-    <a class="brand" href="/" aria-label={`${ui.siteName}, ${ui.tagline}`}>
-      <Logo />
-      <span class="brand-text">
-        <span class="brand-name">{ui.siteName}</span>
-        <span class="brand-tagline">{ui.tagline}</span>
-      </span>
-    </a>
-
+<header class="site-header no-print">
+  <div class="page bar">
+    <a class="brand" href="/">{ui.siteName}</a>
     <nav aria-label={ui.mainNav}>
-      <ul>
+      <ul class="mono">
         {
           nav.map((item) => (
             <li>
@@ -41,15 +34,8 @@ const switchTarget = languageSwitch(alternates)
         {
           switchTarget && (
             <li>
-              <a
-                class="lang"
-                href={switchTarget.href}
-                hreflang={switchTarget.lang}
-                lang={switchTarget.lang}
-                title={ui.switchLanguage}
-              >
-                {switchTarget.locale.toUpperCase()}
-                <span class="visually-hidden">({switchTarget.label})</span>
+              <a href={switchTarget.href} hreflang={switchTarget.lang} lang={switchTarget.lang} title={ui.switchLanguage}>
+                {switchTarget.label}
               </a>
             </li>
           )
@@ -60,82 +46,37 @@ const switchTarget = languageSwitch(alternates)
 </header>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: saturate(1.6) blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-
   .bar {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     flex-wrap: wrap;
-    padding-block: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 2rem 0;
   }
 
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--text);
+    font-weight: 600;
     text-decoration: none;
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .brand-name {
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .brand-tagline {
-    color: var(--muted);
-    font-size: 0.8rem;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
+    gap: 0.4rem 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
   nav a {
-    display: block;
-    padding: 0.45rem 0.75rem;
-    border-radius: 999px;
     color: var(--muted);
-    font-size: 0.95rem;
-    font-weight: 550;
-    text-decoration: none;
+    text-decoration-color: transparent;
   }
 
-  nav a:hover {
-    color: var(--text);
-    background: var(--surface);
-  }
-
+  nav a:hover,
   nav a[aria-current='page'] {
     color: var(--text);
-    background: var(--surface);
-  }
-
-  .lang {
-    border: 1px solid var(--border);
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
-    margin-left: 0.25rem;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 </style>

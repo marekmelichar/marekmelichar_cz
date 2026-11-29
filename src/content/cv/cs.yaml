@@ -1,150 +1,105 @@
 # CV data for marekmelichar.cz (the homepage). Plain text, no Markdown.
 # Sections with no entries are left out of the page automatically.
-# Source: "Marek_Melichar_LinkedIn_Rewrite" (Google Drive, May 2026), the public-safe version:
-# no current-client names in the headline, the NDA engagement described generically, no private data.
-# Roles and dates match the live LinkedIn profile (29 Nov 2026).
+# Sources: Marek's LinkedIn rewrite (Google Drive, May 2026), his detailed CV (June 2026) and the live
+# LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
+# no private data, no recruiter-only client list.
 
 role: Senior frontend developer a tech lead
-tagline: Více než 10 let na velkých aplikacích v Reactu a TypeScriptu.
+tagline: Brno
 
 # Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
 # photo: ./photo.jpg
 
 experience:
-  - period: 04/2026 — dnes
+  - period: 2026 — dnes
     role: Senior frontend developer
     company: Bagira
-    description: Webové rozhraní pro taktické výcvikové simulace v reálném čase.
-    highlights:
-      - >-
-        UI v Reactu a TypeScriptu: dočasný stav simulace v Zustandu, data ze serveru v TanStack Query
-        a čisté oddělení obojího.
-      - >-
-        Proudy událostí v reálném čase přes SignalR s dávkováním přes requestAnimationFrame a viewport
-        cullingem, aby rozhraní zvládalo vysokou zátěž.
-      - Kreslení, anotace a úpravy taktických vrstev na mapě v Terra Draw nad MapLibre GL.
-    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw, MUI]
+    description: >-
+      Stavím webové rozhraní pro taktické výcvikové simulace v reálném čase. Je postavené kolem mapy
+      a musí zůstat plynulé, i když přes SignalR přichází nepřetržitý proud živých událostí. Stav simulace
+      drží Zustand, data ze serveru TanStack Query a kreslení na mapě Terra Draw nad MapLibre GL.
+    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
-  - period: 05/2021 — 04/2026
-    role: Senior frontend developer a tech lead (na volné noze)
+  - period: 2021 — 2026
+    role: Senior frontend developer a tech lead, na volné noze
     company: Betrian Group
     description: >-
-      Technicky vedu frontend v dlouhodobých zakázkách: code review, technické směřování, zaškolování
-      a mentoring mid a junior vývojářů.
-    highlights:
-      - >-
-        RegioJet a ČD Cargo, produktová řada NavSuite: provozní aplikace, se kterými denně pracují
-        dispečeři a provozní týmy železničních a autobusových dopravců ve střední Evropě. Codebase s více
-        aplikacemi v React 19, TypeScriptu, Vite a MUI v7.
-      - >-
-        Navrhl jsem strukturu modulů podle funkčních celků, compound komponenty (Tabs, Accordion,
-        AsyncAutocomplete, AsyncMultiSelect) a konvence pro Redux Toolkit, které převzal celý tým.
-      - >-
-        Prosadil jsem TanStack Query s generováním API klienta z OpenAPI (Orval): žádní ručně psaní API
-        klienti a méně nesouladu mezi frontendem a backendem.
-      - Přihlašování přes MSAL a SSO, lokalizace v i18next, světlý a tmavý motiv v MUI.
-      - >-
-        Zavedl jsem v týmu UI end-to-end testy a sepsal interní postupy, podle kterých se každá komponenta
-        a aplikace staví a testuje.
-      - >-
-        Sdílené interní npm knihovny (přihlašování, komponenty, datová tabulka, vektorová mapa) používané
-        napříč aplikacemi.
+      Pět let jsem technicky vedl frontend NavSuite, provozního softwaru, se kterým denně pracují
+      dispečeři RegioJetu a ČD Cargo. Navrhl jsem architekturu, kterou převzal celý tým, převedl práci
+      s API na TanStack Query s klienty generovanými z OpenAPI a zavedl end-to-end testy UI spolu se
+      sepsanými postupy, podle kterých se každá komponenta staví a testuje. Velkou část práce tvořilo code
+      review a pomoc mid a junior vývojářům v růstu.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 09/2016 — 04/2021
+  - period: 2016 — 2021
     role: Frontend developer
     company: IXPERTA
     description: >-
-      Frontend v integračních projektech pro vědecké přístroje, dopravu a telekomunikace, pro klienty jako
-      Thermo Fisher Scientific, AŽD Praha, Škoda Auto, DPD a Unify.
-    highlights:
-      - >-
-        Thermo Fisher Scientific: Phenom, webové ovládání elektronových mikroskopů (React, TypeScript, Redux,
-        RxJS, WebAssembly). Sky Callgraph, nástroj pro analýzu logů nad Elasticsearch, který jsem s product
-        ownerem vedl od začátku do konce. Další aplikace pro správu a testování mikroskopů.
-      - >-
-        AŽD Praha, Robotrain (autonomní vlak pro regionální tratě): Yellow Display, rozhraní pro
-        strojvedoucího na certifikovaném hardwaru s mapou trati, návěstidly, rychlostmi a tabulkou traťových
-        poměrů. K tomu backendové mikroslužby v Node.js s monitoringem v Prometheu.
-      - >-
-        Škoda Auto: virtuální showroom pro prodej aut na dálku přes videohovor, spuštěný během lockdownu
-        (Angular, WebRTC).
-      - >-
-        Unify: náhrada Java appletů v systému pro správu telefonních ústředen novou aplikací v Reactu,
-        včetně nového UX. DPD: onboarding zákazníků a administrace (GraphQL, Apollo, Cypress).
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, GraphQL, WebRTC, Docker]
+      Frontend v integračních projektech pro Thermo Fisher Scientific, AŽD Praha, Škoda Auto a další.
+      Pracoval jsem na Phenomu, webovém ovládání elektronových mikroskopů, od začátku do konce jsem vedl
+      Sky Callgraph, nástroj pro analýzu logů, a postavil displej pro strojvedoucího v projektu autonomního
+      vlaku Robotrain. Předtím jsem v systému pro správu telefonních ústředen Unify nahradil Java applety
+      novou aplikací v Reactu.
+    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, WebRTC]
 
-  - period: 02/2018 — 04/2021
-    role: Frontend developer (na volné noze, na dálku)
-    company: MARCO BBN Czech Republic
+  - period: 2018 — 2021
+    role: Frontend developer, na volné noze
+    company: MARCO BBN
     description: >-
-      Externí práce pro B2B marketingovou agenturu: prodejní kalkulačka zdravotnického vybavení pro Hartmann
-      (React, Redux), aplikace pro Android pro Deceuninck a WordPress na míru pro klienty agentury.
-    stack: [React, Redux, WordPress]
+      Práce pro B2B marketingovou agenturu vedle hlavního úvazku, mimo jiné kalkulačka cen
+      zdravotnického vybavení pro obchodníky firmy Hartmann.
 
-  - period: 11/2015 — 08/2016
+  - period: 2015 — 2016
     role: Frontend developer
     company: Pilot, v.o.s.
-    description: >-
-      První profesionální frontendová role: agenturní projekty v PHP, šablonách Smarty, HTML, CSS
-      a JavaScriptu.
+    description: "První práce v oboru: agenturní weby v PHP, Smarty a JavaScriptu."
 
   - period: 2010 — 2015
-    role: Webový vývojář
-    company: Na volné noze
-    description: >-
-      Samouk: menší weby ve WordPressu, HTML šablony podle grafických návrhů, jQuery a základy SEO, než jsem
-      se vývoji začal věnovat naplno.
+    role: Webový vývojář, na volné noze
+    company: Samouk
+    description: Menší weby pro místní firmy, přes které jsem se k oboru dostal.
 
 projects:
   - name: Brno Cycle Explorer
     url: https://cyklo.nettio.eu
     repo: https://github.com/marekmelichar/brno-cycle-explorer
+    image: ./brno-cycle-explorer.png
+    imageAlt: Brno Cycle Explorer při analýze GPX trasy vůči cyklistické infrastruktuře města
     description: >-
-      Mapová aplikace pro cyklisty nad oficiálními daty města Brna a OpenStreetMap: vrstvy cyklistické
-      infrastruktury, analýza GPX tras a plánovač tras se dvěma routovacími enginy.
+      Mapa cyklistické infrastruktury Brna nad oficiálními daty města. Analyzuje GPX trasy úsek po úseku
+      a plánuje trasy se dvěma routovacími enginy.
     stack: [React, TypeScript, MapLibre GL, Fastify]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
+    image: ./notes.png
+    imageAlt: Aplikace Notes se stromem složek a editorem
     description: >-
-      Aplikace na poznámky se stromovou strukturou, editorem a nahráváním souborů, instalovatelná jako
-      PWA. Architektonická rozhodnutí jsou zapsaná v ADR přímo v repozitáři.
+      Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
+      rozhodnutími jsou zapsané jako ADR přímo v repozitáři.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
   - name: Tento web
     repo: https://github.com/marekmelichar/marekmelichar_cz
     description: >-
-      Statický dvojjazyčný web bez klientského JavaScriptu. Běží v Dockeru na mém serveru a nasazuje se
-      automaticky z GitHubu po průchodu testy.
-    stack: [Astro, TypeScript, Playwright, Docker, NGINX]
+      Statický, dvojjazyčný, bez klientského JavaScriptu. Běží v Dockeru na mém serveru a nasazuje se
+      z GitHubu, jakmile projdou testy.
+    stack: [Astro, TypeScript, Playwright, Docker]
 
-# "The work I'm best at", from the LinkedIn About section
 principles:
-  - >-
-    Architektura pro kód, který má vydržet: struktura podle funkčních celků, compound komponenty a čisté
-    oddělení serverového stavu (TanStack Query) od klientského (Redux Toolkit nebo Zustand). Konvence,
-    které tým opravdu dodržuje.
-  - >-
-    Real-time rozhraní: aplikace postavené kolem mapy s vysokým tokem živých událostí přes SignalR nebo
-    WebSocket, s dávkováním přes requestAnimationFrame a viewport cullingem tam, kde na tom záleží.
-  - >-
-    Vedení frontendových týmů: code review, technické směřování, zaškolování a mentoring mid a junior
-    vývojářů až k senioritě.
-  - >-
-    Méně viditelná práce: rozpočty na velikost bundlu, typová bezpečnost, přístupnost, CI/CD, rozumné
-    pokrytí testy a generování API klienta z OpenAPI. To, co dělá produkt udržovatelným.
+  - Architektura, která vydrží. Funkční celky ve vlastních modulech, serverový stav oddělený od klientského a konvence, které tým opravdu dodržuje.
+  - Rychlá rozhraní. Zůstanou plynulá i pod zátěží, hlavně mapy s živými daty.
+  - Tým, který roste. Review, ze kterého se člověk něco naučí, zaškolení, které funguje, a junioři, ze kterých jsou senioři.
+  - Tichá práce. Typy, přístupnost, CI a testy tam, kde se vyplatí.
 
 stack:
-  - group: Každý den
+  - group: Denně
     items: React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, Zustand, TanStack Query, Orval, i18next
   - group: Real-time a mapy
     items: SignalR, WebSocket, MQTT, MapLibre GL, Leaflet, Terra Draw, deck.gl
   - group: Přihlašování
     items: MSAL (Microsoft Entra ID), Keycloak, OpenID Connect
-  - group: Testy a kvalita
-    items: Playwright, Vitest, Cypress, Biome, ESLint
-  - group: Backend a provoz
+  - group: Testy
+    items: Playwright, Vitest, Cypress
+  - group: Provoz
     items: Node.js, Docker, NGINX, Prometheus, GitHub Actions, GitLab CI
-  - group: Způsob práce
-    items: AI-assisted development, code review, záznamy architektonických rozhodnutí (ADR)
   - group: Jazyky
     items: čeština (rodilý mluvčí), angličtina (C1)

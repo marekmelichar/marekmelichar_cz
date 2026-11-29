@@ -61,9 +61,8 @@ const cv = defineCollection({
             role: z.string(),
             company: z.string(),
             url: z.url().optional(),
+            /** Plain prose, a few sentences. Blank-line separated paragraphs are allowed. */
             description: z.string().optional(),
-            /** Optional bullet points under the description (selected work) */
-            highlights: z.array(z.string()).default([]),
             stack: z.array(tag).default([]),
           }),
         )
@@ -74,6 +73,9 @@ const cv = defineCollection({
           url: z.url().optional(),
           repo: z.url().optional(),
           description: z.string(),
+          /** Screenshot, path relative to the YAML file */
+          image: image().optional(),
+          imageAlt: z.string().optional(),
           stack: z.array(tag).default([]),
         }),
       ),

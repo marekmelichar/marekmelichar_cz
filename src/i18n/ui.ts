@@ -32,6 +32,7 @@ export interface UiStrings {
     live: string
     code: string
     email: string
+    print: string
     colophon: string
   }
 }
@@ -65,12 +66,14 @@ export const UI: Record<Locale, UiStrings> = {
       about: 'O mně',
       experience: 'Zkušenosti',
       projects: 'Projekty',
-      principles: 'Co umím nejlépe',
+      principles: 'Na čem mi záleží',
       stack: 'Technologie',
       live: 'Aplikace',
       code: 'Kód',
       email: 'E-mail',
-      colophon: 'Postaveno v Astru, běží v Dockeru na mém serveru. Kód je veřejný na GitHubu.',
+      print: 'Vytisknout CV',
+      colophon:
+        'Sázeno písmy Literata a JetBrains Mono. Postaveno v Astru, běží na mém serveru. Kód je na GitHubu.',
     },
   },
   en: {
@@ -101,12 +104,14 @@ export const UI: Record<Locale, UiStrings> = {
       about: 'About',
       experience: 'Experience',
       projects: 'Projects',
-      principles: 'What I do best',
+      principles: 'What I care about',
       stack: 'Stack',
       live: 'App',
       code: 'Code',
       email: 'Email',
-      colophon: 'Built with Astro, running in Docker on my own server. The code is public on GitHub.',
+      print: 'Print CV',
+      colophon:
+        'Set in Literata and JetBrains Mono. Built with Astro, running on my own server. The code is on GitHub.',
     },
   },
 }

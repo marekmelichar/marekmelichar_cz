@@ -1,7 +1,7 @@
 ---
 /**
- * Homepage = online CV. Layout after the classic engineer résumé site: a fixed left column
- * (name, role, section nav, links) and a scrolling right column. No client JavaScript.
+ * Homepage = online CV. One calm text column, set in Literata with JetBrains Mono for dates and stack.
+ * Prints as a clean CV (see the print styles below and in global.css).
  *
  * Text: src/content/pages/<locale>/index.mdx (About) · Facts: src/content/cv/<locale>.yaml
  */
@@ -22,14 +22,12 @@ const lang = languageSwitch(alternates)
 const { role, tagline, photo, experience, projects, principles, stack } = cv.data
 const t = ui.cv
 
-const sections = [
-  { id: 'about', label: t.about, show: true },
-  { id: 'experience', label: t.experience, show: experience.length > 0 },
-  { id: 'projects', label: t.projects, show: projects.length > 0 },
-  { id: 'principles', label: t.principles, show: principles.length > 0 },
-  { id: 'stack', label: t.stack, show: stack.length > 0 },
-].filter((s) => s.show)
-
+/** "First sentence. Rest of it." → ["First sentence.", "Rest of it."] */
+const lead = (text: string) => {
+  const i = text.indexOf('. ')
+  return i === -1 ? [text, ''] : [text.slice(0, i + 1), text.slice(i + 2)]
+}
+const siteHost = Astro.site ? Astro.site.host.replace(/^www\./, '') : ''
 const repoOfSite = projects.at(-1)?.repo ?? 'https://github.com/marekmelichar'
 const year = new Date().getFullYear()
 ---
@@ -41,43 +39,28 @@ const year = new Date().getFullYear()
   alternates={alternates}
   chrome={false}
 >
-  <div class="cv">
-    <header class="side">
-      <div>
-        {
-          photo && (
-            <Picture
-              src={photo}
-              alt={ui.siteName}
-              formats={['avif', 'webp']}
-              width={160}
-              height={160}
-              class="photo"
-            />
-          )
-        }
-        <h1><a href="/">{ui.siteName}</a></h1>
-        <p class="role">{role}</p>
-        <p class="tagline">{tagline}</p>
+  <div class="page cv">
+    <header class="intro">
+      {
+        photo && (
+          <Picture
+            src={photo}
+            alt={ui.siteName}
+            formats={['avif', 'webp']}
+            width={192}
+            height={192}
+            class="photo"
+          />
+        )
+      }
+      <h1>{ui.siteName}</h1>
+      <p class="role">
+        {role}
+        <span class="where">{tagline}</span>
+      </p>
 
-        <nav class="toc" aria-label={t.nav}>
-          <ul>
-            {
-              sections.map((s) => (
-                <li>
-                  <a href={`#${s.id}`}>
-                    <span class="line" aria-hidden="true" />
-                    {s.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </div>
-
-      <ul class="links">
-        <li><a href={`mailto:${CONTACT.email}`}>{t.email}</a></li>
+      <ul class="links mono no-print">
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
         {
           SOCIAL_LINKS.map((l) => (
             <li>
@@ -96,298 +79,229 @@ const year = new Date().getFullYear()
             </li>
           )
         }
+        <li><button type="button" class="linklike" data-print hidden>{t.print}</button></li>
       </ul>
+      <p class="contact-print mono">
+        {CONTACT.email} · linkedin.com/in/melicharmarek · github.com/marekmelichar · {siteHost}
+      </p>
     </header>
 
-    <div class="content">
-      <section id="about" aria-label={t.about} class="prose about">
-        <h2 class="label">{t.about}</h2>
-        <About />
-      </section>
+    <section id="about" class="block about" aria-label={t.about}>
+      <About />
+    </section>
 
-      {
-        experience.length > 0 && (
-          <section id="experience" aria-labelledby="h-experience">
-            <h2 class="label" id="h-experience">
-              {t.experience}
-            </h2>
-            <ol class="entries">
-              {experience.map((job) => (
-                <li class="entry">
-                  <p class="period">{job.period}</p>
-                  <div>
-                    <h3>
-                      {job.url ? (
-                        <a href={job.url} rel="noopener" target="_blank">
-                          {job.role} · {job.company} <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <>
-                          {job.role} · {job.company}
-                        </>
-                      )}
-                    </h3>
-                    {job.description && <p class="desc">{job.description}</p>}
-                    {job.highlights.length > 0 && (
-                      <ul class="highlights">
-                        {job.highlights.map((h) => (
-                          <li>{h}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {job.stack.length > 0 && (
-                      <ul class="tags">
-                        {job.stack.map((tag) => (
-                          <li>{tag}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )
-      }
-
-      <section id="projects" aria-labelledby="h-projects">
-        <h2 class="label" id="h-projects">{t.projects}</h2>
-        <ul class="entries">
-          {
-            projects.map((p) => (
-              <li class="entry entry--plain">
-                <div>
+    {
+      experience.length > 0 && (
+        <section id="experience" class="block" aria-labelledby="h-experience">
+          <h2 id="h-experience">{t.experience}</h2>
+          <ol class="entries">
+            {experience.map((job) => (
+              <li class="entry">
+                <p class="period mono">{job.period}</p>
+                <div class="body">
                   <h3>
-                    <a href={p.url ?? p.repo} rel="noopener" target="_blank">
-                      {p.name} <span aria-hidden="true">↗</span>
-                    </a>
+                    {job.role}, <span class="company">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</span>
                   </h3>
-                  <p class="desc">{p.description}</p>
-                  {p.url && p.repo && (
-                    <p class="more">
-                      <a href={p.repo} rel="noopener" target="_blank">
-                        {t.code} <span aria-hidden="true">↗</span>
-                      </a>
-                    </p>
-                  )}
-                  {p.stack.length > 0 && (
-                    <ul class="tags">
-                      {p.stack.map((tag) => (
-                        <li>{tag}</li>
-                      ))}
-                    </ul>
-                  )}
+                  {job.description && <p>{job.description}</p>}
+                  {job.stack.length > 0 && <p class="stack-line mono">{job.stack.join(' · ')}</p>}
                 </div>
               </li>
-            ))
-          }
-        </ul>
-      </section>
+            ))}
+          </ol>
+        </section>
+      )
+    }
 
-      {
-        principles.length > 0 && (
-          <section id="principles" aria-labelledby="h-principles">
-            <h2 class="label" id="h-principles">
-              {t.principles}
-            </h2>
-            <ul class="principles">
-              {principles.map((p) => (
-                <li>{p}</li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
+    {
+      projects.length > 0 && (
+        <section id="projects" class="block" aria-labelledby="h-projects">
+          <h2 id="h-projects">{t.projects}</h2>
+          <ul class="projects">
+            {projects.map((p) => (
+              <li class="project">
+                <h3>
+                  <a href={p.url ?? p.repo} rel="noopener" target="_blank">
+                    {p.name}
+                  </a>
+                </h3>
+                <p>{p.description}</p>
+                <p class="stack-line mono">
+                  {p.stack.join(' · ')}
+                  {p.url && p.repo && (
+                    <span class="no-print">
+                      {' — '}
+                      <a href={p.repo} rel="noopener" target="_blank">
+                        {t.code}
+                      </a>
+                    </span>
+                  )}
+                </p>
+                {p.image && (
+                  <figure class="shot no-print">
+                    <Picture
+                      src={p.image}
+                      alt={p.imageAlt ?? p.name}
+                      formats={['avif', 'webp']}
+                      widths={[640, 1280]}
+                      sizes="(min-width: 42rem) 36rem, 100vw"
+                      loading="lazy"
+                    />
+                  </figure>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
-      {
-        stack.length > 0 && (
-          <section id="stack" aria-labelledby="h-stack">
-            <h2 class="label" id="h-stack">
-              {t.stack}
-            </h2>
-            <dl class="stack">
-              {stack.map((s) => (
-                <div>
-                  <dt>{s.group}</dt>
-                  <dd>{s.items}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )
-      }
+    {
+      principles.length > 0 && (
+        <section id="principles" class="block" aria-labelledby="h-principles">
+          <h2 id="h-principles">{t.principles}</h2>
+          <ul class="principles">
+            {principles.map((p) => {
+              const [first, rest] = lead(p)
+              return (
+                <li>
+                  <strong>{first}</strong> {rest}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )
+    }
 
-      <footer class="colophon">
-        <p>
-          <a href={repoOfSite} rel="noopener" target="_blank">{t.colophon}</a>
-        </p>
-        <p>© {year} {ui.footerNote}</p>
-      </footer>
-    </div>
+    {
+      stack.length > 0 && (
+        <section id="stack" class="block" aria-labelledby="h-stack">
+          <h2 id="h-stack">{t.stack}</h2>
+          <dl class="stack">
+            {stack.map((s) => (
+              <div>
+                <dt>{s.group}</dt>
+                <dd class="mono">{s.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    <footer class="colophon mono no-print">
+      <p>
+        <a href={repoOfSite} rel="noopener" target="_blank">{t.colophon}</a>
+      </p>
+      <p>© {year} {ui.footerNote}</p>
+    </footer>
   </div>
+  <script is:inline src="/print.js" defer></script>
 </Base>
 
 <style>
   .cv {
-    width: 100%;
-    max-width: 76rem;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-block: clamp(3.5rem, 10vw, 7rem) 3rem;
   }
 
-  @media (min-width: 64rem) {
-    .cv {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: 4rem;
-    }
-  }
-
-  /* ---- Left column ---- */
-  .side {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
-    padding-block: clamp(3rem, 8vw, 6rem) 1rem;
-  }
-
-  @media (min-width: 64rem) {
-    .side {
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-      padding-block: 6rem;
-    }
-  }
-
-  .side :global(.photo) {
-    width: 5rem;
-    height: 5rem;
+  /* ---- Intro ---- */
+  .intro :global(.photo) {
+    width: 5.5rem;
+    height: 5.5rem;
     border-radius: 50%;
     object-fit: cover;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 5vw, 3rem);
-    letter-spacing: -0.03em;
-    margin: 0;
-  }
-
-  h1 a {
-    color: var(--text);
-    text-decoration: none;
+    margin-bottom: 0.35rem;
   }
 
   .role {
-    margin: 0.75rem 0 0;
-    font-size: 1.15rem;
-    font-weight: 550;
-  }
-
-  .tagline {
-    max-width: 22rem;
-    margin: 0.75rem 0 0;
-    color: var(--muted);
-  }
-
-  .toc {
-    display: none;
-  }
-
-  @media (min-width: 64rem) {
-    .toc {
-      display: block;
-      margin-top: 4rem;
-    }
-  }
-
-  .toc ul,
-  .links {
-    list-style: none;
     margin: 0;
-    padding: 0;
-  }
-
-  .toc a {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 0.6rem;
     color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 650;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
+    font-size: 1.15rem;
+    font-style: italic;
   }
 
-  .toc .line {
-    display: inline-block;
-    width: 2rem;
-    height: 1px;
-    background: currentColor;
-    transition: width 0.15s ease;
-  }
-
-  .toc a:hover,
-  .toc a:focus-visible {
-    color: var(--text);
-  }
-
-  .toc a:hover .line,
-  .toc a:focus-visible .line {
-    width: 4rem;
+  .where::before {
+    content: ' · ';
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    font-size: 0.95rem;
-  }
-
-  .links a {
+    gap: 0.4rem 1.4rem;
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
     color: var(--muted);
   }
 
-  .links a:hover {
-    color: var(--text);
+  .linklike {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
-  /* ---- Right column ---- */
-  .content {
-    padding-block: 2rem 4rem;
+  .linklike:hover {
+    color: var(--accent);
   }
 
-  @media (min-width: 64rem) {
-    .content {
-      padding-block: 6rem;
-    }
+  .contact-print {
+    display: none;
   }
 
-  section {
-    scroll-margin-top: 2rem;
-    margin-bottom: clamp(4rem, 10vw, 6rem);
+  /* ---- Blocks ---- */
+  .block {
+    margin-top: clamp(3.5rem, 9vw, 5rem);
   }
 
-  .label {
-    margin: 0 0 1.5rem;
-    color: var(--text);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .about {
+    margin-top: 2.5rem;
   }
 
-  .about :global(p) {
+  h2 {
+    margin: 0 0 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
     color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  .company,
+  .company a {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .stack-line {
+    margin: 0;
+    color: var(--faint);
+    line-height: 1.6;
+    hyphens: none;
+  }
+
+  /* ---- Experience ---- */
   .entries {
     display: grid;
-    gap: 3rem;
+    gap: 2.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -395,138 +309,148 @@ const year = new Date().getFullYear()
 
   .entry {
     display: grid;
-    gap: 0.25rem 1.5rem;
-  }
-
-  @media (min-width: 40rem) {
-    .entry:not(.entry--plain) {
-      grid-template-columns: 9.5rem 1fr;
-    }
+    gap: 0.15rem 1.5rem;
+    break-inside: avoid;
   }
 
   .period {
-    margin: 0.2rem 0 0;
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    margin: 0.3rem 0 0;
+    color: var(--faint);
+    white-space: nowrap;
   }
 
-  h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .body p:not(.stack-line),
+  .project p:not(.stack-line) {
+    margin-bottom: 0.4rem;
   }
 
-  h3 a {
-    color: var(--text);
-    text-decoration: none;
+  /* Wide screens: dates hang in the left margin, text keeps its measure */
+  @media (min-width: 46rem) {
+    .cv {
+      max-width: calc(var(--measure) + 8rem + 2 * var(--gutter));
+      padding-left: calc(var(--gutter) + 8rem);
+    }
+
+    .entry {
+      grid-template-columns: 6.5rem 1fr;
+      margin-left: -8rem;
+    }
   }
 
-  h3 a:hover,
-  h3 a:focus-visible {
-    color: var(--accent);
-  }
-
-  .desc {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.97rem;
-  }
-
-  .highlights {
-    list-style: disc;
+  /* ---- Projects ---- */
+  .projects {
     display: grid;
-    gap: 0.6rem;
-    margin: 0.9rem 0 0;
-    padding-left: 1.1rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-
-  .highlights li::marker {
-    color: var(--accent);
-  }
-
-  .more {
-    margin: 0.5rem 0 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 2.75rem;
     list-style: none;
-    margin: 0.9rem 0 0;
+    margin: 0;
     padding: 0;
   }
 
-  .tags li {
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    color: var(--accent-strong);
-    font-size: 0.78rem;
-    font-weight: 550;
+  .shot {
+    margin: 1.1rem 0 0;
   }
 
+  .shot :global(img) {
+    width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  /* ---- Principles ---- */
   .principles {
     display: grid;
-    gap: 1rem;
+    gap: 0.9rem;
+    list-style: none;
     margin: 0;
-    padding-left: 1.1rem;
-    color: var(--muted);
-    font-size: 0.97rem;
+    padding: 0;
   }
 
-  .principles li::marker {
-    color: var(--accent);
+  .principles strong {
+    font-weight: 600;
   }
 
+  /* ---- Stack ---- */
   .stack {
     display: grid;
-    gap: 0.9rem;
+    gap: 0.65rem;
     margin: 0;
   }
 
   .stack div {
     display: grid;
-    gap: 0.1rem 1.5rem;
+    gap: 0 1.25rem;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 34rem) {
     .stack div {
       grid-template-columns: 9.5rem 1fr;
     }
   }
 
   .stack dt {
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 600;
+    color: var(--muted);
+    font-style: italic;
   }
 
   .stack dd {
     margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
+    padding-top: 0.2rem;
+    line-height: 1.6;
   }
 
+  /* ---- Colophon ---- */
   .colophon {
-    color: var(--muted);
-    font-size: 0.85rem;
-    max-width: 30rem;
+    margin-top: 5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--faint);
+  }
+
+  .colophon p {
+    margin: 0 0 0.3rem;
   }
 
   .colophon a {
-    color: var(--muted);
+    text-decoration-color: var(--rule);
   }
 
-  .colophon a:hover {
-    color: var(--text);
+  /* ---- Print: one clean CV ---- */
+  @media print {
+    .cv {
+      max-width: none;
+      padding: 0;
+    }
+
+    .entry {
+      grid-template-columns: 5.5rem 1fr;
+      margin-left: 0;
+    }
+
+    .contact-print {
+      display: block;
+      margin: 0.5rem 0 0;
+    }
+
+    .block {
+      margin-top: 1.3rem;
+    }
+
+    .about {
+      margin-top: 0.9rem;
+    }
+
+    h2 {
+      margin-bottom: 0.7rem;
+      padding-top: 0.35rem;
+    }
+
+    .entries,
+    .projects {
+      gap: 0.85rem;
+    }
+
+    .stack-line {
+      color: var(--muted);
+    }
   }
 </style>

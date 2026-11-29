@@ -1,149 +1,105 @@
 # CV data for marekmelichar.com (the homepage). Plain text, no Markdown.
 # Sections with no entries are left out of the page automatically.
-# Source: "Marek_Melichar_LinkedIn_Rewrite" (Google Drive, May 2026), the public-safe version:
-# no current-client names in the headline, the NDA engagement described generically, no private data.
-# Roles and dates match the live LinkedIn profile (29 Nov 2026).
+# Sources: Marek's LinkedIn rewrite (Google Drive, May 2026), his detailed CV (June 2026) and the live
+# LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
+# no private data, no recruiter-only client list.
 
 role: Senior frontend developer & tech lead
-tagline: 10+ years building enterprise React and TypeScript applications.
+tagline: Brno, Czech Republic
 
 # Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
 # photo: ./photo.jpg
 
 experience:
-  - period: Apr 2026 — present
+  - period: 2026 — now
     role: Senior frontend developer
     company: Bagira
-    description: A web UI for real-time tactical training simulations.
-    highlights:
-      - >-
-        Built the UI on React and TypeScript with Zustand for ephemeral simulation state and TanStack Query
-        for server state, with a clean separation between the two.
-      - >-
-        Real-time event streams over SignalR with requestAnimationFrame batching and viewport culling for
-        performance under load.
-      - Map drawing, annotation and tactical overlay editing with Terra Draw on MapLibre GL.
-    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw, MUI]
+    description: >-
+      I build the web interface for real-time tactical training simulations. It is centred on a map and
+      has to stay smooth while a steady stream of live events arrives over SignalR. Simulation state
+      lives in Zustand, server data in TanStack Query, and map editing runs on Terra Draw and MapLibre GL.
+    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
-  - period: May 2021 — Apr 2026
-    role: Senior frontend developer & tech lead (contract)
+  - period: 2021 — 2026
+    role: Senior frontend developer & tech lead, contract
     company: Betrian Group
     description: >-
-      Frontend tech lead across long-running client engagements: code reviews, technical direction,
-      onboarding, and mentoring mid and junior developers.
-    highlights:
-      - >-
-        RegioJet & ČD Cargo, NavSuite product line: operations platforms used daily by rail dispatch and
-        ops teams across Central European rail and coach operators. A multi-app codebase in React 19,
-        TypeScript, Vite and MUI v7.
-      - >-
-        Architected the feature-based module structure, compound component patterns (Tabs, Accordion,
-        AsyncAutocomplete, AsyncMultiSelect) and the Redux Toolkit slice conventions adopted across the team.
-      - >-
-        Drove adoption of TanStack Query with OpenAPI codegen (Orval): no hand-written API clients and
-        less contract drift between frontend and backend.
-      - MSAL/SSO authentication, i18next localisation, and MUI theming with light and dark modes.
-      - >-
-        Introduced UI end-to-end testing across the team and wrote the internal playbooks each component
-        and application is built and tested against.
-      - >-
-        Shared internal npm libraries (authentication, components, data table, vector map) used across
-        the applications.
+      Five years leading the frontend of NavSuite, the operations software that dispatchers at RegioJet
+      and ČD Cargo use every day. I designed the architecture the whole team adopted, moved API work to
+      TanStack Query with clients generated from OpenAPI, and introduced end-to-end UI tests together with
+      written playbooks for building and testing every component. Much of the job was code review and
+      helping mid and junior developers grow.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: Sep 2016 — Apr 2021
+  - period: 2016 — 2021
     role: Frontend developer
     company: IXPERTA
     description: >-
-      Frontend on enterprise integration projects across scientific instruments, transportation and
-      telecommunications, for clients including Thermo Fisher Scientific, AŽD Praha, Škoda Auto, DPD and Unify.
-    highlights:
-      - >-
-        Thermo Fisher Scientific: Phenom, the web UI for controlling electron microscopes (React,
-        TypeScript, Redux, RxJS, WebAssembly). Sky Callgraph, a log analysis tool over Elasticsearch that I
-        owned end to end with the product owner. Further apps for managing and testing microscopes.
-      - >-
-        AŽD Praha, Robotrain (autonomous train for Czech regional rail): Yellow Display, the driver-facing UI
-        on certified hardware, with a rail map, signals, speed limits and a track parameters table. Plus the
-        backing Node.js microservices with Prometheus monitoring.
-      - >-
-        Škoda Auto: a virtual showroom for selling cars remotely over live video calls, launched during
-        lockdown (Angular, WebRTC).
-      - >-
-        Unify: replaced the Java applets of a PBX management system with a ground-up React rewrite,
-        including a UX redesign. DPD: customer onboarding app and admin CMS (GraphQL, Apollo, Cypress).
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, GraphQL, WebRTC, Docker]
+      Frontend on integration projects for Thermo Fisher Scientific, AŽD Praha, Škoda Auto and others.
+      I worked on Phenom, the web UI for controlling electron microscopes, owned Sky Callgraph, a log
+      analysis tool, end to end, and built the driver display for Robotrain, an autonomous train for
+      Czech regional rail. Before that I replaced the Java applets of Unify's PBX management system with
+      a React application rebuilt from scratch.
+    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, WebRTC]
 
-  - period: Feb 2018 — Apr 2021
-    role: Frontend developer (freelance, remote)
-    company: MARCO BBN Czech Republic
+  - period: 2018 — 2021
+    role: Frontend developer, freelance
+    company: MARCO BBN
     description: >-
-      Side work for a B2B marketing agency: a sales calculator for medical equipment pricing for Hartmann
-      (React, Redux), an Android application for Deceuninck, and custom WordPress work for agency clients.
-    stack: [React, Redux, WordPress]
+      Side work for a B2B marketing agency, including a pricing calculator for Hartmann's medical
+      equipment sales team.
 
-  - period: Nov 2015 — Aug 2016
+  - period: 2015 — 2016
     role: Frontend developer
     company: Pilot, v.o.s.
-    description: >-
-      My first professional frontend role: agency projects in PHP, Smarty templates, HTML, CSS and JavaScript.
+    description: "My first job in the field: agency websites in PHP, Smarty and JavaScript."
 
   - period: 2010 — 2015
-    role: Web developer
-    company: Freelance
-    description: >-
-      Self-taught: small WordPress sites, HTML templates from designs, jQuery and on-page SEO, before moving
-      into web development full time.
+    role: Web developer, freelance
+    company: Self-taught
+    description: Small websites for local businesses, which is how I found my way into the field.
 
 projects:
   - name: Brno Cycle Explorer
     url: https://cyklo.nettio.eu
     repo: https://github.com/marekmelichar/brno-cycle-explorer
+    image: ./brno-cycle-explorer.png
+    imageAlt: Brno Cycle Explorer analysing a GPX route against the city's cycling infrastructure
     description: >-
-      A map application for cyclists built on the City of Brno's official data and OpenStreetMap:
-      cycling infrastructure layers, GPX route analysis and a route planner with two routing engines.
+      A map of Brno's cycling infrastructure built on the city's official data. It analyses GPX tracks
+      section by section and plans routes with two routing engines.
     stack: [React, TypeScript, MapLibre GL, Fastify]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
+    image: ./notes.png
+    imageAlt: The Notes application with a folder tree and the rich-text editor
     description: >-
-      A notes application with a folder tree, a rich-text editor and file uploads, installable as a
-      PWA. Architecture decisions are recorded as ADRs in the repository.
+      My notes app: folders, a rich-text editor and file uploads, installable as a PWA. The reasoning
+      behind the main decisions is written down as ADRs in the repository.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
   - name: This website
     repo: https://github.com/marekmelichar/marekmelichar_cz
     description: >-
-      A static bilingual site with no client-side JavaScript. It runs in Docker on my own server and
-      deploys automatically from GitHub once the tests pass.
-    stack: [Astro, TypeScript, Playwright, Docker, NGINX]
+      Static, bilingual, no client-side JavaScript. It runs in Docker on my own server and deploys from
+      GitHub once the tests pass.
+    stack: [Astro, TypeScript, Playwright, Docker]
 
-# "The work I'm best at", from the LinkedIn About section
 principles:
-  - >-
-    Architecture for codebases that need to last: feature-based structure, compound component patterns,
-    and a clean separation between server state (TanStack Query) and client state (Redux Toolkit or
-    Zustand). Conventions a team can actually follow.
-  - >-
-    Real-time UIs: map-centric interfaces with high-throughput live event streams over SignalR or
-    WebSocket, with requestAnimationFrame batching and viewport culling where it matters.
-  - >-
-    Leading frontend teams: code reviews, technical direction, onboarding, and mentoring mid and junior
-    developers into seniors.
-  - >-
-    The unglamorous work: bundle budgets, type safety, accessibility, CI/CD, sensible test coverage and
-    OpenAPI codegen. The things that keep a product maintainable.
+  - Architecture that lasts. Features in their own modules, server state kept apart from client state, and conventions the team actually follows.
+  - Fast interfaces. They stay smooth under load, maps with live data above all.
+  - A team that grows. Reviews that teach, onboarding that works, juniors who become seniors.
+  - The quiet work. Types, accessibility, CI and tests where they pay for themselves.
 
 stack:
-  - group: Every day
+  - group: Daily
     items: React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, Zustand, TanStack Query, Orval, i18next
   - group: Real-time & maps
     items: SignalR, WebSocket, MQTT, MapLibre GL, Leaflet, Terra Draw, deck.gl
-  - group: Authentication
+  - group: Auth
     items: MSAL (Microsoft Entra ID), Keycloak, OpenID Connect
-  - group: Testing & quality
-    items: Playwright, Vitest, Cypress, Biome, ESLint
-  - group: Backend & operations
+  - group: Testing
+    items: Playwright, Vitest, Cypress
+  - group: Operations
     items: Node.js, Docker, NGINX, Prometheus, GitHub Actions, GitLab CI
-  - group: Way of working
-    items: AI-assisted development, code review, architecture decision records
   - group: Languages
     items: Czech (native), English (C1)

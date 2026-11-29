@@ -128,6 +128,13 @@ const year = new Date().getFullYear()
                       )}
                     </h3>
                     <p class="desc">{job.description}</p>
+                    {job.highlights.length > 0 && (
+                      <ul class="highlights">
+                        {job.highlights.map((h) => (
+                          <li>{h}</li>
+                        ))}
+                      </ul>
+                    )}
                     {job.stack.length > 0 && (
                       <ul class="tags">
                         {job.stack.map((tag) => (
@@ -393,7 +400,7 @@ const year = new Date().getFullYear()
 
   @media (min-width: 40rem) {
     .entry:not(.entry--plain) {
-      grid-template-columns: 8rem 1fr;
+      grid-template-columns: 9.5rem 1fr;
     }
   }
 
@@ -427,6 +434,20 @@ const year = new Date().getFullYear()
     margin: 0;
     color: var(--muted);
     font-size: 0.97rem;
+  }
+
+  .highlights {
+    list-style: disc;
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.9rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .highlights li::marker {
+    color: var(--accent);
   }
 
   .more {
@@ -479,7 +500,7 @@ const year = new Date().getFullYear()
 
   @media (min-width: 40rem) {
     .stack div {
-      grid-template-columns: 8rem 1fr;
+      grid-template-columns: 9.5rem 1fr;
     }
   }
 

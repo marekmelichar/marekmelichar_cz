@@ -7,8 +7,8 @@
 role: Senior frontend developer a tech lead
 summary: 10+ let React a TypeScript · 5 let tech lead · Brno / na dálku
 
-# Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
-# photo: ./photo.jpg
+# Portrait: square crop of Marek's photo (Dec 2026)
+photo: ./photo.jpg
 
 experience:
   - period: 2026 — dnes

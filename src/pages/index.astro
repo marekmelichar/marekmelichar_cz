@@ -47,8 +47,8 @@ const year = new Date().getFullYear()
             src={photo}
             alt={ui.siteName}
             formats={['avif', 'webp']}
-            width={192}
-            height={192}
+            width={208}
+            height={208}
             class="photo"
           />
         )
@@ -206,8 +206,8 @@ const year = new Date().getFullYear()
 
   /* ---- Intro ---- */
   .intro :global(.photo) {
-    width: 5.5rem;
-    height: 5.5rem;
+    width: 6.5rem;
+    height: 6.5rem;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 1.75rem;
@@ -441,6 +441,12 @@ const year = new Date().getFullYear()
     .entry {
       grid-template-columns: 5.5rem 1fr;
       margin-left: 0;
+    }
+
+    .intro :global(.photo) {
+      width: 4.5rem;
+      height: 4.5rem;
+      margin-bottom: 0.8rem;
     }
 
     .contact-print {

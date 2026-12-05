@@ -1,13 +1,13 @@
 ---
-import { CONTACT } from '@/i18n/ui'
+/** Contact details: email, phone, GitHub, LinkedIn. No postal address. */
+import { CONTACT, SOCIAL_LINKS } from '@/i18n/ui'
 
 interface Props {
-  labels: { address: string; phone: string; email: string }
-  /** Address lines, e.g. ["Marek Melichar", "614 00 Brno", "IČ: 76334813"] */
-  address: string[]
+  labels: { email: string; phone: string }
 }
-const { labels, address } = Astro.props
+const { labels } = Astro.props
 const tel = CONTACT.phone.replace(/\s+/g, '')
+const display = (href: string) => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 ---
 
 <div class="page">
@@ -20,12 +20,18 @@ const tel = CONTACT.phone.replace(/\s+/g, '')
       <dt>{labels.phone}</dt>
       <dd><a href={`tel:${tel}`}>{CONTACT.phone}</a></dd>
     </div>
-    <div>
-      <dt>{labels.address}</dt>
-      <dd>
-        <address>{address.map((line) => <span>{line}</span>)}</address>
-      </dd>
-    </div>
+    {
+      SOCIAL_LINKS.map((link) => (
+        <div>
+          <dt>{link.label}</dt>
+          <dd>
+            <a href={link.href} rel="me noopener" target="_blank">
+              {display(link.href)}
+            </a>
+          </dd>
+        </div>
+      ))
+    }
   </dl>
 </div>
 
@@ -54,11 +60,5 @@ const tel = CONTACT.phone.replace(/\s+/g, '')
 
   dd {
     margin: 0;
-  }
-
-  address {
-    display: flex;
-    flex-direction: column;
-    font-style: normal;
   }
 </style>

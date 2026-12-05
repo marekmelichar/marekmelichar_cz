@@ -5,7 +5,7 @@
 # no private data, no recruiter-only client list.
 
 role: Senior frontend developer & tech lead
-tagline: Brno, Czech Republic
+summary: 10+ years React & TypeScript · 5 years tech lead · Brno / remote
 
 # Portrait (optional): put the image next to this file, e.g. src/content/cv/photo.jpg
 # photo: ./photo.jpg
@@ -15,9 +15,9 @@ experience:
     role: Senior frontend developer
     company: Bagira
     description: >-
-      I build the web interface for real-time tactical training simulations. It is centred on a map and
-      has to stay smooth while a steady stream of live events arrives over SignalR. Simulation state
-      lives in Zustand, server data in TanStack Query, and map editing runs on Terra Draw and MapLibre GL.
+      Frontend for real-time tactical training simulations: a map-centric UI that stays smooth under a
+      constant stream of live events over SignalR. Simulation state lives in Zustand, server data in
+      TanStack Query, and map editing runs on Terra Draw and MapLibre GL.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026

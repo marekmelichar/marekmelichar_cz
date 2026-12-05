@@ -51,7 +51,8 @@ const cv = defineCollection({
   schema: ({ image }) =>
     z.object({
       role: z.string(),
-      tagline: z.string(),
+      /** One scannable line under the role: years, focus, location (shown in mono) */
+      summary: z.string(),
       /** Optional portrait, path relative to the YAML file */
       photo: image().optional(),
       experience: z

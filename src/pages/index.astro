@@ -19,7 +19,7 @@ if (!cv) throw new Error(`Missing src/content/cv/${locale}.yaml`)
 const { Content: About } = await render(page)
 const alternates = await findAlternates(page.data.translationKey)
 const lang = languageSwitch(alternates)
-const { role, tagline, photo, experience, projects, principles, stack } = cv.data
+const { role, summary, photo, experience, projects, principles, stack } = cv.data
 const t = ui.cv
 
 /** "First sentence. Rest of it." → ["First sentence.", "Rest of it."] */
@@ -54,10 +54,8 @@ const year = new Date().getFullYear()
         )
       }
       <h1>{ui.siteName}</h1>
-      <p class="role">
-        {role}
-        <span class="where">{tagline}</span>
-      </p>
+      <p class="role">{role}</p>
+      <p class="summary mono">{summary}</p>
 
       <ul class="links mono no-print">
         <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
@@ -100,7 +98,9 @@ const year = new Date().getFullYear()
                 <p class="period mono">{job.period}</p>
                 <div class="body">
                   <h3>
-                    {job.role}, <span class="company">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</span>
+                    <span class="company">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</span>
+                    <span class="sep" aria-hidden="true">·</span>
+                    <span class="job-role">{job.role}</span>
                   </h3>
                   {job.description && <p>{job.description}</p>}
                   {job.stack.length > 0 && <p class="stack-line mono">{job.stack.join(' · ')}</p>}
@@ -224,12 +224,12 @@ const year = new Date().getFullYear()
     font-style: italic;
   }
 
-  .where {
-    white-space: nowrap;
-  }
-
-  .where::before {
-    content: ' · ';
+  /* Scannable in three seconds: years, focus, location */
+  .summary {
+    margin: 0.85rem 0 0;
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.6;
   }
 
   .links {
@@ -289,9 +289,20 @@ const year = new Date().getFullYear()
     letter-spacing: 0;
   }
 
+  /* Recruiters scan company names first: full ink and bold, then the role */
   .company,
   .company a {
-    color: var(--muted);
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .sep {
+    margin-inline: 0.35em;
+    color: var(--faint);
+    font-weight: 400;
+  }
+
+  .job-role {
     font-weight: 400;
   }
 
@@ -317,9 +328,11 @@ const year = new Date().getFullYear()
     break-inside: avoid;
   }
 
+  /* Dates are the second thing scanned (tenure, gaps): darker than other meta */
   .period {
-    margin: 0.3rem 0 0;
-    color: var(--faint);
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
     white-space: nowrap;
   }
 

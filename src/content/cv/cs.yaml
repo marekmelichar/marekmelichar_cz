@@ -15,31 +15,31 @@ experience:
     role: Senior frontend developer
     company: Bagira
     description: >-
-      Frontend pro taktické výcvikové simulace v reálném čase: rozhraní postavené kolem mapy, které zůstává
-      plynulé i pod nepřetržitým proudem živých událostí přes SignalR. Stav simulace drží Zustand, data ze
-      serveru TanStack Query a kreslení na mapě Terra Draw nad MapLibre GL.
+      Pracuji na frontendu pro taktické výcvikové simulace v reálném čase. Instruktoři v něm sledují
+      cvičení na mapě, takže rozhraní musí zůstat plynulé i ve chvíli, kdy přichází spousta živých událostí
+      najednou.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
     role: Senior frontend developer a tech lead, na volné noze
     company: Betrian Group
     description: >-
-      Pět let jsem technicky vedl frontend NavSuite, provozního softwaru, se kterým denně pracují
-      dispečeři RegioJetu a ČD Cargo. Navrhl jsem architekturu, kterou převzal celý tým, převedl práci
-      s API na TanStack Query s klienty generovanými z OpenAPI a zavedl end-to-end testy UI spolu se
-      sepsanými postupy, podle kterých se každá komponenta staví a testuje. Velkou část práce tvořilo code
-      review a pomoc mid a junior vývojářům v růstu.
+      Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují dispečeři RegioJetu
+      a ČD Cargo. S týmem jsme postavili společnou architekturu a konvence, přešli na API klienty
+      generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
+      a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování
+      nových kolegů a pomoci mladším vývojářům v růstu.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2021
     role: Frontend developer
     company: IXPERTA
     description: >-
-      Frontend v integračních projektech pro Thermo Fisher Scientific, AŽD Praha, Škoda Auto a další.
-      Pracoval jsem na Phenomu, webovém ovládání elektronových mikroskopů, od začátku do konce jsem vedl
-      Sky Callgraph, nástroj pro analýzu logů, a postavil displej pro strojvedoucího v projektu autonomního
-      vlaku Robotrain. Předtím jsem v systému pro správu telefonních ústředen Unify nahradil Java applety
-      novou aplikací v Reactu.
+      Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Byl jsem součástí
+      týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, spolu s product ownerem jsem
+      připravil Sky Callgraph, nástroj pro analýzu logů, a postavil displej pro strojvedoucího v projektu
+      autonomního vlaku Robotrain. Mým prvním velkým úkolem bylo nahradit zastaralé Java applety v systému
+      pro správu telefonních ústředen Unify novou aplikací v Reactu.
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, WebRTC]
 
   - period: 2018 — 2021
@@ -85,10 +85,10 @@ projects:
     stack: [Astro, TypeScript, Playwright, Docker]
 
 principles:
-  - Architektura, která vydrží. Funkční celky ve vlastních modulech, serverový stav oddělený od klientského a konvence, které tým opravdu dodržuje.
-  - Rychlá rozhraní. Zůstanou plynulá i pod zátěží, hlavně mapy s živými daty.
-  - Tým, který roste. Review, ze kterého se člověk něco naučí, zaškolení, které funguje, a junioři, ze kterých jsou senioři.
-  - Tichá práce. Typy, přístupnost, CI a testy tam, kde se vyplatí.
+  - Spolehlivost. Lidé se na aplikace, na kterých pracuji, spoléhají každý den, a podle toho k nim přistupuji.
+  - Kód pro ty, kdo přijdou po mně. Jasná struktura, srozumitelné konvence a zapsaná rozhodnutí, aby se v projektu rychle zorientoval každý nový kolega.
+  - Dobrý tým. Code review, ze kterého se dá něco naučit, zaškolení, které funguje, a čas na otázky mladších kolegů.
+  - Poctivá řemeslná práce. Typy, testy, přístupnost a výkon tam, kde na nich záleží, i když nejsou na první pohled vidět.
 
 stack:
   - group: Denně

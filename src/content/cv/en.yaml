@@ -15,31 +15,30 @@ experience:
     role: Senior frontend developer
     company: Bagira
     description: >-
-      Frontend for real-time tactical training simulations: a map-centric UI that stays smooth under a
-      constant stream of live events over SignalR. Simulation state lives in Zustand, server data in
-      TanStack Query, and map editing runs on Terra Draw and MapLibre GL.
+      I work on the frontend for real-time tactical training simulations. Instructors follow the exercise
+      on a map, so the interface has to stay smooth even when many live events arrive at once.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
     role: Senior frontend developer & tech lead, contract
     company: Betrian Group
     description: >-
-      Five years leading the frontend of NavSuite, the operations software that dispatchers at RegioJet
-      and ČD Cargo use every day. I designed the architecture the whole team adopted, moved API work to
-      TanStack Query with clients generated from OpenAPI, and introduced end-to-end UI tests together with
-      written playbooks for building and testing every component. Much of the job was code review and
-      helping mid and junior developers grow.
+      For five years I led the frontend of NavSuite, the operations software that dispatchers at RegioJet
+      and ČD Cargo use every day. Together with the team we built a shared architecture and conventions,
+      moved to API clients generated from OpenAPI, and introduced end-to-end tests. We wrote down how each
+      part is built and tested, so that everyone can work on their own. A good part of my time went into
+      code reviews, onboarding new colleagues and helping junior developers grow.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2021
     role: Frontend developer
     company: IXPERTA
     description: >-
-      Frontend on integration projects for Thermo Fisher Scientific, AŽD Praha, Škoda Auto and others.
-      I worked on Phenom, the web UI for controlling electron microscopes, owned Sky Callgraph, a log
-      analysis tool, end to end, and built the driver display for Robotrain, an autonomous train for
-      Czech regional rail. Before that I replaced the Java applets of Unify's PBX management system with
-      a React application rebuilt from scratch.
+      Frontend work for clients such as Thermo Fisher Scientific, AŽD Praha and Škoda Auto. I was part of
+      the team behind Phenom, the web UI for controlling electron microscopes, built Sky Callgraph, a log
+      analysis tool, together with its product owner, and built the driver display for Robotrain, an
+      autonomous train project for Czech regional rail. My first big task was replacing the outdated Java
+      applets of Unify's PBX management system with a new React application.
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, WebRTC]
 
   - period: 2018 — 2021
@@ -85,10 +84,10 @@ projects:
     stack: [Astro, TypeScript, Playwright, Docker]
 
 principles:
-  - Architecture that lasts. Features in their own modules, server state kept apart from client state, and conventions the team actually follows.
-  - Fast interfaces. They stay smooth under load, maps with live data above all.
-  - A team that grows. Reviews that teach, onboarding that works, juniors who become seniors.
-  - The quiet work. Types, accessibility, CI and tests where they pay for themselves.
+  - Reliability. People depend on the applications I work on every day, and I treat them that way.
+  - Code for whoever comes next. A clear structure, conventions that make sense and decisions written down, so a new colleague can find their way around quickly.
+  - A good team. Code reviews you can learn from, onboarding that works, and time for questions from junior colleagues.
+  - Careful craft. Types, tests, accessibility and performance where they matter, even when nobody sees them.
 
 stack:
   - group: Daily

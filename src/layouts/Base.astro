@@ -13,6 +13,8 @@ interface Props {
   alternates?: Alternate[]
   noindex?: boolean
   ogType?: 'website' | 'article'
+  /** Site header and footer; the homepage (online CV) brings its own */
+  chrome?: boolean
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   alternates = [],
   noindex = false,
   ogType = 'website',
+  chrome = true,
 } = Astro.props
 
 const pageTitle = metaTitle ?? `${title} · ${ui.siteName}`
@@ -59,16 +62,16 @@ const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
-    <Header alternates={alternates} />
+    {chrome && <Header alternates={alternates} />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {chrome && <Footer />}
   </body>
 </html>
 
@@ -79,9 +82,9 @@ const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
     top: -4rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    border-radius: var(--radius);
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 2px;
   }
 
   .skip-link:focus {

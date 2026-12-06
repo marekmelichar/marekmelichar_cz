@@ -1,0 +1,114 @@
+# CV data for marekmelichar.cz (the homepage). Plain text, no Markdown.
+# Sections with no entries are left out of the page automatically.
+# Sources: Marek's LinkedIn rewrite (Google Drive, May 2026), his detailed CV (June 2026) and the live
+# LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
+# no private data, no recruiter-only client list.
+
+role: Senior frontend developer a tech lead
+summary: 10+ let React a TypeScript · 5 let tech lead · Brno / na dálku
+
+# Portrait: square crop of Marek's photo (Dec 2026)
+photo: ./photo.jpg
+
+experience:
+  - period: 2026 — dnes
+    role: Senior frontend developer
+    company: Bagira
+    description: >-
+      Pracuji na frontendu pro taktické výcvikové simulace v reálném čase. Instruktoři v něm sledují
+      cvičení na mapě, takže rozhraní musí zůstat plynulé i ve chvíli, kdy přichází spousta živých událostí
+      najednou.
+    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
+
+  - period: 2021 — 2026
+    role: Senior frontend developer a tech lead, na volné noze
+    company: Betrian Group
+    description: >-
+      Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují dispečeři RegioJetu
+      a ČD Cargo. S týmem jsme postavili společnou architekturu a konvence, přešli na API klienty
+      generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
+      a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování
+      nových kolegů a pomoci mladším vývojářům v růstu.
+    stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
+
+  - period: 2016 — 2021
+    role: Frontend developer
+    company: IXPERTA
+    description: >-
+      Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Mým prvním velkým
+      úkolem bylo nahradit zastaralé Java applety v systému pro správu telefonních ústředen Unify novou
+      aplikací v Reactu a Reduxu. Nejvíc práce dal modul pro aktualizace softwaru ústředny: velké balíky
+      se nahrávají po částech s kontrolou integrity a přerušený přenos jde obnovit. Byl jsem také součástí
+      týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, a spolu s product ownerem jsem
+      připravil Sky Callgraph, nástroj pro analýzu logů. Pro Škodu Auto jsem mimo jiné postavil formulář
+      pro domluvení video prohlídky vozu.
+
+      Pro AŽD Praha jsem pracoval na projektu autonomního vlaku Robotrain. Postavil jsem displej pro
+      strojvedoucího, něco jako navigaci v autě, jen pro vlak: mapu trati s návěstidly a rychlostními
+      limity a pod ní tabulku s brzděním a časy příjezdů a odjezdů. K němu patřily mikroslužby v Node.js,
+      které připravovaly data z jízdních řádů. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou
+      dráhu jsem postavil celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi
+      Litoměřicemi a Mostem.
+    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
+
+  - period: 2017 — 2021
+    role: Frontend developer, na volné noze
+    company: MARCO BBN
+    description: >-
+      Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem postavil
+      kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinálních plynů porovnají klasický provoz
+      kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
+      Hartmannu jsem postavil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
+      oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
+      expirací.
+    stack: [React, Redux]
+
+  - period: 2015 — 2016
+    role: Frontend developer
+    company: Pilot, v.o.s.
+    description: "První práce v oboru: agenturní weby v PHP, Smarty a JavaScriptu."
+
+  - period: 2010 — 2015
+    role: Webový vývojář, na volné noze
+    company: Samouk
+    description: Menší weby pro místní firmy, přes které jsem se k oboru dostal.
+
+projects:
+  - name: Brno Cycle Explorer
+    url: https://cyklo.nettio.eu
+    repo: https://github.com/marekmelichar/brno-cycle-explorer
+    image: ./brno-cycle-explorer.png
+    imageAlt: Brno Cycle Explorer při analýze GPX trasy vůči cyklistické infrastruktuře města
+    description: >-
+      Mapa cyklistické infrastruktury Brna nad oficiálními daty města. Analyzuje GPX trasy úsek po úseku
+      a plánuje trasy se dvěma routovacími enginy.
+    stack: [React, TypeScript, MapLibre GL, Fastify]
+  - name: Notes
+    repo: https://github.com/marekmelichar/notes
+    image: ./notes.png
+    imageAlt: Aplikace Notes se stromem složek a editorem
+    description: >-
+      Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
+      rozhodnutími jsou zapsané jako ADR přímo v repozitáři. Navazuje na epoznamky.cz, můj první vlastní
+      projekt z roku 2017.
+    stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
+
+principles:
+  - Spolehlivost. Lidé se na aplikace, na kterých pracuji, spoléhají každý den, a podle toho k nim přistupuji.
+  - Kód pro ty, kdo přijdou po mně. Jasná struktura, srozumitelné konvence a zapsaná rozhodnutí, aby se v projektu rychle zorientoval každý nový kolega.
+  - Dobrý tým. Code review, ze kterého se dá něco naučit, zaškolení, které funguje, a čas na otázky mladších kolegů.
+  - Poctivá řemeslná práce. Typy, testy, přístupnost a výkon tam, kde na nich záleží, i když nejsou na první pohled vidět.
+
+stack:
+  - group: Denně
+    items: React 19, TypeScript, Vite, MUI, React Router, Redux Toolkit, Zustand, TanStack Query, Orval, i18next
+  - group: Real-time a mapy
+    items: SignalR, WebSocket, MQTT, MapLibre GL, Leaflet, Terra Draw, deck.gl
+  - group: Přihlašování
+    items: MSAL (Microsoft Entra ID), Keycloak, OpenID Connect
+  - group: Testy
+    items: Playwright, Vitest, Cypress
+  - group: Provoz
+    items: Node.js, Docker, NGINX, Prometheus, GitHub Actions, GitLab CI
+  - group: Jazyky
+    items: čeština (rodilý mluvčí), angličtina (C1)

@@ -21,15 +21,28 @@ export interface UiStrings {
   footerNote: string
   notFound: { title: string; text: string; back: string }
   blog: { title: string; description: string; published: string; updated: string }
+  /** Homepage (online CV) section labels and link texts */
+  cv: {
+    nav: string
+    about: string
+    experience: string
+    projects: string
+    principles: string
+    stack: string
+    live: string
+    code: string
+    email: string
+    print: string
+    colophon: string
+  }
 }
 
 export const UI: Record<Locale, UiStrings> = {
   cs: {
     siteName: 'Marek Melichar',
-    tagline: 'Webdesigner',
+    tagline: 'Senior frontend developer',
     nav: [
       { label: 'Domů', path: '/' },
-      { label: 'Portfolio', path: '/portfolio' },
       { label: 'Kontakt', path: '/kontakt' },
     ],
     blogLabel: 'Blog',
@@ -44,17 +57,30 @@ export const UI: Record<Locale, UiStrings> = {
     },
     blog: {
       title: 'Blog',
-      description: 'Články o vývoji webů a webových aplikací.',
+      description: 'Články o frontendové architektuře a vývoji webových aplikací.',
       published: 'Publikováno',
       updated: 'Aktualizováno',
+    },
+    cv: {
+      nav: 'Obsah stránky',
+      about: 'O mně',
+      experience: 'Zkušenosti',
+      projects: 'Projekty',
+      principles: 'Na čem mi záleží',
+      stack: 'Technologie',
+      live: 'Aplikace',
+      code: 'Kód',
+      email: 'E-mail',
+      print: 'Vytisknout CV',
+      colophon:
+        'Sázeno písmy Literata a JetBrains Mono. Postaveno v Astru, běží na mém serveru. Kód je na GitHubu.',
     },
   },
   en: {
     siteName: 'Marek Melichar',
-    tagline: 'Web developer',
+    tagline: 'Senior frontend developer',
     nav: [
       { label: 'Home', path: '/' },
-      { label: 'Portfolio', path: '/portfolio' },
       { label: 'Contact', path: '/contact' },
     ],
     blogLabel: 'Blog',
@@ -69,9 +95,23 @@ export const UI: Record<Locale, UiStrings> = {
     },
     blog: {
       title: 'Blog',
-      description: 'Articles about building websites and web applications.',
+      description: 'Articles on frontend architecture and building web applications.',
       published: 'Published',
       updated: 'Updated',
+    },
+    cv: {
+      nav: 'On this page',
+      about: 'About',
+      experience: 'Experience',
+      projects: 'Projects',
+      principles: 'What I care about',
+      stack: 'Stack',
+      live: 'App',
+      code: 'Code',
+      email: 'Email',
+      print: 'Print CV',
+      colophon:
+        'Set in Literata and JetBrains Mono. Built with Astro, running on my own server. The code is on GitHub.',
     },
   },
 }

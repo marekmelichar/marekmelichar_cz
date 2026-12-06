@@ -58,7 +58,6 @@ typings/
 .env
 
 .cache/
-public
 yarn-error.log
 
 # Rendered DNS zones

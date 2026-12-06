@@ -1,69 +1,64 @@
 ---
-import { CONTACT } from '@/i18n/ui'
+/** Contact details: email, phone, GitHub, LinkedIn. No postal address. */
+import { CONTACT, SOCIAL_LINKS } from '@/i18n/ui'
 
 interface Props {
-  labels: { address: string; phone: string; email: string }
-  /** Address lines, e.g. ["Marek Melichar", "Selská 25/52", "614 00 Brno", "IČ: 76334813"] */
-  address: string[]
+  labels: { email: string; phone: string }
 }
-const { labels, address } = Astro.props
+const { labels } = Astro.props
 const tel = CONTACT.phone.replace(/\s+/g, '')
+const display = (href: string) => href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 ---
 
-<div class="container">
-  <ul class="cards">
-    <li>
-      <h2>{labels.email}</h2>
-      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-    </li>
-    <li>
-      <h2>{labels.phone}</h2>
-      <a href={`tel:${tel}`}>{CONTACT.phone}</a>
-    </li>
-    <li>
-      <h2>{labels.address}</h2>
-      <address>
-        {address.map((line) => <span>{line}</span>)}
-      </address>
-    </li>
-  </ul>
+<div class="page">
+  <dl class="contact">
+    <div>
+      <dt>{labels.email}</dt>
+      <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+    </div>
+    <div>
+      <dt>{labels.phone}</dt>
+      <dd><a href={`tel:${tel}`}>{CONTACT.phone}</a></dd>
+    </div>
+    {
+      SOCIAL_LINKS.map((link) => (
+        <div>
+          <dt>{link.label}</dt>
+          <dd>
+            <a href={link.href} rel="me noopener" target="_blank">
+              {display(link.href)}
+            </a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
 </div>
 
 <style>
-  .cards {
+  .contact {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 var(--space-section);
+    gap: 1.25rem;
+    margin: 0 0 5rem;
   }
 
-  li {
-    padding: 1.75rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+  .contact div {
+    display: grid;
+    gap: 0 1.25rem;
   }
 
-  h2 {
+  @media (min-width: 34rem) {
+    .contact div {
+      grid-template-columns: 9.5rem 1fr;
+    }
+  }
+
+  dt {
     color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
+    font-style: italic;
   }
 
-  a {
-    font-size: 1.15rem;
-    font-weight: 600;
-    word-break: break-word;
-  }
-
-  address {
-    display: flex;
-    flex-direction: column;
-    font-style: normal;
+  dd {
+    margin: 0;
   }
 </style>

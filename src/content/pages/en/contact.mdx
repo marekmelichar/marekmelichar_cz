@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: Contact details for Marek Melichar, web developer based in Brno, Czech Republic.
+description: How to reach Marek Melichar, senior frontend developer and tech lead based in Brno, Czech Republic.
 path: /contact
 translationKey: contact
 ---
@@ -8,10 +8,7 @@ import PageIntro from '@/components/content/PageIntro.astro'
 import ContactCards from '@/components/content/ContactCards.astro'
 
 <PageIntro title="Contact">
-  Send me an email or give me a call. I'm happy to talk about your project.
+  Email is the fastest way to reach me.
 </PageIntro>
 
-<ContactCards
-  labels={{ email: 'Email', phone: 'Phone', address: 'Business details' }}
-  address={['Marek Melichar', 'Selská 25/52', '614 00 Brno', 'Czech Republic', 'Company ID: 76334813']}
-/>
+<ContactCards labels={{ email: 'Email', phone: 'Phone' }} />

@@ -1,6 +1,6 @@
 ---
 title: Kontakt
-description: Kontaktní údaje — Marek Melichar, tvorba webových stránek a aplikací, Brno.
+description: Kontakt na Marka Melichara, senior frontend developera a tech leada z Brna.
 path: /kontakt
 translationKey: contact
 ---
@@ -8,10 +8,7 @@ import PageIntro from '@/components/content/PageIntro.astro'
 import ContactCards from '@/components/content/ContactCards.astro'
 
 <PageIntro title="Kontakt">
-  Napište mi nebo zavolejte, rád se podívám i na váš projekt.
+  Nejrychleji mě zastihnete e-mailem.
 </PageIntro>
 
-<ContactCards
-  labels={{ email: 'E-mail', phone: 'Telefon', address: 'Fakturační údaje' }}
-  address={['Marek Melichar', 'Selská 25/52', '614 00 Brno', 'IČ: 76334813']}
-/>
+<ContactCards labels={{ email: 'E-mail', phone: 'Telefon' }} />

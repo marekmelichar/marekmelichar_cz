@@ -87,7 +87,7 @@ export const UI: Record<Locale, UiStrings> = {
     skipToContent: 'Skip to content',
     switchLanguage: 'Česká verze',
     mainNav: 'Main navigation',
-    footerNote: 'Marek Melichar · Brno, Czech Republic',
+    footerNote: 'Marek Melichar · Business ID (IČ) 76334813',
     notFound: {
       title: 'Page not found',
       text: 'This page does not exist or has been moved.',

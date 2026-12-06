@@ -30,8 +30,8 @@ experience:
       code reviews, onboarding new colleagues and helping junior developers grow.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 2016 — 2021
-    role: Frontend developer
+  - period: 2016 — 2023
+    role: Frontend developer, external from 2021
     company: IXPERTA
     description: >-
       Frontend work for clients such as Thermo Fisher Scientific, AŽD Praha and Škoda Auto. My first big
@@ -48,7 +48,12 @@ experience:
       microservices that prepared the timetable data. A similar display followed for a train in the High
       Tatras, and for Švestková dráha I built the whole website with plugins showing the timetable and the
       live position of trains between Litoměřice and Most.
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
+
+      For Thermo Fisher Scientific I built the frontend of the touch screen on a cryo electron microscope
+      (Cryo-FIB), which guides the operator step by step through the automatic exchange of frozen samples.
+      With the team we set up a shared Nx monorepo from which the frontends for several instruments ship
+      as separate npm packages.
+    stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, freelance
@@ -64,7 +69,7 @@ experience:
   - period: 2015 — 2016
     role: Frontend developer
     company: Pilot, v.o.s.
-    description: "My first job in the field: agency websites in PHP, Smarty and JavaScript."
+    description: "My first job in the field: about fifteen company websites in PHP, Smarty and JavaScript."
 
   - period: 2010 — 2015
     role: Web developer, freelance

@@ -31,8 +31,8 @@ experience:
       nových kolegů a pomoci mladším vývojářům v růstu.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 2016 — 2021
-    role: Frontend developer
+  - period: 2016 — 2023
+    role: Frontend developer, od 2021 externě
     company: IXPERTA
     description: >-
       Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Mým prvním velkým
@@ -49,7 +49,12 @@ experience:
       které připravovaly data z jízdních řádů. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou
       dráhu jsem postavil celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi
       Litoměřicemi a Mostem.
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
+
+      Pro Thermo Fisher Scientific jsem dělal frontend dotykové obrazovky přímo na kryo-elektronovém
+      mikroskopu (Cryo-FIB), která obsluhu vede krok za krokem při automatické výměně zmražených vzorků.
+      S týmem jsme postavili sdílené Nx monorepo, ze kterého vycházejí frontendy pro více přístrojů jako
+      samostatné npm balíčky.
+    stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, na volné noze
@@ -66,7 +71,7 @@ experience:
   - period: 2015 — 2016
     role: Frontend developer
     company: Pilot, v.o.s.
-    description: "První práce v oboru: agenturní weby v PHP, Smarty a JavaScriptu."
+    description: "První práce v oboru: kolem patnácti firemních webů v PHP, Smarty a JavaScriptu."
 
   - period: 2010 — 2015
     role: Webový vývojář, na volné noze

@@ -34,10 +34,13 @@ experience:
     role: Frontend developer
     company: IXPERTA
     description: >-
-      Frontend work for clients such as Thermo Fisher Scientific, AŽD Praha and Škoda Auto. I was part of
+      Frontend work for clients such as Thermo Fisher Scientific, AŽD Praha and Škoda Auto. My first big
+      task was replacing the outdated Java applets of Unify's PBX management system with a new React and
+      Redux application. The hardest part was the module for updating the PBX software: large packages
+      upload in chunks with integrity checks, and an interrupted transfer can be resumed. I was also part of
       the team behind Phenom, the web UI for controlling electron microscopes, and built Sky Callgraph, a log
-      analysis tool, together with its product owner. My first big task was replacing the outdated Java
-      applets of Unify's PBX management system with a new React application.
+      analysis tool, together with its product owner. For Škoda Auto, among other things, I built a form for
+      booking a video tour of a car.
 
       For AŽD Praha I worked on Robotrain, an autonomous train project for Czech regional rail. I built the
       driver display, something like car navigation but for a train: a track map with signals and speed

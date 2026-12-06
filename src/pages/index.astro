@@ -443,6 +443,23 @@ const year = new Date().getFullYear()
       margin-left: 0;
     }
 
+    /* A long entry may continue on the next page, but only between whole paragraphs */
+    .entry:has(.body > p + p:not(.stack-line)) {
+      break-inside: auto;
+    }
+
+    .body > * {
+      break-inside: avoid;
+    }
+
+    .body h3 {
+      break-after: avoid;
+    }
+
+    .body .stack-line {
+      break-before: avoid;
+    }
+
     .intro :global(.photo) {
       width: 4.5rem;
       height: 4.5rem;

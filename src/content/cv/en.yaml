@@ -54,7 +54,8 @@ experience:
       For Thermo Fisher Scientific I built the frontend of the touch screen on a cryo electron microscope
       (Cryo-FIB), which guides the operator step by step through the automatic exchange of frozen samples.
       With the team we set up a shared Nx monorepo from which the frontends for several instruments ship
-      as separate npm packages.
+      as separate npm packages. I also built internal tools for instrument production and service, such
+      as an overview of products and their services with configuration diffs.
     stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021

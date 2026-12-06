@@ -28,11 +28,12 @@ experience:
       a ČD Cargo. S týmem jsme postavili společnou architekturu a konvence, přešli na API klienty
       generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
       a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování
-      nových kolegů a pomoci mladším vývojářům v růstu.
+      nových kolegů a pomoci mladším vývojářům v růstu. Kromě toho jsem zprovoznil systém, přes který
+      strojvedoucí hlásí závady na vlaku a na trati.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 2016 — 2021
-    role: Frontend developer
+  - period: 2016 — 2023
+    role: Frontend developer, od 2021 externě
     company: IXPERTA
     description: >-
       Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Mým prvním velkým
@@ -41,15 +42,22 @@ experience:
       se nahrávají po částech s kontrolou integrity a přerušený přenos jde obnovit. Byl jsem také součástí
       týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, a spolu s product ownerem jsem
       připravil Sky Callgraph, nástroj pro analýzu logů. Pro Škodu Auto jsem mimo jiné postavil formulář
-      pro domluvení video prohlídky vozu.
+      pro domluvení video prohlídky vozu a na jejich hackathonu jsme v týmu postavili mapu nabíjecích stanic
+      pro elektromobily.
 
       Pro AŽD Praha jsem pracoval na projektu autonomního vlaku Robotrain. Postavil jsem displej pro
       strojvedoucího, něco jako navigaci v autě, jen pro vlak: mapu trati s návěstidly a rychlostními
       limity a pod ní tabulku s brzděním a časy příjezdů a odjezdů. K němu patřily mikroslužby v Node.js,
       které připravovaly data z jízdních řádů. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou
       dráhu jsem postavil celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi
-      Litoměřicemi a Mostem.
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
+      Litoměřicemi a Mostem. Ve WordPressu jsem postavil i firemní web IXPERTA a weby jejích divizí.
+
+      Pro Thermo Fisher Scientific jsem dělal frontend dotykové obrazovky přímo na kryo-elektronovém
+      mikroskopu (Cryo-FIB), která obsluhu vede krok za krokem při automatické výměně zmražených vzorků.
+      S týmem jsme postavili sdílené Nx monorepo, ze kterého vycházejí frontendy pro více přístrojů jako
+      samostatné npm balíčky. Dál jsem pro ně stavěl interní nástroje pro výrobu a servis přístrojů,
+      například přehled produktů a jejich služeb s porovnáním konfigurací.
+    stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, na volné noze
@@ -60,13 +68,14 @@ experience:
       kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
       Hartmannu jsem postavil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
       oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
-      expirací.
-    stack: [React, Redux]
+      expirací. Výpočet jde uložit do souboru a aplikace funguje i offline. Pro výrobce okenních profilů
+      Inoutic jsem napsal Android aplikaci, se kterou jejich obchodníci prodávají v několika zemích EU.
+    stack: [React, Redux, MUI, Java (Android)]
 
   - period: 2015 — 2016
     role: Frontend developer
     company: Pilot, v.o.s.
-    description: "První práce v oboru: agenturní weby v PHP, Smarty a JavaScriptu."
+    description: "První práce v oboru: kolem patnácti firemních webů v PHP, Smarty a JavaScriptu."
 
   - period: 2010 — 2015
     role: Webový vývojář, na volné noze
@@ -85,6 +94,7 @@ projects:
     stack: [React, TypeScript, MapLibre GL, Fastify]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
+    print: false
     image: ./notes.png
     imageAlt: Aplikace Notes se stromem složek a editorem
     description: >-

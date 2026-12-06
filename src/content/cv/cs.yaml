@@ -89,7 +89,8 @@ projects:
     imageAlt: Aplikace Notes se stromem složek a editorem
     description: >-
       Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
-      rozhodnutími jsou zapsané jako ADR přímo v repozitáři.
+      rozhodnutími jsou zapsané jako ADR přímo v repozitáři. Navazuje na epoznamky.cz, můj první vlastní
+      projekt z roku 2017.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
 
 principles:

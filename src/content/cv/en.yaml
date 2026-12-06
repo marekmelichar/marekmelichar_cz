@@ -87,7 +87,8 @@ projects:
     imageAlt: The Notes application with a folder tree and the rich-text editor
     description: >-
       My notes app: folders, a rich-text editor and file uploads, installable as a PWA. The reasoning
-      behind the main decisions is written down as ADRs in the repository.
+      behind the main decisions is written down as ADRs in the repository. It continues epoznamky.cz, my
+      first project of my own from 2017.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
 
 principles:

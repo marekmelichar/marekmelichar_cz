@@ -15,58 +15,56 @@ experience:
     role: Senior frontend developer
     company: Bagira
     description: >-
-      Pracuji na frontendu pro taktické výcvikové simulace v reálném čase. Instruktoři v něm sledují
-      cvičení na mapě, takže rozhraní musí zůstat plynulé i ve chvíli, kdy přichází spousta živých událostí
-      najednou.
+      Pracuji na webové aplikaci pro taktická výcviková cvičení v reálném čase, ke které patří i Android
+      aplikace. Instruktoři v ní sledují cvičení na mapě, takže rozhraní musí zůstat plynulé i ve chvíli, kdy
+      přichází spousta živých událostí najednou.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
     role: Senior frontend developer a tech lead, na volné noze
     company: Betrian Group
     description: >-
-      Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují dispečeři RegioJetu
-      a ČD Cargo. S týmem jsme postavili společnou architekturu a konvence, přešli na API klienty
-      generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
-      a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování
-      nových kolegů a pomoci mladším vývojářům v růstu. Kromě toho jsem zprovoznil systém, přes který
-      strojvedoucí hlásí závady na vlaku a na trati.
+      Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují tisíce lidí v
+      RegioJetu a ČD Cargo. V devítičlenném týmu jsme vytvořili společnou architekturu a konvence, přešli na
+      API klienty generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
+      a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování nových
+      kolegů a pomoci mladším vývojářům v růstu. Kromě toho jsem zprovoznil systém, přes který strojvedoucí
+      hlásí závady na vlaku a na trati.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2023
     role: Frontend developer, od 2021 externě
     company: IXPERTA
     description: >-
-      Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Mým prvním velkým
-      úkolem bylo nahradit zastaralé Java applety v systému pro správu telefonních ústředen Unify novou
-      aplikací v Reactu a Reduxu. Nejvíc práce dal modul pro aktualizace softwaru ústředny: velké balíky
-      se nahrávají po částech s kontrolou integrity a přerušený přenos jde obnovit. Byl jsem také součástí
-      týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, a spolu s product ownerem jsem
-      připravil Sky Callgraph, nástroj pro analýzu logů. Pro Škodu Auto jsem mimo jiné postavil formulář
-      pro domluvení video prohlídky vozu a na jejich hackathonu jsme v týmu postavili mapu nabíjecích stanic
-      pro elektromobily.
+      Pro Thermo Fisher Scientific jsem byl v týmu, který vyvíjel Phenom, webové ovládání elektronových
+      mikroskopů. Pak jsem dělal frontend dotykové obrazovky přímo na kryo-elektronovém mikroskopu (Cryo-FIB),
+      která obsluhu vede krok za krokem při automatické výměně zmražených vzorků. S týmem jsme založili
+      sdílené Nx monorepo, ze kterého frontendy pro více přístrojů vycházejí jako samostatné npm balíčky.
+      Spolu s product ownerem jsem z C# do TypeScriptu převedl Sky Callgraph, nástroj, který zobrazuje volání
+      mezi komponentami mikroskopu a jejich stavy. Dodal jsem také interní nástroje pro výrobu a servis
+      přístrojů, třeba přehled produktů a jejich služeb s porovnáním konfigurací.
 
-      Pro AŽD Praha jsem pracoval na projektu autonomního vlaku Robotrain. Postavil jsem displej pro
-      strojvedoucího, něco jako navigaci v autě, jen pro vlak: mapu trati s návěstidly a rychlostními
-      limity a pod ní tabulku s brzděním a časy příjezdů a odjezdů. K němu patřily mikroslužby v Node.js,
-      které připravovaly data z jízdních řádů. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou
-      dráhu jsem postavil celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi
-      Litoměřicemi a Mostem. Ve WordPressu jsem postavil i firemní web IXPERTA a weby jejích divizí.
+      Pro AŽD Praha jsem pracoval na projektu autonomního vlaku Robotrain. Vytvořil jsem displej pro
+      strojvedoucího, něco jako navigaci v autě, jen pro vlak: mapu trati s návěstidly a rychlostními limity a
+      pod ní tabulku s brzděním a časy příjezdů a odjezdů. Data z jízdních řádů pro něj připravovaly
+      mikroslužby v Node.js. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou dráhu jsem udělal
+      celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi Litoměřicemi a Mostem.
 
-      Pro Thermo Fisher Scientific jsem dělal frontend dotykové obrazovky přímo na kryo-elektronovém
-      mikroskopu (Cryo-FIB), která obsluhu vede krok za krokem při automatické výměně zmražených vzorků.
-      S týmem jsme postavili sdílené Nx monorepo, ze kterého vycházejí frontendy pro více přístrojů jako
-      samostatné npm balíčky. Dál jsem pro ně stavěl interní nástroje pro výrobu a servis přístrojů,
-      například přehled produktů a jejich služeb s porovnáním konfigurací.
+      Mým prvním velkým úkolem bylo nahradit zastaralé Java applety v systému pro správu telefonních ústředen
+      Unify aplikací v Reactu a Reduxu. Nejvíc práce dal modul pro aktualizace softwaru ústředny: velké balíky
+      se nahrávají po částech s kontrolou integrity a přerušený přenos jde obnovit. Pro Škodu Auto jsem
+      připravil formulář pro domluvení video prohlídky vozu, na jejich hackathonu jsme v týmu vytvořili mapu
+      nabíjecích stanic a ve WordPressu jsem postavil firemní web IXPERTA s weby divizí.
     stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, na volné noze
     company: MARCO BBN
     description: >-
-      Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem postavil
+      Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem vytvořil
       kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinálních plynů porovnají klasický provoz
       kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
-      Hartmannu jsem postavil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
+      Hartmannu jsem připravil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
       oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
       expirací. Výpočet jde uložit do souboru a aplikace funguje i offline. Pro výrobce okenních profilů
       Inoutic jsem napsal Android aplikaci, se kterou jejich obchodníci prodávají v několika zemích EU.
@@ -78,8 +76,8 @@ experience:
     description: "První práce v oboru: kolem patnácti firemních webů v PHP, Smarty a JavaScriptu."
 
   - period: 2010 — 2015
-    role: Webový vývojář, na volné noze
-    company: Samouk
+    role: Webový vývojář, samouk
+    company: Vlastní zakázky
     description: Menší weby pro místní firmy, přes které jsem se k oboru dostal.
 
 projects:

@@ -52,8 +52,11 @@ experience:
     role: Frontend developer, na volné noze
     company: MARCO BBN
     description: >-
-      Práce pro B2B marketingovou agenturu vedle hlavního úvazku, mimo jiné kalkulačka cen
-      zdravotnického vybavení pro obchodníky firmy Hartmann.
+      Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem postavil
+      kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinálních plynů porovnají klasický provoz
+      kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
+      firmy Hartmann jsem udělal kalkulačku cen zdravotnického vybavení.
+    stack: [React, Redux]
 
   - period: 2015 — 2016
     role: Frontend developer

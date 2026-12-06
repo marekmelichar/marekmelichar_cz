@@ -28,7 +28,8 @@ experience:
       a ČD Cargo. S týmem jsme postavili společnou architekturu a konvence, přešli na API klienty
       generované z OpenAPI a zavedli end-to-end testy. Sepsali jsme, jak se jednotlivé části staví
       a testují, aby každý mohl pracovat samostatně. Hodně času jsem věnoval code review, zaškolování
-      nových kolegů a pomoci mladším vývojářům v růstu.
+      nových kolegů a pomoci mladším vývojářům v růstu. Kromě toho jsem zprovoznil systém, přes který
+      strojvedoucí hlásí závady na vlaku a na trati.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2023
@@ -65,8 +66,9 @@ experience:
       kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
       Hartmannu jsem postavil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
       oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
-      expirací.
-    stack: [React, Redux]
+      expirací. Výpočet jde uložit do souboru a aplikace funguje i offline. Pro výrobce okenních profilů
+      Inoutic jsem napsal Android aplikaci, se kterou jejich obchodníci prodávají v několika zemích EU.
+    stack: [React, Redux, MUI, Java (Android)]
 
   - period: 2015 — 2016
     role: Frontend developer
@@ -90,6 +92,7 @@ projects:
     stack: [React, TypeScript, MapLibre GL, Fastify]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
+    print: false
     image: ./notes.png
     imageAlt: Aplikace Notes se stromem složek a editorem
     description: >-

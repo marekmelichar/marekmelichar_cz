@@ -51,14 +51,16 @@ experience:
       Litoměřicemi a Mostem.
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
 
-  - period: 2018 — 2021
+  - period: 2017 — 2021
     role: Frontend developer, na volné noze
     company: MARCO BBN
     description: >-
       Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem postavil
       kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinálních plynů porovnají klasický provoz
       kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
-      firmy Hartmann jsem udělal kalkulačku cen zdravotnického vybavení.
+      Hartmannu jsem postavil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
+      oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
+      expirací.
     stack: [React, Redux]
 
   - period: 2015 — 2016

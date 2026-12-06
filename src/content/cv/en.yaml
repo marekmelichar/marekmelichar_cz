@@ -50,14 +50,15 @@ experience:
       live position of trains between Litoměřice and Most.
     stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
 
-  - period: 2018 — 2021
+  - period: 2017 — 2021
     role: Frontend developer, freelance
     company: MARCO BBN
     description: >-
       Side work for a B2B marketing agency. For GCE Group I built a cost calculator that lets hospitals and
       medical gas suppliers compare standard oxygen cylinder supply with the Clarity system, in four
-      currencies, with charts and PDF export. For Hartmann's sales team I built a pricing calculator for
-      medical equipment.
+      currencies, with charts and PDF export. For Hartmann's sales team I built a calculator that shows a
+      hospital what surgical procedure sets really cost compared with buying the components separately,
+      including the hidden costs of ordering, storage and expiry checks.
     stack: [React, Redux]
 
   - period: 2015 — 2016

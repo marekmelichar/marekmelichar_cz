@@ -90,8 +90,9 @@ projects:
     imageAlt: Brno Cycle Explorer analysing a GPX route against the city's cycling infrastructure
     description: >-
       A map of Brno's cycling infrastructure built on the city's official data. It analyses GPX tracks
-      section by section and plans routes with two routing engines.
-    stack: [React, TypeScript, MapLibre GL, Fastify]
+      section by section and plans routes with two routing engines. It runs on a VPS I manage myself:
+      Docker, nginx and automatic deploys through GitHub Actions.
+    stack: [React, TypeScript, MapLibre GL, Fastify, Docker]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
     print: false

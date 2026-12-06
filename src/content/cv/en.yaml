@@ -49,7 +49,8 @@ experience:
       limits, and below it a table with braking and arrival and departure times. Behind it ran Node.js
       microservices that prepared the timetable data. A similar display followed for a train in the High
       Tatras, and for Švestková dráha I built the whole website with plugins showing the timetable and the
-      live position of trains between Litoměřice and Most.
+      live position of trains between Litoměřice and Most. In WordPress I also built the IXPERTA company
+      website and the sites of its divisions.
 
       For Thermo Fisher Scientific I built the frontend of the touch screen on a cryo electron microscope
       (Cryo-FIB), which guides the operator step by step through the automatic exchange of frozen samples.

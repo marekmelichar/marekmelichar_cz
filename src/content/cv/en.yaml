@@ -41,7 +41,8 @@ experience:
       upload in chunks with integrity checks, and an interrupted transfer can be resumed. I was also part of
       the team behind Phenom, the web UI for controlling electron microscopes, and built Sky Callgraph, a log
       analysis tool, together with its product owner. For Škoda Auto, among other things, I built a form for
-      booking a video tour of a car.
+      booking a video tour of a car, and at their hackathon my team built a map of charging stations for
+      electric cars.
 
       For AŽD Praha I worked on Robotrain, an autonomous train project for Czech regional rail. I built the
       driver display, something like car navigation but for a train: a track map with signals and speed

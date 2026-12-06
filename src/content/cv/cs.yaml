@@ -90,8 +90,9 @@ projects:
     imageAlt: Brno Cycle Explorer při analýze GPX trasy vůči cyklistické infrastruktuře města
     description: >-
       Mapa cyklistické infrastruktury Brna nad oficiálními daty města. Analyzuje GPX trasy úsek po úseku
-      a plánuje trasy se dvěma routovacími enginy.
-    stack: [React, TypeScript, MapLibre GL, Fastify]
+      a plánuje trasy se dvěma routovacími enginy. Běží na VPS, který si sám spravuji: Docker, nginx
+      a automatické nasazení přes GitHub Actions.
+    stack: [React, TypeScript, MapLibre GL, Fastify, Docker]
   - name: Notes
     repo: https://github.com/marekmelichar/notes
     print: false

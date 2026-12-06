@@ -15,57 +15,57 @@ experience:
     role: Senior frontend developer
     company: Bagira
     description: >-
-      I work on the frontend for real-time tactical training simulations. Instructors follow the exercise
-      on a map, so the interface has to stay smooth even when many live events arrive at once.
+      I work on a web application for real-time tactical training exercises, which also comes with an Android
+      app. Instructors follow the exercise on a map, so the interface has to stay smooth even when many live
+      events arrive at once.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
     role: Senior frontend developer & tech lead, contract
     company: Betrian Group
     description: >-
-      For five years I led the frontend of NavSuite, the operations software that dispatchers at RegioJet
-      and ČD Cargo use every day. Together with the team we built a shared architecture and conventions,
+      For five years I led the frontend of NavSuite, the operations software used every day by thousands of
+      people at RegioJet and ČD Cargo. In a team of nine we created a shared architecture and conventions,
       moved to API clients generated from OpenAPI, and introduced end-to-end tests. We wrote down how each
-      part is built and tested, so that everyone can work on their own. A good part of my time went into
-      code reviews, onboarding new colleagues and helping junior developers grow. I also set up the system
-      train drivers use to report faults on the train and on the line.
+      part is built and tested, so that everyone can work on their own. A good part of my time went into code
+      reviews, onboarding new colleagues and helping junior developers grow. I also set up the system train
+      drivers use to report faults on the train and on the line.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2023
     role: Frontend developer, external from 2021
     company: IXPERTA
     description: >-
-      Frontend work for clients such as Thermo Fisher Scientific, AŽD Praha and Škoda Auto. My first big
-      task was replacing the outdated Java applets of Unify's PBX management system with a new React and
-      Redux application. The hardest part was the module for updating the PBX software: large packages
-      upload in chunks with integrity checks, and an interrupted transfer can be resumed. I was also part of
-      the team behind Phenom, the web UI for controlling electron microscopes, and built Sky Callgraph, a log
-      analysis tool, together with its product owner. For Škoda Auto, among other things, I built a form for
-      booking a video tour of a car, and at their hackathon my team built a map of charging stations for
-      electric cars.
+      For Thermo Fisher Scientific I was part of the team behind Phenom, the web UI for controlling electron
+      microscopes. Then I built the frontend of the touch screen on a cryo electron microscope (Cryo-FIB),
+      which guides the operator step by step through the automatic exchange of frozen samples. With the team
+      we set up a shared Nx monorepo from which the frontends for several instruments ship as separate npm
+      packages. Together with the product owner I ported Sky Callgraph from C# to TypeScript, a tool that
+      shows the calls between microscope components and their states. I also delivered internal tools for
+      instrument production and service, such as an overview of products and their services with configuration
+      diffs.
 
-      For AŽD Praha I worked on Robotrain, an autonomous train project for Czech regional rail. I built the
-      driver display, something like car navigation but for a train: a track map with signals and speed
-      limits, and below it a table with braking and arrival and departure times. Behind it ran Node.js
-      microservices that prepared the timetable data. A similar display followed for a train in the High
-      Tatras, and for Švestková dráha I built the whole website with plugins showing the timetable and the
-      live position of trains between Litoměřice and Most. In WordPress I also built the IXPERTA company
-      website and the sites of its divisions.
+      For AŽD Praha I worked on Robotrain, an autonomous train project. I created the driver display,
+      something like car navigation but for a train: a track map with signals and speed limits, and below it a
+      table with braking and arrival and departure times. Node.js microservices prepared the timetable data
+      for it. A similar display followed for a train in the High Tatras, and for Švestková dráha I made the
+      whole website with plugins showing the timetable and the live position of trains between Litoměřice and
+      Most.
 
-      For Thermo Fisher Scientific I built the frontend of the touch screen on a cryo electron microscope
-      (Cryo-FIB), which guides the operator step by step through the automatic exchange of frozen samples.
-      With the team we set up a shared Nx monorepo from which the frontends for several instruments ship
-      as separate npm packages. I also built internal tools for instrument production and service, such
-      as an overview of products and their services with configuration diffs.
+      My first big task was replacing the outdated Java applets of Unify's PBX management system with a React
+      and Redux application. The hardest part was the module for updating the PBX software: large packages
+      upload in chunks with integrity checks, and an interrupted transfer can be resumed. For Škoda Auto I
+      made a form for booking a video tour of a car, at their hackathon my team built a map of charging
+      stations, and in WordPress I built the IXPERTA company website with the sites of its divisions.
     stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, freelance
     company: MARCO BBN
     description: >-
-      Side work for a B2B marketing agency. For GCE Group I built a cost calculator that lets hospitals and
+      Side work for a B2B marketing agency. For GCE Group I created a cost calculator that lets hospitals and
       medical gas suppliers compare standard oxygen cylinder supply with the Clarity system, in four
-      currencies, with charts and PDF export. For Hartmann's sales team I built a calculator that shows a
+      currencies, with charts and PDF export. For Hartmann's sales team I made a calculator that shows a
       hospital what surgical procedure sets really cost compared with buying the components separately,
       including the hidden costs of ordering, storage and expiry checks. A calculation can be saved to a
       file and the app also works offline. For Inoutic, a maker of window profiles, I wrote an Android app
@@ -78,8 +78,8 @@ experience:
     description: "My first job in the field: about fifteen company websites in PHP, Smarty and JavaScript."
 
   - period: 2010 — 2015
-    role: Web developer, freelance
-    company: Self-taught
+    role: Web developer, self-taught
+    company: Own clients
     description: Small websites for local businesses, which is how I found my way into the field.
 
 projects:

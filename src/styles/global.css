@@ -2,9 +2,9 @@
  * Typography: Literata (TypeTogether, co-founded by Czech type designer Veronika Burian) for text,
  * JetBrains Mono (JetBrains, founded in Prague) for dates, stack and small meta. Both self-hosted.
  * Optical-size axis: headings and body get the appropriate cut automatically.
+ * Literata is trimmed to what the site uses (fonts.css, scripts/subset-fonts.py).
  */
-@import "@fontsource-variable/literata/opsz.css";
-@import "@fontsource-variable/literata/opsz-italic.css";
+@import "./fonts.css";
 @import "@fontsource-variable/jetbrains-mono";
 
 /* ---------- Tokens: paper and ink ---------- */

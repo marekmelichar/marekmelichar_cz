@@ -36,11 +36,17 @@ experience:
     company: IXPERTA
     description: >-
       Frontend pro klienty jako Thermo Fisher Scientific, AŽD Praha nebo Škoda Auto. Byl jsem součástí
-      týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, spolu s product ownerem jsem
-      připravil Sky Callgraph, nástroj pro analýzu logů, a postavil displej pro strojvedoucího v projektu
-      autonomního vlaku Robotrain. Mým prvním velkým úkolem bylo nahradit zastaralé Java applety v systému
-      pro správu telefonních ústředen Unify novou aplikací v Reactu.
-    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, WebRTC]
+      týmu, který stavěl Phenom, webové ovládání elektronových mikroskopů, a spolu s product ownerem jsem
+      připravil Sky Callgraph, nástroj pro analýzu logů. Mým prvním velkým úkolem bylo nahradit zastaralé
+      Java applety v systému pro správu telefonních ústředen Unify novou aplikací v Reactu.
+
+      Pro AŽD Praha jsem pracoval na projektu autonomního vlaku Robotrain. Postavil jsem displej pro
+      strojvedoucího, něco jako navigaci v autě, jen pro vlak: mapu trati s návěstidly a rychlostními
+      limity a pod ní tabulku s brzděním a časy příjezdů a odjezdů. K němu patřily mikroslužby v Node.js,
+      které připravovaly data z jízdních řádů. Podobný displej vznikl i pro vlak v Tatrách a pro Švestkovou
+      dráhu jsem postavil celý web s pluginy, které ukazují jízdní řád a aktuální polohu vlaku mezi
+      Litoměřicemi a Mostem.
+    stack: [React, TypeScript, Redux, RxJS, Angular, Vue, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2018 — 2021
     role: Frontend developer, na volné noze
@@ -79,6 +85,7 @@ projects:
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
   - name: Tento web
     repo: https://github.com/marekmelichar/marekmelichar_cz
+    print: false
     description: >-
       Statický, dvojjazyčný, bez klientského JavaScriptu. Běží v Dockeru na mém serveru a nasazuje se
       z GitHubu, jakmile projdou testy.

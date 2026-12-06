@@ -62,7 +62,7 @@ const cv = defineCollection({
             role: z.string(),
             company: z.string(),
             url: z.url().optional(),
-            /** Plain prose, a few sentences. Blank-line separated paragraphs are allowed. */
+            /** Plain prose, a few sentences. In a `>-` block, a blank line starts a new paragraph. */
             description: z.string().optional(),
             stack: z.array(tag).default([]),
           }),
@@ -78,6 +78,8 @@ const cv = defineCollection({
           image: image().optional(),
           imageAlt: z.string().optional(),
           stack: z.array(tag).default([]),
+          /** Include in the printed CV (false = web only) */
+          print: z.boolean().default(true),
         }),
       ),
       principles: z.array(z.string()).default([]),

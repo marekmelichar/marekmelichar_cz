@@ -102,7 +102,7 @@ const year = new Date().getFullYear()
                     <span class="sep" aria-hidden="true">·</span>
                     <span class="job-role">{job.role}</span>
                   </h3>
-                  {job.description && <p>{job.description}</p>}
+                  {job.description?.split(/\n+/).map((paragraph) => <p>{paragraph}</p>)}
                   {job.stack.length > 0 && <p class="stack-line mono">{job.stack.join(' · ')}</p>}
                 </div>
               </li>
@@ -118,7 +118,7 @@ const year = new Date().getFullYear()
           <h2 id="h-projects">{t.projects}</h2>
           <ul class="projects">
             {projects.map((p) => (
-              <li class="project">
+              <li class:list={['project', { 'no-print': !p.print }]}>
                 <h3>
                   <a href={p.url ?? p.repo} rel="noopener" target="_blank">
                     {p.name}
@@ -157,7 +157,7 @@ const year = new Date().getFullYear()
 
     {
       principles.length > 0 && (
-        <section id="principles" class="block" aria-labelledby="h-principles">
+        <section id="principles" class="block no-print" aria-labelledby="h-principles">
           <h2 id="h-principles">{t.principles}</h2>
           <ul class="principles">
             {principles.map((p) => {
@@ -474,6 +474,14 @@ const year = new Date().getFullYear()
 
     .stack-line {
       color: var(--muted);
+    }
+
+    .stack {
+      gap: 0.2rem;
+    }
+
+    .stack dd {
+      padding-top: 0;
     }
   }
 </style>

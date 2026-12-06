@@ -72,7 +72,10 @@ test.describe('pages', () => {
     // Screenshots load
     for (const img of await page.locator('figure.shot img').all()) {
       await img.scrollIntoViewIfNeeded()
-      expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+      // loading="lazy": the fetch starts on scroll, so wait for it instead of reading at once
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0)))
+        .toBeGreaterThan(0)
     }
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible()
     // print.js reveals the print button

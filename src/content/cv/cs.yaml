@@ -83,13 +83,6 @@ projects:
       Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
       rozhodnutími jsou zapsané jako ADR přímo v repozitáři.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
-  - name: Tento web
-    repo: https://github.com/marekmelichar/marekmelichar_cz
-    print: false
-    description: >-
-      Statický, dvojjazyčný, bez klientského JavaScriptu. Běží v Dockeru na mém serveru a nasazuje se
-      z GitHubu, jakmile projdou testy.
-    stack: [Astro, TypeScript, Playwright, Docker]
 
 principles:
   - Spolehlivost. Lidé se na aplikace, na kterých pracuji, spoléhají každý den, a podle toho k nim přistupuji.

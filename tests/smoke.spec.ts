@@ -65,7 +65,7 @@ test.describe('pages', () => {
     await expect(page.locator('section#about p').first()).not.toBeEmpty()
     await expect(page.locator('section#experience .entry').first()).toBeVisible()
     const projectLinks = page.locator('section#projects h3 a')
-    expect(await projectLinks.count()).toBeGreaterThanOrEqual(3)
+    expect(await projectLinks.count()).toBeGreaterThanOrEqual(1)
     for (const a of await projectLinks.all()) {
       await expect(a).toHaveAttribute('href', /^https:\/\//)
     }

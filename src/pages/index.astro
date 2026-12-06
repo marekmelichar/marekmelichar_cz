@@ -28,7 +28,7 @@ const lead = (text: string) => {
   return i === -1 ? [text, ''] : [text.slice(0, i + 1), text.slice(i + 2)]
 }
 const siteHost = Astro.site ? Astro.site.host.replace(/^www\./, '') : ''
-const repoOfSite = projects.at(-1)?.repo ?? 'https://github.com/marekmelichar'
+const repoOfSite = 'https://github.com/marekmelichar/marekmelichar_cz'
 const year = new Date().getFullYear()
 ---
 

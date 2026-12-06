@@ -82,13 +82,6 @@ projects:
       My notes app: folders, a rich-text editor and file uploads, installable as a PWA. The reasoning
       behind the main decisions is written down as ADRs in the repository.
     stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
-  - name: This website
-    repo: https://github.com/marekmelichar/marekmelichar_cz
-    print: false
-    description: >-
-      Static, bilingual, no client-side JavaScript. It runs in Docker on my own server and deploys from
-      GitHub once the tests pass.
-    stack: [Astro, TypeScript, Playwright, Docker]
 
 principles:
   - Reliability. People depend on the applications I work on every day, and I treat them that way.

@@ -11,10 +11,6 @@ experience:
   - period: 2026 — now
     role: Senior Frontend Developer
     company: Bagira
-    description: >-
-      I work on a web application for real-time tactical training exercises, which also comes with an Android
-      app. Instructors follow the exercise on a map, so the interface has to stay smooth even when many live
-      events arrive at once.
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026

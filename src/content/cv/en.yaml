@@ -8,10 +8,9 @@ role: Senior Frontend Developer
 summary: 10+ years in frontend development · Brno / remote
 
 experience:
-  - period: 2026 — now
+  - period: 2026 — present
     role: Senior Frontend Developer
     company: Bagira
-    stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
     role: Senior Frontend Developer & Frontend Tech Lead

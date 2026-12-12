@@ -65,17 +65,6 @@ const cv = defineCollection({
         }),
       )
       .default([]),
-    projects: z.array(
-      z.object({
-        name: z.string(),
-        url: z.url().optional(),
-        repo: z.url().optional(),
-        description: z.string(),
-        stack: z.array(tag).default([]),
-        /** Include in the printed CV (false = web only) */
-        print: z.boolean().default(true),
-      }),
-    ),
     principles: z.array(z.string()).default([]),
     stack: z.array(z.object({ group: z.string(), items: z.string() })).default([]),
   }),

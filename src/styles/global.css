@@ -1,42 +1,25 @@
-/*
- * Typography: Literata (TypeTogether, co-founded by Czech type designer Veronika Burian) for text,
- * JetBrains Mono (JetBrains, founded in Prague) for dates, stack and small meta. Both self-hosted.
- * Optical-size axis: headings and body get the appropriate cut automatically.
- * Literata is trimmed to what the site uses (fonts.css, scripts/subset-fonts.py).
- */
-@import "./fonts.css";
-@import "@fontsource-variable/jetbrains-mono";
-
-/* ---------- Tokens: paper and ink ---------- */
 :root {
   color-scheme: light dark;
-
-  --font-serif: "Literata Variable", "Iowan Old Style", Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-  --bg: #fbfaf6;
-  --text: #1d1c19;
-  --muted: #5e5a52;
-  --faint: #8b867c;
-  --rule: #e3dfd5;
-  --accent: #8a3b12;
-  --surface: #f3f0e8;
-  --focus: #8a3b12;
-
-  --measure: 36rem;
+  --bg: #fff;
+  --text: #000;
+  --muted: #333;
+  --faint: #555;
+  --rule: var(--text);
+  --accent: var(--text);
+  --surface: #eee;
+  --focus: var(--text);
+  --measure: 41.75rem;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
-    --bg: #161512;
-    --text: #ebe6dc;
-    --muted: #aaa497;
-    --faint: #7d786d;
-    --rule: #2e2c27;
-    --accent: #e0a07a;
-    --surface: #1f1d19;
-    --focus: #e0a07a;
+    --bg: #171717;
+    --text: #f2f2f2;
+    --muted: #ddd;
+    --faint: #bbb;
+    --rule: #999;
+    --surface: #252525;
   }
 }
 
@@ -59,9 +42,9 @@ body {
   flex-direction: column;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-serif);
+  font-family: Arial, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.55;
   font-optical-sizing: auto;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
@@ -132,7 +115,6 @@ a:hover {
 }
 
 .mono {
-  font-family: var(--font-mono);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -179,6 +161,7 @@ a:hover {
 /* ---------- Print: a clean CV on paper ---------- */
 @media print {
   :root {
+    color-scheme: light;
     --bg: #fff;
     --text: #000;
     --muted: #333;

@@ -5,7 +5,6 @@ import Header from '@/components/Header.astro'
 import { type Alternate, absoluteUrl, cleanPath, locale, meta, ui } from '@/i18n/site'
 import { LOCALE_META } from '@/i18n/locales'
 // The upright Latin text face is needed on every page: start fetching it with the HTML
-import literataLatin from '@/assets/fonts/literata-latin-normal.woff2?url'
 
 interface Props {
   title: string
@@ -43,7 +42,6 @@ const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <link rel="preload" href={literataLatin} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -61,7 +59,7 @@ const xDefault = hreflangs.find((a) => a.locale === 'en')?.href
 
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

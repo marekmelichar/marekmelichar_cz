@@ -34,7 +34,7 @@ src/
   content/
     pages/{cs,en}/*.mdx   site pages; frontmatter `path` sets the URL
     blog/{cs,en}/*.mdx    blog posts → /blog/<file-name>  (Blog appears in the menu after the first post)
-    cv/{cs,en}.yaml       homepage CV facts: role, experience, projects, principles, stack
+    cv/{cs,en}.yaml       homepage CV facts: role, experience, principles, stack
   components/content/     building blocks for MDX pages: PageIntro, ContactCards
   i18n/                   locales, UI strings, routing helpers
   layouts/Base.astro      <head>, SEO, hreflang, header, footer
@@ -70,7 +70,7 @@ Commit, push and merge to `master`. The post is live about a minute later.
 
 **New page:** add `src/content/pages/<locale>/<name>.mdx` with `title`, `description` and `path`. Add it to the menu in `src/i18n/ui.ts`.
 
-**Homepage (online CV):** the About text is `src/content/pages/<locale>/index.mdx`. Everything else (role, experience, projects, how I work, stack) is in `src/content/cv/<locale>.yaml`. Sections with no entries are left out automatically. The template is `src/pages/index.astro`.
+**Homepage (online CV):** the About text is `src/content/pages/<locale>/index.mdx`. Everything else (role, experience, how I work, stack) is in `src/content/cv/<locale>.yaml`. Sections with no entries are left out automatically. The template is `src/pages/index.astro`.
 
 ## Deployment
 

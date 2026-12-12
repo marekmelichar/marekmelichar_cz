@@ -54,20 +54,31 @@ test.describe('pages', () => {
     }
   })
 
-  test('CV homepage: sections, projects with live links, print helper', async ({ page }) => {
+  test('CV homepage: sections, contact links, print helper', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('section#about p').first()).not.toBeEmpty()
     await expect(page.locator('section#experience .entry').first()).toBeVisible()
-    const projectLinks = page.locator('section#projects h3 a')
-    expect(await projectLinks.count()).toBeGreaterThanOrEqual(1)
-    for (const a of await projectLinks.all()) {
-      await expect(a).toHaveAttribute('href', /^https:\/\//)
-    }
+    await expect(page.locator('#projects, .project')).toHaveCount(0)
+    await expect(page.locator('#stack')).toBeVisible()
     await expect(page.locator('main img, main picture, main figure')).toHaveCount(0)
     await expect(page.locator('#contact a[rel~="me"]')).toHaveCount(2)
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible()
     // print.js reveals the print button
     await expect(page.locator('[data-print]')).toBeVisible()
+  })
+
+  test('automatic monochrome theme and print colors', async ({ page }) => {
+    await page.goto('/')
+    const body = page.locator('body')
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await expect(body).toHaveCSS('background-color', 'rgb(23, 23, 23)')
+    await expect(body).toHaveCSS('color', 'rgb(242, 242, 242)')
+    await page.emulateMedia({ media: 'print' })
+    await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.locator('.contact-print')).toBeVisible()
+    await page.emulateMedia({ media: 'screen', colorScheme: 'light' })
+    await expect(body).toHaveCSS('color', 'rgb(0, 0, 0)')
+    await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   })
 
   test('language switch points to the other homepage', async ({ page }, info) => {

@@ -79,24 +79,6 @@ experience:
     company: Own clients
     description: Small websites for local businesses, which is how I found my way into the field.
 
-projects:
-  - name: Brno Cycle Explorer
-    url: https://cyklo.nettio.eu
-    repo: https://github.com/marekmelichar/brno-cycle-explorer
-    description: >-
-      A map of Brno's cycling infrastructure built on the city's official data. It analyses GPX tracks
-      section by section and plans routes with two routing engines. It runs on a VPS I manage myself:
-      Docker, nginx and automatic deploys through GitHub Actions.
-    stack: [React, TypeScript, MapLibre GL, Fastify, Docker]
-  - name: Notes
-    repo: https://github.com/marekmelichar/notes
-    print: false
-    description: >-
-      My notes app: folders, a rich-text editor and file uploads, installable as a PWA. The reasoning
-      behind the main decisions is written down as ADRs in the repository. It continues epoznamky.cz, my
-      first project of my own from 2017.
-    stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
-
 principles:
   - Reliability. People depend on the applications I work on every day, and I treat them that way.
   - I use a clear structure, follow predictable conventions and document decisions so new colleagues can find their way around quickly.

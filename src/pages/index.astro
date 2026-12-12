@@ -1,6 +1,6 @@
 ---
 /**
- * Homepage = online CV. One calm text column, set in Literata with JetBrains Mono for dates and stack.
+ * Homepage = online CV.
  * Prints as a clean CV (see the print styles below and in global.css).
  *
  * Text: src/content/pages/<locale>/index.mdx (About) · Facts: src/content/cv/<locale>.yaml
@@ -18,7 +18,7 @@ if (!cv) throw new Error(`Missing src/content/cv/${locale}.yaml`)
 const { Content: About } = await render(page)
 const alternates = await findAlternates(page.data.translationKey)
 const lang = languageSwitch(alternates)
-const { role, summary, experience, projects, principles, stack } = cv.data
+const { role, summary, experience, principles, stack } = cv.data
 const t = ui.cv
 
 /** "First sentence. Rest of it." → ["First sentence.", "Rest of it."] */
@@ -39,21 +39,7 @@ const year = new Date().getFullYear()
 >
   <div class="page cv">
     <header id="contact" class="intro">
-      <h1>{ui.siteName}</h1>
-      <p class="role">{role}</p>
-      <p class="summary mono">{summary}</p>
-
-      <ul class="links mono no-print">
-        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-        {
-          SOCIAL_LINKS.map((l) => (
-            <li>
-              <a href={l.href} rel="me noopener" target="_blank">
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
+      <ul class="tools no-print">
         {
           lang && (
             <li>
@@ -65,7 +51,23 @@ const year = new Date().getFullYear()
         }
         <li><button type="button" class="linklike" data-print hidden>{t.print}</button></li>
       </ul>
-      <p class="contact-print mono">
+      <h1>{ui.siteName}</h1>
+      <p class="role">{role}</p>
+      <p class="summary">{summary}</p>
+
+      <ul class="links no-print">
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        {
+          SOCIAL_LINKS.map((l) => (
+            <li>
+              <a href={l.href} rel="me noopener" target="_blank">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="contact-print">
         {CONTACT.email} · linkedin.com/in/melicharmarek · github.com/marekmelichar · {siteHost}
       </p>
     </header>
@@ -81,7 +83,7 @@ const year = new Date().getFullYear()
           <ol class="entries">
             {experience.map((job) => (
               <li class="entry">
-                <p class="period mono">{job.period}</p>
+                <p class="period">{job.period}</p>
                 <div class="body">
                   <h3>
                     <span class="company">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</span>
@@ -89,42 +91,11 @@ const year = new Date().getFullYear()
                     <span class="job-role">{job.role}</span>
                   </h3>
                   {job.description?.split(/\n+/).map((paragraph) => <p>{paragraph}</p>)}
-                  {job.stack.length > 0 && <p class="stack-line mono">{job.stack.join(' · ')}</p>}
+                  {job.stack.length > 0 && <p class="stack-line">{job.stack.join(' · ')}</p>}
                 </div>
               </li>
             ))}
           </ol>
-        </section>
-      )
-    }
-
-    {
-      projects.length > 0 && (
-        <section id="projects" class="block" aria-labelledby="h-projects">
-          <h2 id="h-projects">{t.projects}</h2>
-          <ul class="projects">
-            {projects.map((p) => (
-              <li class:list={['project', { 'no-print': !p.print }]}>
-                <h3>
-                  <a href={p.url ?? p.repo} rel="noopener" target="_blank">
-                    {p.name}
-                  </a>
-                </h3>
-                <p>{p.description}</p>
-                <p class="stack-line mono">
-                  {p.stack.join(' · ')}
-                  {p.url && p.repo && (
-                    <span class="no-print">
-                      {' — '}
-                      <a href={p.repo} rel="noopener" target="_blank">
-                        {t.code}
-                      </a>
-                    </span>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
         </section>
       )
     }
@@ -155,7 +126,7 @@ const year = new Date().getFullYear()
             {stack.map((s) => (
               <div>
                 <dt>{s.group}</dt>
-                <dd class="mono">{s.items}</dd>
+                <dd>{s.items}</dd>
               </div>
             ))}
           </dl>
@@ -163,7 +134,7 @@ const year = new Date().getFullYear()
       )
     }
 
-    <footer class="business mono no-print">
+    <footer class="business no-print">
       <p>© {year} {ui.footerNote}</p>
     </footer>
   </div>
@@ -172,276 +143,75 @@ const year = new Date().getFullYear()
 
 <style>
   .cv {
-    padding-block: clamp(3.5rem, 10vw, 7rem) 3rem;
+    max-width: 41.75rem;
+    width: 87%;
+    padding: 3.875rem 0;
+    overflow-wrap: anywhere;
   }
 
-  /* ---- Intro ---- */
-  h1 {
-    margin-bottom: 0.35rem;
-  }
-
-  .role {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.15rem;
-    font-style: italic;
-  }
-
-  /* Scannable in three seconds: years, focus, location */
-  .summary {
-    margin: 0.85rem 0 0;
-    color: var(--text);
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .links {
+  p, ul, ol, dl, dd, .about :global(p) { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .links, .tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.4rem;
-    list-style: none;
-    margin: 1.75rem 0 0;
-    padding: 0;
-    color: var(--muted);
+    gap: 0.5rem 1.25rem;
+    font-size: 0.9375rem;
   }
-
+  .tools { float: right; padding-block: 0.5rem; justify-content: flex-end; }
+  .links { margin: 1.375rem 0 2.25rem; }
   .linklike {
-    padding: 0;
-    border: 0;
     background: none;
     color: inherit;
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    padding: 0;
+    border: 0;
     cursor: pointer;
+    font: inherit;
+  }
+  a, .linklike { text-decoration: underline; text-underline-offset: 4px; }
+  a:hover, .linklike:hover { text-decoration-thickness: 2px; }
+  .contact-print { display: none; }
+  h1 { margin: 0; font-size: 2.25rem; letter-spacing: -0.045em; line-height: 1.1; }
+  .role { margin-top: 0.625rem; font-size: 1.25rem; }
+  .summary { margin-top: 1px; font-size: 0.9375rem; }
+  .about :global(p + p) { margin-top: 1rem; }
+  .block:not(.about) { margin-top: 3.125rem; }
+  h2 { font-size: 1.4375rem; letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+  h3 { font-size: 1.125rem; font-weight: normal; letter-spacing: 0; margin: 0; text-wrap: wrap; }
+  .company, dt { font-weight: bold; }
+  .entry { border-top: 1px solid var(--rule); padding: 1.3125rem 0 1.875rem; }
+  .entry:last-child { padding-bottom: 0; }
+  .period { float: right; margin-left: 1rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .body p { margin-top: 0.5625rem; }
+  .body .stack-line { margin-top: 0.9375rem; font-size: 0.875rem; }
+  .principles li, .stack div { border-top: 1px solid var(--rule); padding-block: 0.9rem; }
+  .stack div { display: grid; grid-template-columns: 25% 1fr; gap: 1rem; }
+  .business { margin-top: 3rem; font-size: 0.875rem; }
+
+  @media screen and (max-width: 600px) {
+    .cv { font-size: 1rem; padding-top: 0; }
+    .tools, .links { font-size: 0.875rem; column-gap: 0.875rem; }
+    .tools { float: none; padding: 1.125rem 0 1.6875rem; }
+    h1 { font-size: 2rem; }
+    .role { font-size: 1.125rem; }
+    .summary, .period { font-size: 0.875rem; }
+    .links { margin: 1rem 0 1.875rem; }
+    .block:not(.about) { margin-top: 2.125rem; }
+    .period { float: none; margin: 0 0 0.3125rem; }
+    .stack div { display: block; }
   }
 
-  .linklike:hover {
-    color: var(--accent);
-  }
-
-  .contact-print {
-    display: none;
-  }
-
-  /* ---- Blocks ---- */
-  .block {
-    margin-top: clamp(3.5rem, 9vw, 5rem);
-  }
-
-  .about {
-    margin-top: 2.5rem;
-  }
-
-  h2 {
-    margin: 0 0 1.75rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 1rem;
-    font-style: italic;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-
-  h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.0625rem;
-    letter-spacing: 0;
-  }
-
-  /* Recruiters scan company names first: full ink and bold, then the role */
-  .company,
-  .company a {
-    color: var(--text);
-    font-weight: 650;
-  }
-
-  .sep {
-    margin-inline: 0.35em;
-    color: var(--faint);
-    font-weight: 400;
-  }
-
-  .job-role {
-    font-weight: 400;
-  }
-
-  .stack-line {
-    margin: 0;
-    color: var(--faint);
-    line-height: 1.6;
-    hyphens: none;
-  }
-
-  /* ---- Experience ---- */
-  .entries {
-    display: grid;
-    gap: 2.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .entry {
-    display: grid;
-    gap: 0.15rem 1.5rem;
-    break-inside: avoid;
-  }
-
-  /* Dates are the second thing scanned (tenure, gaps): darker than other meta */
-  .period {
-    margin: 0.25rem 0 0;
-    color: var(--muted);
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-
-  .body p:not(.stack-line),
-  .project p:not(.stack-line) {
-    margin-bottom: 0.4rem;
-  }
-
-  /* Wide screens: dates hang in the left margin, text keeps its measure */
-  @media (min-width: 46rem) {
-    .cv {
-      max-width: calc(var(--measure) + 8rem + 2 * var(--gutter));
-      padding-left: calc(var(--gutter) + 8rem);
-    }
-
-    .entry {
-      grid-template-columns: 6.5rem 1fr;
-      margin-left: -8rem;
-    }
-  }
-
-  /* ---- Projects ---- */
-  .projects {
-    display: grid;
-    gap: 2.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* ---- Principles ---- */
-  .principles {
-    display: grid;
-    gap: 0.9rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .principles strong {
-    font-weight: 600;
-  }
-
-  /* ---- Stack ---- */
-  .stack {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0;
-  }
-
-  .stack div {
-    display: grid;
-    gap: 0 1.25rem;
-  }
-
-  @media (min-width: 34rem) {
-    .stack div {
-      grid-template-columns: 9.5rem 1fr;
-    }
-  }
-
-  .stack dt {
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  .stack dd {
-    margin: 0;
-    padding-top: 0.2rem;
-    line-height: 1.6;
-  }
-
-  /* ---- Business details ---- */
-  .business {
-    margin-top: 5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    color: var(--faint);
-  }
-
-  .business p {
-    margin: 0 0 0.3rem;
-  }
-
-  /* ---- Print: one clean CV ---- */
   @media print {
-    .cv {
-      max-width: none;
-      padding: 0;
-    }
-
-    .entry {
-      grid-template-columns: 5.5rem 1fr;
-      margin-left: 0;
-    }
-
-    /* A long entry may continue on the next page, but only between whole paragraphs */
-    .entry:has(.body > p + p:not(.stack-line)) {
-      break-inside: auto;
-    }
-
-    .body > * {
-      break-inside: avoid;
-    }
-
-    .body h3 {
-      break-after: avoid;
-    }
-
-    .body .stack-line {
-      break-before: avoid;
-    }
-
-    .contact-print {
-      display: block;
-      margin: 0.5rem 0 0;
-    }
-
-    .block {
-      margin-top: 1.3rem;
-    }
-
-    .about {
-      margin-top: 0.9rem;
-    }
-
-    h2 {
-      margin-bottom: 0.7rem;
-      padding-top: 0.35rem;
-    }
-
-    .entries,
-    .projects {
-      gap: 0.85rem;
-    }
-
-    .stack-line {
-      color: var(--muted);
-    }
-
-    .stack {
-      gap: 0.2rem;
-    }
-
-    .stack dd {
-      padding-top: 0;
-    }
+    .cv { width: 100%; max-width: none; padding: 0; }
+    h1 { font-size: 21pt; }
+    .role { margin-top: 2pt; font-size: 12pt; }
+    .summary, .period, .body .stack-line, .contact-print { font-size: 8.5pt; }
+    .contact-print { display: block; margin-top: 5pt; }
+    .about { margin-top: 10pt; }
+    .block:not(.about) { margin-top: 12pt; }
+    h2 { font-size: 13pt; margin-bottom: 4pt; break-after: avoid; }
+    h3 { font-size: 10pt; }
+    .entry, .stack div { padding: 5pt 0; break-inside: avoid; }
+    .body p, .about :global(p + p) { margin-top: 4pt; }
+    a { text-decoration: none; }
   }
 </style>

@@ -77,24 +77,6 @@ experience:
     company: Vlastní zakázky
     description: Menší weby pro místní firmy, přes které jsem se k oboru dostal.
 
-projects:
-  - name: Brno Cycle Explorer
-    url: https://cyklo.nettio.eu
-    repo: https://github.com/marekmelichar/brno-cycle-explorer
-    description: >-
-      Mapa cyklistické infrastruktury Brna nad oficiálními daty města. Analyzuje GPX trasy úsek po úseku
-      a plánuje trasy se dvěma routovacími enginy. Běží na VPS, který si sám spravuji: Docker, nginx
-      a automatické nasazení přes GitHub Actions.
-    stack: [React, TypeScript, MapLibre GL, Fastify, Docker]
-  - name: Notes
-    repo: https://github.com/marekmelichar/notes
-    print: false
-    description: >-
-      Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
-      rozhodnutími jsou zapsané jako ADR přímo v repozitáři. Navazuje na epoznamky.cz, můj první vlastní
-      projekt z roku 2017.
-    stack: [React 19, Redux Toolkit, MUI, TipTap, .NET 10, PostgreSQL, Keycloak]
-
 principles:
   - Spolehlivost. Lidé se na aplikace, na kterých pracuji, spoléhají každý den, a podle toho k nim přistupuji.
   - Jasná struktura, srozumitelné konvence a zapsaná rozhodnutí, aby se v projektu rychle zorientoval každý nový kolega.

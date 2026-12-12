@@ -26,11 +26,8 @@ export interface UiStrings {
     nav: string
     about: string
     experience: string
-    projects: string
     principles: string
     stack: string
-    live: string
-    code: string
     email: string
     print: string
   }
@@ -61,11 +58,8 @@ export const UI: Record<Locale, UiStrings> = {
       nav: 'Obsah stránky',
       about: 'O mně',
       experience: 'Zkušenosti',
-      projects: 'Projekty',
       principles: 'Na čem mi záleží',
       stack: 'Technologie',
-      live: 'Aplikace',
-      code: 'Kód',
       email: 'E-mail',
       print: 'Vytisknout CV',
     },
@@ -94,11 +88,8 @@ export const UI: Record<Locale, UiStrings> = {
       nav: 'On this page',
       about: 'About',
       experience: 'Experience',
-      projects: 'Projects',
       principles: 'What I care about',
       stack: 'Stack',
-      live: 'App',
-      code: 'Code',
       email: 'Email',
       print: 'Print CV',
     },

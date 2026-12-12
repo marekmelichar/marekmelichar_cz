@@ -4,12 +4,12 @@
 # LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
 # no private data, no recruiter-only client list.
 
-role: Senior frontend developer
+role: Senior Frontend Developer
 summary: 10+ let ve frontendovém vývoji · Brno / remote
 
 experience:
   - period: 2026 — dnes
-    role: Senior frontend developer
+    role: Senior Frontend Developer
     company: Bagira
     description: >-
       Pracuji na webové aplikaci pro taktická výcviková cvičení v reálném čase, ke které patří i Android
@@ -18,7 +18,7 @@ experience:
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
-    role: Senior frontend developer a tech lead frontendu
+    role: Senior Frontend Developer & Frontend Tech Lead
     company: Betrian Group
     description: >-
       Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují tisíce lidí v
@@ -30,7 +30,7 @@ experience:
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2021
-    role: Frontend developer
+    role: Frontend Developer
     company: IXPERTA
     description: >-
       Pro Thermo Fisher Scientific jsem byl v týmu, který vyvíjel Phenom, webové ovládání elektronových
@@ -55,7 +55,7 @@ experience:
     stack: [React, TypeScript, Redux, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
-    role: Frontend developer, na volné noze
+    role: Freelance Frontend Developer
     company: MARCO BBN
     description: >-
       Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem vytvořil
@@ -68,12 +68,12 @@ experience:
     stack: [React, Redux, MUI, Java (Android)]
 
   - period: 2015 — 2016
-    role: Frontend developer
+    role: Frontend Developer
     company: Pilot, v.o.s.
     description: "První práce v oboru: kolem patnácti firemních webů v PHP, Smarty a JavaScriptu."
 
   - period: 2010 — 2015
-    role: Webový vývojář, samouk
+    role: Self-taught Web Developer
     company: Vlastní zakázky
     description: Menší weby pro místní firmy, přes které jsem se k oboru dostal.
 

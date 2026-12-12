@@ -4,12 +4,12 @@
 # LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
 # no private data, no recruiter-only client list.
 
-role: Senior frontend developer
+role: Senior Frontend Developer
 summary: 10+ years in frontend development · Brno / remote
 
 experience:
   - period: 2026 — now
-    role: Senior frontend developer
+    role: Senior Frontend Developer
     company: Bagira
     description: >-
       I work on a web application for real-time tactical training exercises, which also comes with an Android
@@ -30,7 +30,7 @@ experience:
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
   - period: 2016 — 2021
-    role: Frontend developer
+    role: Frontend Developer
     company: IXPERTA
     description: >-
       For Thermo Fisher Scientific I was part of the team behind Phenom, the web UI for controlling electron
@@ -57,7 +57,7 @@ experience:
     stack: [React, TypeScript, Redux, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
-    role: Frontend developer, freelance
+    role: Freelance Frontend Developer
     company: MARCO BBN
     description: >-
       Side work for a B2B marketing agency. For GCE Group I created a cost calculator that lets hospitals and
@@ -70,12 +70,12 @@ experience:
     stack: [React, Redux, MUI, Java (Android)]
 
   - period: 2015 — 2016
-    role: Frontend developer
+    role: Frontend Developer
     company: Pilot, v.o.s.
     description: "My first job in the field: about fifteen company websites in PHP, Smarty and JavaScript."
 
   - period: 2010 — 2015
-    role: Web developer, self-taught
+    role: Self-taught Web Developer
     company: Own clients
     description: Small websites for local businesses, which is how I found my way into the field.
 

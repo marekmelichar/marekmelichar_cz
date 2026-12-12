@@ -54,7 +54,7 @@ test.describe('pages', () => {
     }
   })
 
-  test('CV homepage: sections, contact links, print helper', async ({ page }) => {
+  test('CV homepage: sections, contact links', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('section#about p').first()).not.toBeEmpty()
     await expect(page.locator('section#experience .entry').first()).toBeVisible()
@@ -63,8 +63,7 @@ test.describe('pages', () => {
     await expect(page.locator('main img, main picture, main figure')).toHaveCount(0)
     await expect(page.locator('#contact a[rel~="me"]')).toHaveCount(2)
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible()
-    // print.js reveals the print button
-    await expect(page.locator('[data-print]')).toBeVisible()
+    await expect(page.locator('[data-print]')).toHaveCount(0)
   })
 
   test('automatic monochrome theme and print colors', async ({ page }) => {
@@ -95,14 +94,9 @@ test.describe('pages', () => {
     }
   })
 
-  test('no inline scripts; only the external print helper', async ({ page }) => {
+  test('no client scripts', async ({ page }) => {
     await page.goto('/')
-    const scripts = page.locator('script')
-    for (const script of await scripts.all()) {
-      await expect(script).toHaveAttribute('src', '/print.js')
-      expect(await script.evaluate((el) => el.textContent?.trim())).toBe('')
-    }
-    expect(await scripts.count()).toBeLessThanOrEqual(1)
+    await expect(page.locator('script')).toHaveCount(0)
   })
 })
 

@@ -49,7 +49,6 @@ const year = new Date().getFullYear()
             </li>
           )
         }
-        <li><button type="button" class="linklike" data-print hidden>{t.print}</button></li>
       </ul>
       <h1>{ui.siteName}</h1>
       <p class="role">{role}</p>
@@ -138,7 +137,6 @@ const year = new Date().getFullYear()
       <p>© {year} {ui.footerNote}</p>
     </footer>
   </div>
-  <script is:inline src="/print.js" defer></script>
 </Base>
 
 <style>
@@ -159,16 +157,8 @@ const year = new Date().getFullYear()
   }
   .tools { float: right; padding-block: 0.5rem; justify-content: flex-end; }
   .links { margin: 1.375rem 0 2.25rem; }
-  .linklike {
-    background: none;
-    color: inherit;
-    padding: 0;
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-  }
-  a, .linklike { text-decoration: underline; text-underline-offset: 4px; }
-  a:hover, .linklike:hover { text-decoration-thickness: 2px; }
+  a { text-decoration: underline; text-underline-offset: 4px; }
+  a:hover { text-decoration-thickness: 2px; }
   .contact-print { display: none; }
   h1 { margin: 0; font-size: 2.25rem; letter-spacing: -0.045em; line-height: 1.1; }
   .role { margin-top: 0.625rem; font-size: 1.25rem; }

@@ -29,7 +29,6 @@ export interface UiStrings {
     principles: string
     stack: string
     email: string
-    print: string
   }
 }
 
@@ -61,7 +60,6 @@ export const UI: Record<Locale, UiStrings> = {
       principles: 'Na čem mi záleží',
       stack: 'Technologie',
       email: 'E-mail',
-      print: 'Vytisknout CV',
     },
   },
   en: {
@@ -91,7 +89,6 @@ export const UI: Record<Locale, UiStrings> = {
       principles: 'What I care about',
       stack: 'Stack',
       email: 'Email',
-      print: 'Print CV',
     },
   },
 }

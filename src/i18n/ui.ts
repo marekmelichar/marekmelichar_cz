@@ -33,7 +33,6 @@ export interface UiStrings {
     code: string
     email: string
     print: string
-    colophon: string
   }
 }
 
@@ -41,10 +40,7 @@ export const UI: Record<Locale, UiStrings> = {
   cs: {
     siteName: 'Marek Melichar',
     tagline: 'Senior frontend developer',
-    nav: [
-      { label: 'Domů', path: '/' },
-      { label: 'Kontakt', path: '/kontakt' },
-    ],
+    nav: [{ label: 'Domů', path: '/' }],
     blogLabel: 'Blog',
     skipToContent: 'Přejít na obsah',
     switchLanguage: 'English version',
@@ -72,17 +68,12 @@ export const UI: Record<Locale, UiStrings> = {
       code: 'Kód',
       email: 'E-mail',
       print: 'Vytisknout CV',
-      colophon:
-        'Sázeno písmy Literata a JetBrains Mono. Postaveno v Astru, běží na mém serveru. Kód je na GitHubu.',
     },
   },
   en: {
     siteName: 'Marek Melichar',
     tagline: 'Senior frontend developer',
-    nav: [
-      { label: 'Home', path: '/' },
-      { label: 'Contact', path: '/contact' },
-    ],
+    nav: [{ label: 'Home', path: '/' }],
     blogLabel: 'Blog',
     skipToContent: 'Skip to content',
     switchLanguage: 'Česká verze',
@@ -110,8 +101,6 @@ export const UI: Record<Locale, UiStrings> = {
       code: 'Code',
       email: 'Email',
       print: 'Print CV',
-      colophon:
-        'Set in Literata and JetBrains Mono. Built with Astro, running on my own server. The code is on GitHub.',
     },
   },
 }

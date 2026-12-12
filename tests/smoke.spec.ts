@@ -12,19 +12,13 @@ const SITES: Record<string, Expectations> = {
     lang: 'cs',
     origin: 'https://marekmelichar.cz',
     otherOrigin: 'https://marekmelichar.com',
-    pages: [
-      { path: '/', heading: /Marek Melichar/ },
-      { path: '/kontakt', heading: /Kontakt/ },
-    ],
+    pages: [{ path: '/', heading: /Marek Melichar/ }],
   },
   en: {
     lang: 'en',
     origin: 'https://marekmelichar.com',
     otherOrigin: 'https://marekmelichar.cz',
-    pages: [
-      { path: '/', heading: /Marek Melichar/ },
-      { path: '/contact', heading: /Contact/ },
-    ],
+    pages: [{ path: '/', heading: /Marek Melichar/ }],
   },
 }
 
@@ -69,39 +63,15 @@ test.describe('pages', () => {
     for (const a of await projectLinks.all()) {
       await expect(a).toHaveAttribute('href', /^https:\/\//)
     }
-    // Screenshots load
-    for (const img of await page.locator('figure.shot img').all()) {
-      await img.scrollIntoViewIfNeeded()
-      // loading="lazy": the fetch starts on scroll, so wait for it instead of reading at once
-      await expect
-        .poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0)))
-        .toBeGreaterThan(0)
-    }
+    await expect(page.locator('main img, main picture, main figure')).toHaveCount(0)
+    await expect(page.locator('#contact a[rel~="me"]')).toHaveCount(2)
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible()
     // print.js reveals the print button
     await expect(page.locator('[data-print]')).toBeVisible()
   })
 
-  test('header links home from the contact page', async ({ page }, info) => {
+  test('language switch points to the other homepage', async ({ page }, info) => {
     const site = siteFor(info.project.name)
-    const contact = site.pages[1]
-    if (!contact) throw new Error('missing contact page')
-    await page.goto(contact.path)
-    const nav = page.getByRole('navigation')
-    await expect(nav.locator(`a[href="${contact.path}"]`)).toHaveAttribute('aria-current', 'page')
-    await nav.locator('a[href="/"]').click()
-    await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Marek Melichar/)
-  })
-
-  test('language switch points to the translated page', async ({ page }, info) => {
-    const site = siteFor(info.project.name)
-    const contact = site.pages[1]
-    if (!contact) throw new Error('missing contact page')
-    await page.goto(contact.path)
-    expect(await page.locator('nav a[hreflang]').getAttribute('href')).toMatch(
-      new RegExp(`^${site.otherOrigin}/(kontakt|contact)$`),
-    )
     await page.goto('/')
     expect(await page.locator('a[hreflang]').first().getAttribute('href')).toBe(`${site.otherOrigin}/`)
   })

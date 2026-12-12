@@ -48,43 +48,37 @@ const blog = defineCollection({
 const tag = z.string().min(1)
 const cv = defineCollection({
   loader: glob({ base: './src/content/cv', pattern: '{cs,en}.yaml' }),
-  schema: ({ image }) =>
-    z.object({
-      role: z.string(),
-      /** One scannable line under the role: years, focus, location (shown in mono) */
-      summary: z.string(),
-      /** Optional portrait, path relative to the YAML file */
-      photo: image().optional(),
-      experience: z
-        .array(
-          z.object({
-            period: z.string(),
-            role: z.string(),
-            company: z.string(),
-            url: z.url().optional(),
-            /** Plain prose, a few sentences. In a `>-` block, a blank line starts a new paragraph. */
-            description: z.string().optional(),
-            stack: z.array(tag).default([]),
-          }),
-        )
-        .default([]),
-      projects: z.array(
+  schema: z.object({
+    role: z.string(),
+    /** One scannable line under the role: years, focus, location (shown in mono) */
+    summary: z.string(),
+    experience: z
+      .array(
         z.object({
-          name: z.string(),
+          period: z.string(),
+          role: z.string(),
+          company: z.string(),
           url: z.url().optional(),
-          repo: z.url().optional(),
-          description: z.string(),
-          /** Screenshot, path relative to the YAML file */
-          image: image().optional(),
-          imageAlt: z.string().optional(),
+          /** Plain prose, a few sentences. In a `>-` block, a blank line starts a new paragraph. */
+          description: z.string().optional(),
           stack: z.array(tag).default([]),
-          /** Include in the printed CV (false = web only) */
-          print: z.boolean().default(true),
         }),
-      ),
-      principles: z.array(z.string()).default([]),
-      stack: z.array(z.object({ group: z.string(), items: z.string() })).default([]),
-    }),
+      )
+      .default([]),
+    projects: z.array(
+      z.object({
+        name: z.string(),
+        url: z.url().optional(),
+        repo: z.url().optional(),
+        description: z.string(),
+        stack: z.array(tag).default([]),
+        /** Include in the printed CV (false = web only) */
+        print: z.boolean().default(true),
+      }),
+    ),
+    principles: z.array(z.string()).default([]),
+    stack: z.array(z.object({ group: z.string(), items: z.string() })).default([]),
+  }),
 })
 
 export const collections = { pages, blog, cv }

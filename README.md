@@ -10,7 +10,6 @@ Built with [Astro](https://astro.build) as fully static HTML (no client JavaScri
 | Framework | Astro 7, static output, TypeScript strict                                                            |
 | Content   | MDX + typed content collections (Zod)                                                                |
 | Styling   | Plain CSS with design tokens, automatic light/dark                                                   |
-| Images    | `astro:assets` → AVIF/WebP                                                                           |
 | Quality   | Biome (lint + format), `astro check`, Playwright smoke tests                                         |
 | Delivery  | GitHub Actions → image on GHCR → restricted deploy hook on the VPS                                   |
 | Hosting   | nginx-unprivileged behind edge-nginx (nettio-platform) on Contabo, DNS on Cloudflare, mail on Migadu |
@@ -71,7 +70,7 @@ Commit, push and merge to `master`. The post is live about a minute later.
 
 **New page:** add `src/content/pages/<locale>/<name>.mdx` with `title`, `description` and `path`. Add it to the menu in `src/i18n/ui.ts`.
 
-**Homepage (online CV):** the About text is `src/content/pages/<locale>/index.mdx`. Everything else (role, experience, projects, how I work, stack, an optional photo) is in `src/content/cv/<locale>.yaml`. Sections with no entries are left out automatically. The template is `src/pages/index.astro`.
+**Homepage (online CV):** the About text is `src/content/pages/<locale>/index.mdx`. Everything else (role, experience, projects, how I work, stack) is in `src/content/cv/<locale>.yaml`. Sections with no entries are left out automatically. The template is `src/pages/index.astro`.
 
 ## Deployment
 

@@ -4,11 +4,8 @@
 # LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
 # no private data, no recruiter-only client list.
 
-role: Senior frontend developer & tech lead
-summary: 10+ years React & TypeScript · 5 years tech lead · Brno / remote
-
-# Portrait: square crop of Marek's photo (Dec 2026)
-photo: ./photo.jpg
+role: Senior frontend developer
+summary: 10+ years with React & TypeScript · Brno / remote
 
 experience:
   - period: 2026 — now
@@ -21,7 +18,7 @@ experience:
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
-    role: Senior frontend developer & tech lead, contract
+    role: Senior frontend developer & tech lead
     company: Betrian Group
     description: >-
       For five years I led the frontend of NavSuite, the operations software used every day by thousands of
@@ -32,8 +29,8 @@ experience:
       drivers use to report faults on the train and on the line.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 2016 — 2023
-    role: Frontend developer, external from 2021
+  - period: 2016 — 2021
+    role: Frontend developer
     company: IXPERTA
     description: >-
       For Thermo Fisher Scientific I was part of the team behind Phenom, the web UI for controlling electron
@@ -57,7 +54,7 @@ experience:
       upload in chunks with integrity checks, and an interrupted transfer can be resumed. For Škoda Auto I
       made a form for booking a video tour of a car, at their hackathon my team built a map of charging
       stations, and in WordPress I built the IXPERTA company website with the sites of its divisions.
-    stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
+    stack: [React, TypeScript, Redux, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, freelance
@@ -86,8 +83,6 @@ projects:
   - name: Brno Cycle Explorer
     url: https://cyklo.nettio.eu
     repo: https://github.com/marekmelichar/brno-cycle-explorer
-    image: ./brno-cycle-explorer.png
-    imageAlt: Brno Cycle Explorer analysing a GPX route against the city's cycling infrastructure
     description: >-
       A map of Brno's cycling infrastructure built on the city's official data. It analyses GPX tracks
       section by section and plans routes with two routing engines. It runs on a VPS I manage myself:
@@ -96,8 +91,6 @@ projects:
   - name: Notes
     repo: https://github.com/marekmelichar/notes
     print: false
-    image: ./notes.png
-    imageAlt: The Notes application with a folder tree and the rich-text editor
     description: >-
       My notes app: folders, a rich-text editor and file uploads, installable as a PWA. The reasoning
       behind the main decisions is written down as ADRs in the repository. It continues epoznamky.cz, my
@@ -106,9 +99,9 @@ projects:
 
 principles:
   - Reliability. People depend on the applications I work on every day, and I treat them that way.
-  - Code for whoever comes next. A clear structure, conventions that make sense and decisions written down, so a new colleague can find their way around quickly.
+  - I use a clear structure, follow predictable conventions and document decisions so new colleagues can find their way around quickly.
   - A good team. Code reviews you can learn from, onboarding that works, and time for questions from junior colleagues.
-  - Careful craft. Types, tests, accessibility and performance where they matter, even when nobody sees them.
+  - Attention to detail. Types, tests, accessibility and performance matter, even when the work goes unnoticed.
 
 stack:
   - group: Daily
@@ -116,7 +109,7 @@ stack:
   - group: Real-time & maps
     items: SignalR, WebSocket, MQTT, MapLibre GL, Leaflet, Terra Draw, deck.gl
   - group: Auth
-    items: MSAL (Microsoft Entra ID), Keycloak, OpenID Connect
+    items: MSAL (Microsoft Entra ID), Keycloak
   - group: Testing
     items: Playwright, Vitest, Cypress
   - group: Operations

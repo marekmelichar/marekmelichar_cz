@@ -4,11 +4,8 @@
 # LinkedIn profile (29 Nov 2026). Public-safe: the NDA engagement is described without the client,
 # no private data, no recruiter-only client list.
 
-role: Senior frontend developer a tech lead
-summary: 10+ let React a TypeScript · 5 let tech lead · Brno / na dálku
-
-# Portrait: square crop of Marek's photo (Dec 2026)
-photo: ./photo.jpg
+role: Senior frontend developer
+summary: 10+ let React a TypeScript · Brno / remote
 
 experience:
   - period: 2026 — dnes
@@ -21,7 +18,7 @@ experience:
     stack: [React, TypeScript, Zustand, TanStack Query, SignalR, MapLibre GL, Terra Draw]
 
   - period: 2021 — 2026
-    role: Senior frontend developer a tech lead, na volné noze
+    role: Senior frontend developer a tech lead
     company: Betrian Group
     description: >-
       Pět let jsem vedl frontend NavSuite, provozního softwaru, se kterým denně pracují tisíce lidí v
@@ -32,8 +29,8 @@ experience:
       hlásí závady na vlaku a na trati.
     stack: [React 19, TypeScript, Vite, MUI, Redux Toolkit, TanStack Query, Orval, MSAL]
 
-  - period: 2016 — 2023
-    role: Frontend developer, od 2021 externě
+  - period: 2016 — 2021
+    role: Frontend developer
     company: IXPERTA
     description: >-
       Pro Thermo Fisher Scientific jsem byl v týmu, který vyvíjel Phenom, webové ovládání elektronových
@@ -55,14 +52,14 @@ experience:
       se nahrávají po částech s kontrolou integrity a přerušený přenos jde obnovit. Pro Škodu Auto jsem
       připravil formulář pro domluvení video prohlídky vozu, na jejich hackathonu jsme v týmu vytvořili mapu
       nabíjecích stanic a ve WordPressu jsem postavil firemní web IXPERTA s weby divizí.
-    stack: [React, TypeScript, Redux, RxJS, Vue, Pinia, Nx, Angular, Node.js, MQTT, Docker, WebRTC]
+    stack: [React, TypeScript, Redux, Node.js, MQTT, Docker, WebRTC]
 
   - period: 2017 — 2021
     role: Frontend developer, na volné noze
     company: MARCO BBN
     description: >-
       Externí práce pro B2B marketingovou agenturu vedle hlavního úvazku. Pro GCE Group jsem vytvořil
-      kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinálních plynů porovnají klasický provoz
+      kalkulačku nákladů, se kterou nemocnice a dodavatelé medicinsky užívaných plynů porovnají klasický provoz
       kyslíkových lahví se systémem Clarity, ve čtyřech měnách, s grafy a exportem do PDF. Pro obchodníky
       Hartmannu jsem připravil kalkulačku, která nemocnici ukáže, kolik ji skutečně stojí operační sety
       oproti jednotlivým komponentám, včetně skrytých nákladů na objednávání, skladování a kontrolu
@@ -84,8 +81,6 @@ projects:
   - name: Brno Cycle Explorer
     url: https://cyklo.nettio.eu
     repo: https://github.com/marekmelichar/brno-cycle-explorer
-    image: ./brno-cycle-explorer.png
-    imageAlt: Brno Cycle Explorer při analýze GPX trasy vůči cyklistické infrastruktuře města
     description: >-
       Mapa cyklistické infrastruktury Brna nad oficiálními daty města. Analyzuje GPX trasy úsek po úseku
       a plánuje trasy se dvěma routovacími enginy. Běží na VPS, který si sám spravuji: Docker, nginx
@@ -94,8 +89,6 @@ projects:
   - name: Notes
     repo: https://github.com/marekmelichar/notes
     print: false
-    image: ./notes.png
-    imageAlt: Aplikace Notes se stromem složek a editorem
     description: >-
       Moje aplikace na poznámky: složky, editor, nahrávání souborů, instalace jako PWA. Úvahy za hlavními
       rozhodnutími jsou zapsané jako ADR přímo v repozitáři. Navazuje na epoznamky.cz, můj první vlastní
@@ -104,9 +97,9 @@ projects:
 
 principles:
   - Spolehlivost. Lidé se na aplikace, na kterých pracuji, spoléhají každý den, a podle toho k nim přistupuji.
-  - Kód pro ty, kdo přijdou po mně. Jasná struktura, srozumitelné konvence a zapsaná rozhodnutí, aby se v projektu rychle zorientoval každý nový kolega.
+  - Jasná struktura, srozumitelné konvence a zapsaná rozhodnutí, aby se v projektu rychle zorientoval každý nový kolega.
   - Dobrý tým. Code review, ze kterého se dá něco naučit, zaškolení, které funguje, a čas na otázky mladších kolegů.
-  - Poctivá řemeslná práce. Typy, testy, přístupnost a výkon tam, kde na nich záleží, i když nejsou na první pohled vidět.
+  - Poctivá práce. Typy, testy, přístupnost a výkon tam, kde na nich záleží, i když nejsou na první pohled vidět.
 
 stack:
   - group: Denně
@@ -114,7 +107,7 @@ stack:
   - group: Real-time a mapy
     items: SignalR, WebSocket, MQTT, MapLibre GL, Leaflet, Terra Draw, deck.gl
   - group: Přihlašování
-    items: MSAL (Microsoft Entra ID), Keycloak, OpenID Connect
+    items: MSAL (Microsoft Entra ID), Keycloak
   - group: Testy
     items: Playwright, Vitest, Cypress
   - group: Provoz
